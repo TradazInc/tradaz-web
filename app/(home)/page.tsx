@@ -47,8 +47,8 @@ export default function page() {
         <Button variant={"outline"} size={"sm"} asChild>
           <NextLink href="/merchant/signin">Sign In</NextLink>
         </Button>
-        <Button variant={"surface"} size={"sm"} asChild>
-          <NextLink href="/merchant/signin">Sign Up</NextLink>
+        <Button size={"sm"} colorPalette={"green"} asChild>
+          <NextLink href="/merchant/signin">Get Started</NextLink>
         </Button>
       </PageItemContainer>
 
