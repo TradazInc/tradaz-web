@@ -29,7 +29,7 @@ import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
 export default function page() {
   return (
     <PageContainer px={28}>
-      <PageItemContainer py={4} bg={"bg"} position={"sticky"} top={0}>
+      <PageItemContainer py={4} bg={"bg"} position={"sticky"} top={0} zIndex={9999}>
         <TradazLogo h={4} />
         <HomePageMenu data={solutionsMenuItems}>
           <Button variant={"ghost"} size="sm">
