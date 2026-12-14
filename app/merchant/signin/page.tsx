@@ -1,6 +1,6 @@
 import SignInForm from "@/components/shared/SignInForm";
 import SignUpForm from "@/components/shared/SignUpForm";
-import TradazLogo from "@/components/shared/TradazLogo";
+import { TradazLogo } from "@/components/shared/TradazLogo";
 import { Center, Tabs, VStack } from "@chakra-ui/react";
 import { IoIosLogIn } from "react-icons/io";
 import { IoCreateOutline } from "react-icons/io5";

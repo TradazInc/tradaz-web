@@ -1,5 +1,5 @@
 import SignInForm from "@/components/shared/SignInForm";
-import TradazLogo from "@/components/shared/TradazLogo";
+import { TradazLogo } from "@/components/shared/TradazLogo";
 import { Center, Heading, VStack } from "@chakra-ui/react";
 
 const AdminSigninPage = () => {

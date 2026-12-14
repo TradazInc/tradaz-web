@@ -2,23 +2,23 @@
 
 import { toaster } from "@/components/ui/toaster";
 import { useBusinesses } from "@/hooks/business";
-import { computePath } from "@/utilities/computePath";
 import {
   useSession,
   useSetActiveBusiness,
   useSetActiveStore,
 } from "@/hooks/session";
 import { useStores } from "@/hooks/store";
+import { computePath } from "@/utilities/computePath";
 import { errorToastOptions } from "@/utilities/errorToastOptions";
 import { Breadcrumb, HStack, Skeleton } from "@chakra-ui/react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useMemo } from "react";
 import { HiBuildingOffice2 } from "react-icons/hi2";
-import { LiaSlashSolid, LiaStoreAltSolid } from "react-icons/lia";
+import { LiaStoreAltSolid } from "react-icons/lia";
 import { LuChevronDown } from "react-icons/lu";
 import { BusinessSelectorMenu } from "./BusinessSelectorMenu";
-import TradazLogo from "./TradazLogo";
+import { TradazLogo } from "./TradazLogo";
 
 export const BusinessSelector = () => {
   const { data: session } = useSession();

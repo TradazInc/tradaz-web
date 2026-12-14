@@ -1,4 +1,3 @@
-import TradazLogo from "./TradazLogo";
 import {
   Box,
   Center,
@@ -8,6 +7,7 @@ import {
   Stack,
   Text,
 } from "@chakra-ui/react";
+import { TradazLogo } from "./TradazLogo";
 
 export default function StatusPage({
   icon,

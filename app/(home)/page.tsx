@@ -1,10 +1,12 @@
+import { FeaturesMarquee } from "@/components/shared/FeaturesMarquee";
 import {
   HomePageMenu,
   HopePageMenuItem,
 } from "@/components/shared/HomePageMenu";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
-import TradazLogo from "@/components/shared/TradazLogo";
+import { TradazDashboard } from "@/components/shared/TradazDashboard";
+import { TradazLogo } from "@/components/shared/TradazLogo";
 import { ColorModeButton } from "@/components/ui/color-mode";
 import {
   Box,
@@ -13,7 +15,6 @@ import {
   Flex,
   HStack,
   Heading,
-  Image,
   SimpleGrid,
   Spacer,
   Text,
@@ -28,7 +29,7 @@ import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
 export default function page() {
   return (
     <PageContainer px={28}>
-      <PageItemContainer h={6} mb={4} position={"sticky"} top={0}>
+      <PageItemContainer py={4} bg={"bg"} position={"sticky"} top={0}>
         <TradazLogo h={4} />
         <HomePageMenu data={solutionsMenuItems}>
           <Button variant={"ghost"} size="sm">
@@ -52,46 +53,37 @@ export default function page() {
         </Button>
       </PageItemContainer>
 
-      <SimpleGrid
-        columns={{ base: 1, md: 2 }}
-        gap={10}
-        alignItems="center"
-        mb={24}
-      >
-        <VStack
-          gap="6"
-          alignItems={{ base: "center", md: "flex-start" }}
-          textAlign={{ base: "center", md: "left" }}
-        >
-          <Heading
-            as="h1"
-            size="3xl"
-            fontWeight="extrabold"
-            letterSpacing="tight"
-          >
-            Welcome to{" "}
-            <Text as="span" color="green.500">
-              Tradaz
-            </Text>
+      <PageItemContainer my={4} py={12} justify={"center"}>
+        <VStack alignItems={"center"}>
+          <Heading textStyle="6xl">Sell everywhere.</Heading>
+          <Heading color={"green"} textStyle="6xl">
+            Scale effortlessly.
           </Heading>
-
-          <Text fontSize="xl" color="fg.muted">
-            A tailored e-commerce platform for business owners. Streamline your
-            operations, manage your business, track sales and inventory and
-            scale your growth seamlessly.
+          <Text maxW={{ base: "full", md: "60%" }} textAlign={"center"}>
+            Run your online storefronts, physical retail branches, and vendor
+            marketplaces from one unified platform. Set up your custom brand
+            page in minutes—no coding required.
           </Text>
+          <Button size={"md"} colorPalette={"green"} px={12} asChild>
+            <NextLink href="/merchant/signin">Get Started</NextLink>
+          </Button>
         </VStack>
+      </PageItemContainer>
 
-        <Box w="full" display="flex" justifyContent="center">
-          <Image
-            src="/hero.png"
-            alt="Tradaz hero image"
-            objectFit="cover"
-            maxH="450px"
-            w="full"
-          />
+      <PageItemContainer my={4} px={12} justify={"center"}>
+        <FeaturesMarquee />
+      </PageItemContainer>
+
+      <PageItemContainer my={4} px={12} justify={"center"}>
+        <Box
+          borderWidth="6px"
+          display="flex"
+          justifyContent="center"
+          rounded={"lg"}
+        >
+          <TradazDashboard />
         </Box>
-      </SimpleGrid>
+      </PageItemContainer>
 
       <Box as="section">
         <VStack gap="3" textAlign="center" mb={16}>
