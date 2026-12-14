@@ -231,12 +231,12 @@ const companyMenuItems: HopePageMenuItem[] = [
     icon: <FaReadme />,
     title: "About Us",
     description: "Learn why businesses choose Tradaz",
-    href: "/",
+    href: "/about",
   },
   {
     icon: <MdWorkOutline />,
     title: "Careers",
     description: "Build the future of E-commerce with us",
-    href: "/",
+    href: "/careers",
   },
 ];
