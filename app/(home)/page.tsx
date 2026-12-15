@@ -1,3 +1,4 @@
+import { ConnectedPlatformsMarquee } from "@/components/shared/ConnectedPlatformsMarquee";
 import { FeaturesMarquee } from "@/components/shared/FeaturesMarquee";
 import {
   HomePageMenu,
@@ -57,10 +58,14 @@ export default function page() {
               Scale effortlessly.
             </Text>
           </VStack>
-          <Text maxW={{ base: "full", md: "60%" }} textAlign={"center"}>
-            Run your online storefronts, physical retail branches, and vendor
-            marketplaces from one unified platform. Set up your custom brand
-            page in minutes—no coding required.
+          <Text
+            maxW={{ base: "full", md: "60%" }}
+            textAlign={"center"}
+            textStyle={"lg"}
+          >
+            Run your online storefronts, manage staff, physical retail branches,
+            and vendor marketplaces from one unified platform. Set up your
+            custom brand page in minutes no coding required.
           </Text>
           <Button size={"md"} colorPalette={"green"} px={12} asChild>
             <NextLink href="/merchant/signin">Get Started</NextLink>
@@ -85,10 +90,15 @@ export default function page() {
 
       <PageItemContainer my={8} px={12}>
         <VStack w={"full"}>
-          <Text color={"green"} textStyle="5xl">
-            How Tradaz Works
-          </Text>
+          <Text textStyle="4xl">How Tradaz Works</Text>
           <HowItWorksGrid />
+        </VStack>
+      </PageItemContainer>
+
+      <PageItemContainer my={8} px={12}>
+        <VStack w={"full"}>
+          <Text textStyle="4xl">Connected Platforms</Text>
+          <ConnectedPlatformsMarquee />
         </VStack>
       </PageItemContainer>
     </PageContainer>
