@@ -1,20 +1,36 @@
-import { Marquee } from "@chakra-ui/react";
+import { Card, Circle, HStack, Marquee, Text } from "@chakra-ui/react";
 import {
-  IoLogoJavascript,
-  IoLogoLinkedin,
-  IoLogoTwitter,
-  IoLogoVimeo,
-} from "react-icons/io";
-import { IoLogoFigma, IoLogoGitlab } from "react-icons/io5";
+  LuBadgePercent,
+  LuCircleUser,
+  LuCoins,
+  LuGlobe,
+  LuHandCoins,
+  LuMapPin,
+  LuTag,
+} from "react-icons/lu";
+import { MdOutlineQueryStats } from "react-icons/md";
 
 export const FeaturesMarquee = () => (
-  <Marquee.Root autoFill spacing="2rem">
+  <Marquee.Root autoFill pauseOnInteraction>
     <Marquee.Viewport>
       <Marquee.Content>
         {marqueeItems.map((item, i) => (
-          <Marquee.Item key={i} px="2rem">
+          <Marquee.Item key={i}>
             {item.icon && (
-              <item.icon size={24} aria-label={item.label} color={item.color} />
+              <Card.Root size={"sm"} h={8} py={5} justifyContent={'center'}>
+                <Card.Body h={"inherit"} asChild>
+                  <HStack gap={3}>
+                    <Circle
+                      size={6}
+                      bg={"bg.emphasized"}
+                      color={"bg.inverted"}
+                    >
+                      <item.icon size={14} aria-hidden />
+                    </Circle>
+                    <Text fontSize={"xs"}>{item.label}</Text>
+                  </HStack>
+                </Card.Body>
+              </Card.Root>
             )}
           </Marquee.Item>
         ))}
@@ -24,10 +40,12 @@ export const FeaturesMarquee = () => (
 );
 
 const marqueeItems = [
-  { icon: IoLogoFigma, label: "Figma", color: "#F24E1E" },
-  { icon: IoLogoTwitter, label: "Twitter", color: "#1da1f2" },
-  { icon: IoLogoLinkedin, label: "LinkedIn", color: "#0077b5" },
-  { icon: IoLogoGitlab, label: "GitLab", color: "#fc6d26" },
-  { icon: IoLogoVimeo, label: "Vimeo", color: "#1ab7ea" },
-  { icon: IoLogoJavascript, label: "JavaScript", color: "#f7df1e" },
+  { icon: LuCoins, label: "Multi-currency", bg: "#EDF5FE" },
+  { icon: LuMapPin, label: "Multiple Locations", bg: "#FFF8E7" },
+  { icon: LuTag, label: "Manage Inventories", bg: "#EDF5FE" },
+  { icon: MdOutlineQueryStats, label: "Analytics", bg: "#FBE6EA" },
+  { icon: LuCircleUser, label: "Staff Accounts", bg: "#FFF8E7" },
+  { icon: LuBadgePercent, label: "Run Discounts", bg: "#FBE6EA" },
+  { icon: LuGlobe, label: "Business Website", bg: "#EBF6F0" },
+  { icon: LuHandCoins, label: "Instant Payment Confirmation", bg: "#EBF6F0" },
 ];
