@@ -12,19 +12,16 @@ import { MdOutlineQueryStats } from "react-icons/md";
 
 export const FeaturesMarquee = () => (
   <Marquee.Root autoFill pauseOnInteraction>
+    <Marquee.Edge side="start" />
     <Marquee.Viewport>
       <Marquee.Content>
         {marqueeItems.map((item, i) => (
           <Marquee.Item key={i}>
             {item.icon && (
-              <Card.Root size={"sm"} h={8} py={5} justifyContent={'center'}>
+              <Card.Root size={"sm"} h={8} py={5} justifyContent={"center"}>
                 <Card.Body h={"inherit"} asChild>
                   <HStack gap={3}>
-                    <Circle
-                      size={6}
-                      bg={"bg.emphasized"}
-                      color={"bg.inverted"}
-                    >
+                    <Circle size={6} bg={"bg.emphasized"} color={"bg.inverted"}>
                       <item.icon size={14} aria-hidden />
                     </Circle>
                     <Text fontSize={"xs"}>{item.label}</Text>
@@ -35,17 +32,18 @@ export const FeaturesMarquee = () => (
           </Marquee.Item>
         ))}
       </Marquee.Content>
-    </Marquee.Viewport>
+    </Marquee.Viewport>{" "}
+    <Marquee.Edge side="end" />
   </Marquee.Root>
 );
 
 const marqueeItems = [
-  { icon: LuCoins, label: "Multi-currency", bg: "#EDF5FE" },
-  { icon: LuMapPin, label: "Multiple Locations", bg: "#FFF8E7" },
-  { icon: LuTag, label: "Manage Inventories", bg: "#EDF5FE" },
-  { icon: MdOutlineQueryStats, label: "Analytics", bg: "#FBE6EA" },
-  { icon: LuCircleUser, label: "Staff Accounts", bg: "#FFF8E7" },
-  { icon: LuBadgePercent, label: "Run Discounts", bg: "#FBE6EA" },
-  { icon: LuGlobe, label: "Business Website", bg: "#EBF6F0" },
-  { icon: LuHandCoins, label: "Instant Payment Confirmation", bg: "#EBF6F0" },
+  { icon: LuCoins, label: "Multi-currency" },
+  { icon: LuMapPin, label: "Multiple Locations" },
+  { icon: LuTag, label: "Manage Inventories" },
+  { icon: MdOutlineQueryStats, label: "Analytics" },
+  { icon: LuCircleUser, label: "Staff Accounts" },
+  { icon: LuBadgePercent, label: "Run Discounts" },
+  { icon: LuGlobe, label: "Business Website" },
+  { icon: LuHandCoins, label: "Instant Payment Confirmation" },
 ];

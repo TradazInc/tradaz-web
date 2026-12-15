@@ -29,7 +29,13 @@ import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
 export default function page() {
   return (
     <PageContainer px={28}>
-      <PageItemContainer py={4} bg={"bg"} position={"sticky"} top={0} zIndex={9999}>
+      <PageItemContainer
+        py={4}
+        bg={"bg"}
+        position={"sticky"}
+        top={0}
+        zIndex={9999}
+      >
         <TradazLogo h={4} />
         <HomePageMenu data={solutionsMenuItems}>
           <Button variant={"ghost"} size="sm">
@@ -54,11 +60,13 @@ export default function page() {
       </PageItemContainer>
 
       <PageItemContainer my={4} py={12} justify={"center"}>
-        <VStack alignItems={"center"}>
-          <Heading textStyle="6xl">Sell everywhere.</Heading>
-          <Heading color={"green"} textStyle="6xl">
-            Scale effortlessly.
-          </Heading>
+        <VStack alignItems={"center"} gapY={6}>
+          <VStack alignItems={"inherit"} gapY={-9}>
+            <Heading textStyle="6xl">Sell everywhere.</Heading>
+            <Heading color={"green"} textStyle="6xl">
+              Scale effortlessly.
+            </Heading>
+          </VStack>
           <Text maxW={{ base: "full", md: "60%" }} textAlign={"center"}>
             Run your online storefronts, physical retail branches, and vendor
             marketplaces from one unified platform. Set up your custom brand
