@@ -62,6 +62,7 @@ export default function page() {
             maxW={{ base: "full", md: "60%" }}
             textAlign={"center"}
             textStyle={"lg"}
+            color={"fg.muted"}
           >
             Run your online storefronts, manage staff, physical retail branches,
             and vendor marketplaces from one unified platform. Set up your
@@ -89,15 +90,27 @@ export default function page() {
       </PageItemContainer>
 
       <PageItemContainer my={8} px={12}>
-        <VStack w={"full"}>
-          <Text textStyle="4xl">How Tradaz Works</Text>
+        <VStack w={"full"} gapY={8}>
+          <VStack>
+            <Text textStyle="4xl">How Tradaz Works</Text>
+            <Text color={"fg.muted"}>
+              Launching and managing your multi-store retail business is
+              straightforward.
+            </Text>
+          </VStack>
           <HowItWorksGrid />
         </VStack>
       </PageItemContainer>
 
       <PageItemContainer my={8} px={12}>
-        <VStack w={"full"}>
-          <Text textStyle="4xl">Connected Platforms</Text>
+        <VStack w={"full"} gapY={8}>
+          <VStack>
+            <Text textStyle="4xl">Connected Platforms</Text>
+            <Text color={"fg.muted"}>
+              These business tools and many more to come, work well with your
+              Tradaz business
+            </Text>
+          </VStack>
           <ConnectedPlatformsMarquee />
         </VStack>
       </PageItemContainer>
