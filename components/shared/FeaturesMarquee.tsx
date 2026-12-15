@@ -1,4 +1,4 @@
-import { Avatar, Card, Circle, HStack, Marquee, Text } from "@chakra-ui/react";
+import { Avatar, Card, HStack, Marquee, Text } from "@chakra-ui/react";
 import {
   LuBadgePercent,
   LuCircleUser,
@@ -34,7 +34,7 @@ export const FeaturesMarquee = () => (
           </Marquee.Item>
         ))}
       </Marquee.Content>
-    </Marquee.Viewport>{" "}
+    </Marquee.Viewport>
     <Marquee.Edge side="end" />
   </Marquee.Root>
 );
