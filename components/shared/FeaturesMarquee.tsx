@@ -1,3 +1,5 @@
+"use client"
+
 import { Avatar, Card, HStack, Marquee, Text } from "@chakra-ui/react";
 import {
   LuBadgePercent,
