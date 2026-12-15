@@ -99,7 +99,7 @@ export const HowItWorksCard = ({
         </Link>
       </VStack>
 
-      <Box flex={1} w="full" overflow="hidden" rounded="2xl" bg="bg.subtle">
+      <Box flex={1} w="full" overflow="hidden" borderWidth="2px" bg="bg.subtle">
         <Image
           objectFit="cover"
           w="full"
