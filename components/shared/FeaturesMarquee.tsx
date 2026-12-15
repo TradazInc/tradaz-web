@@ -1,4 +1,4 @@
-import { Card, Circle, HStack, Marquee, Text } from "@chakra-ui/react";
+import { Avatar, Card, Circle, HStack, Marquee, Text } from "@chakra-ui/react";
 import {
   LuBadgePercent,
   LuCircleUser,
@@ -21,9 +21,11 @@ export const FeaturesMarquee = () => (
               <Card.Root size={"sm"} h={8} py={5} justifyContent={"center"}>
                 <Card.Body h={"inherit"} asChild>
                   <HStack gap={3}>
-                    <Circle size={6} bg={"bg.emphasized"} color={"bg.inverted"}>
-                      <item.icon size={14} aria-hidden />
-                    </Circle>
+                    <Avatar.Root boxSize={6}>
+                      <Avatar.Fallback>
+                        <item.icon size={14} aria-hidden />
+                      </Avatar.Fallback>
+                    </Avatar.Root>
                     <Text fontSize={"xs"}>{item.label}</Text>
                   </HStack>
                 </Card.Body>
