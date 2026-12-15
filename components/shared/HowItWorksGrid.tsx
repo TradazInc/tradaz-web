@@ -32,6 +32,7 @@ export const HowItWorksGridCard = ({
       w="full"
       border={"none"}
       bg={"bg.subtle"}
+      rounded={'4xl'}
     >
       <Card.Body>
         <Card.Title mb="2" textStyle={"2xl"} asChild>
@@ -40,7 +41,7 @@ export const HowItWorksGridCard = ({
         <Card.Description textStyle={"lg"}>{description}</Card.Description>
       </Card.Body>
       <Card.Footer>
-        <Button variant={"ghost"} textStyle={"lg"} asChild>
+        <Button variant={"ghost"} textStyle={"lg"} color={'green'} asChild>
           <NextLink href={href}>
             Learn more <FaArrowRight />
           </NextLink>
