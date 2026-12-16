@@ -18,7 +18,7 @@ interface Billing {
 
 const BillingCard = ({ billing }: { billing: Billing }) => {
   return (
-    <Card.Root minW={54} flex={1}>
+    <Card.Root flex={1}>
       <Card.Body gap={2}>
         <Card.Title>{billing.title}</Card.Title>
         <Card.Description color={"fg.muted"}>
