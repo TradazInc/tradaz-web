@@ -7,9 +7,9 @@ export const ConnectedPlatformsMarquee = () => (
     <Marquee.Edge side="start" />
     <Marquee.Viewport>
       <Marquee.Content>
-        {connectedPlatforms.map((item) => (
-          <Marquee.Item key={item.label} px="2rem">
-            <ConnectedPlatformImage platform={item} />
+        {connectedPlatforms.map((platform, index) => (
+          <Marquee.Item key={index} px="2rem">
+            <ConnectedPlatformImage platform={platform} />
           </Marquee.Item>
         ))}
       </Marquee.Content>
