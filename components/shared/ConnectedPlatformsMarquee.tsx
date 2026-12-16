@@ -19,8 +19,9 @@ export const ConnectedPlatformsMarquee = () => (
 );
 
 const connectedPlatforms = [
-  { src: "/OPay_id6sbCso4N_1.svg", label: "Opay" },
-  { src: "/Moniepoint_Group_Logo_0.svg", label: "Moniepoint" },
-  { src: "/Paystack_idSL4BuSLF_0.svg", label: "Paystack" },
-  { src: "/Monnify_idd_hoTCde_1.svg", label: "Monnify" },
+  { src: "/opay.svg", label: "Opay" },
+  { src: "/moniepoint.svg", label: "Moniepoint" },
+  { src: "/paystack.svg", label: "Paystack" },
+  { src: "/monnify.svg", label: "Monnify" },
+  { src: "/resend.svg", label: "Resend" },
 ];
