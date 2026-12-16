@@ -1,3 +1,4 @@
+import { BillingStack } from "@/components/shared/BillingStack";
 import { ConnectedPlatformsMarquee } from "@/components/shared/ConnectedPlatformsMarquee";
 import { FeaturesMarquee } from "@/components/shared/FeaturesMarquee";
 import {
@@ -138,6 +139,18 @@ export default function page() {
             <RatingStack />
           </HStack>
           <ReviewMarquee />
+        </VStack>
+      </PageItemContainer>
+
+      <PageItemContainer>
+        <VStack w={"full"} gapY={8}>
+          <VStack>
+            <Text textStyle="4xl">Save up to 20% on a yearly plan</Text>
+            <Text color={"fg.muted"}>
+              Pay less for more subscription coverage when you bulk purchase.
+            </Text>
+          </VStack>
+          <BillingStack />
         </VStack>
       </PageItemContainer>
     </PageContainer>
