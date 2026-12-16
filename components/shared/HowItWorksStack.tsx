@@ -11,7 +11,7 @@ import {
 import NextLink from "next/link";
 import { FaArrowRight } from "react-icons/fa6";
 
-export const HowItWorksGrid = () => {
+export const HowItWorksStack = () => {
   return (
     <VStack
       w={"full"}

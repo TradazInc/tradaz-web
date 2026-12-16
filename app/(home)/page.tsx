@@ -4,10 +4,14 @@ import {
   HomePageMenu,
   HopePageMenuItem,
 } from "@/components/shared/HomePageMenu";
-import { HowItWorksGrid } from "@/components/shared/HowItWorksGrid";
+import { HowItWorksStack } from "@/components/shared/HowItWorksStack";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
-import { SMEAvatarStack } from "@/components/shared/SMEAvatarStack";
+import {
+  RatingStack,
+  SMEAvatarStack,
+  VerifyStack,
+} from "@/components/shared/TrustedBySection";
 import { TradazDashboard } from "@/components/shared/TradazDashboard";
 import { TradazLogo } from "@/components/shared/TradazLogo";
 import { ColorModeButton } from "@/components/ui/color-mode";
@@ -110,7 +114,7 @@ export default function page() {
               straightforward.
             </Text>
           </VStack>
-          <HowItWorksGrid />
+          <HowItWorksStack />
         </VStack>
       </PageItemContainer>
 
@@ -137,25 +141,8 @@ export default function page() {
             justifyContent={"center"}
             separator={<StackSeparator alignSelf={"stretch"} />}
           >
-            <VStack alignItems={"center"}>
-              <TbShieldCheck />
-              <Text>Worry-free</Text>
-              <Text textAlign={"center"} color={"fg.muted"}>
-                99.9% Checkout & POS Uptime
-              </Text>
-            </VStack>
-
-            <VStack alignItems={"center"}>
-              <HStack>
-                <For each={stars}>
-                  {(star) => <IoIosStar key={star} color={"gold"} />}
-                </For>
-              </HStack>
-              <Text>Excellent rating</Text>
-              <Text textAlign={"center"} color={"fg.muted"}>
-                Based on verified reviews
-              </Text>
-            </VStack>
+            <VerifyStack />
+            <RatingStack />
           </HStack>
           <Button size={"md"} colorPalette={"blue"} px={12} asChild>
             <NextLink href="/merchant/signin">
@@ -167,8 +154,6 @@ export default function page() {
     </PageContainer>
   );
 }
-
-const stars = [1, 2, 3, 4, 5];
 
 const solutionsMenuItems: HopePageMenuItem[] = [
   {
