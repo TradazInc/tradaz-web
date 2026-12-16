@@ -7,18 +7,17 @@ import {
 import { HowItWorksStack } from "@/components/shared/HowItWorksStack";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
+import { TradazDashboard } from "@/components/shared/TradazDashboard";
+import { TradazLogo } from "@/components/shared/TradazLogo";
 import {
   RatingStack,
   SMEAvatarStack,
   VerifyStack,
 } from "@/components/shared/TrustedBySection";
-import { TradazDashboard } from "@/components/shared/TradazDashboard";
-import { TradazLogo } from "@/components/shared/TradazLogo";
 import { ColorModeButton } from "@/components/ui/color-mode";
 import {
   Box,
   Button,
-  For,
   HStack,
   Spacer,
   StackSeparator,
@@ -28,10 +27,8 @@ import {
 import NextLink from "next/link";
 import { FaGlobeAfrica, FaReadme } from "react-icons/fa";
 import { GiReceiveMoney } from "react-icons/gi";
-import { IoIosStar } from "react-icons/io";
 import { LuChevronDown, LuUsers } from "react-icons/lu";
 import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
-import { TbShieldCheck } from "react-icons/tb";
 
 export default function page() {
   return (
