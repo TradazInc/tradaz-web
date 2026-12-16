@@ -9,26 +9,7 @@ export const ConnectedPlatformsMarquee = () => (
       <Marquee.Content>
         {connectedPlatforms.map((item) => (
           <Marquee.Item key={item.label} px="2rem">
-            {item.srcDark ? (
-              <>
-                <Image
-                  src={item.src}
-                  alt={item.label}
-                  h={8}
-                  w="auto"
-                  _light={{ display: "none" }}
-                />
-                <Image
-                  src={item.srcDark}
-                  alt={item.label}
-                  h={8}
-                  w="auto"
-                  _dark={{ display: "none" }}
-                />
-              </>
-            ) : (
-              <Image src={item.src} alt={item.label} h={8} w="auto" />
-            )}
+            <ConnectedPlatformImage platform={item} />
           </Marquee.Item>
         ))}
       </Marquee.Content>
@@ -37,7 +18,40 @@ export const ConnectedPlatformsMarquee = () => (
   </Marquee.Root>
 );
 
-const connectedPlatforms: { src: string; srcDark?: string; label: string }[] = [
+interface ConnectedPlatform {
+  src: string;
+  srcDark?: string;
+  label: string;
+}
+
+const ConnectedPlatformImage = ({
+  platform,
+}: {
+  platform: ConnectedPlatform;
+}) => {
+  return platform.srcDark ? (
+    <>
+      <Image
+        src={platform.src}
+        alt={platform.label}
+        h={8}
+        w="auto"
+        _light={{ display: "none" }}
+      />
+      <Image
+        src={platform.srcDark}
+        alt={platform.label}
+        h={8}
+        w="auto"
+        _dark={{ display: "none" }}
+      />
+    </>
+  ) : (
+    <Image src={platform.src} alt={platform.label} h={8} w="auto" />
+  );
+};
+
+const connectedPlatforms: ConnectedPlatform[] = [
   { src: "/opay.svg", label: "Opay" },
   { src: "/moniepoint.svg", label: "Moniepoint" },
   { src: "/paystack.svg", label: "Paystack" },
