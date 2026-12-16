@@ -19,7 +19,7 @@ import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
 
 export default function page() {
   return (
-    <PageContainer px={28}>
+    <PageContainer px={32}>
       <PageItemContainer
         py={4}
         bg={"bg"}
@@ -74,11 +74,11 @@ export default function page() {
         </VStack>
       </PageItemContainer>
 
-      <PageItemContainer my={4} px={12}>
+      <PageItemContainer my={4}>
         <FeaturesMarquee />
       </PageItemContainer>
 
-      <PageItemContainer my={4} px={12} justify={"center"}>
+      <PageItemContainer my={4} justify={"center"}>
         <Box
           borderWidth="6px"
           display="flex"
@@ -89,7 +89,7 @@ export default function page() {
         </Box>
       </PageItemContainer>
 
-      <PageItemContainer my={8} px={12}>
+      <PageItemContainer my={8}>
         <VStack w={"full"} gapY={8}>
           <VStack>
             <Text textStyle="4xl">How Tradaz Works</Text>
@@ -102,7 +102,7 @@ export default function page() {
         </VStack>
       </PageItemContainer>
 
-      <PageItemContainer my={8} px={12}>
+      <PageItemContainer my={8}>
         <VStack w={"full"} gapY={8}>
           <VStack>
             <Text textStyle="4xl">Connected Platforms</Text>
