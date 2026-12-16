@@ -50,7 +50,7 @@ export const HowItWorksCard = ({
   return (
     <Stack
       direction={{ base: "column", md: reversed ? "row-reverse" : "row" }}
-      align={{ base: "stretch", md: "center" }}
+      align={{ base: "stretch", md: "flex-start" }}
       gap={{ base: 8, md: 16 }}
       w="full"
       colorPalette={"green"}
@@ -59,7 +59,6 @@ export const HowItWorksCard = ({
         <HStack>
           <Text
             textStyle={{ base: "3xl", md: "4xl" }}
-            fontWeight="bold"
             lineHeight="1"
             color="colorPalette.fg"
           >
@@ -68,7 +67,6 @@ export const HowItWorksCard = ({
 
           <Text
             textStyle={{ base: "2xl", md: "3xl" }}
-            fontWeight="bold"
             letterSpacing="tight"
           >
             {title}
