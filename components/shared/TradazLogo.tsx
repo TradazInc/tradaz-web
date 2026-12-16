@@ -1,5 +1,3 @@
-"use client";
-
 import tradazDark from "@/public/tradazDark.png";
 import tradazLight from "@/public/tradazLight.png";
 import { Image, ImageProps } from "@chakra-ui/react";
@@ -19,8 +17,7 @@ export const TradazLogo = (props: ImageProps) => (
     <Image
       src={tradazDark.src}
       {...logoImageStyles}
-      display="none"
-      _dark={{ display: "block" }}
+      _light={{ display: "none" }}
       {...props}
     />
   </>
