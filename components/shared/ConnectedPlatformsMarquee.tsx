@@ -54,7 +54,11 @@ const ConnectedPlatformImage = ({
 const connectedPlatforms: ConnectedPlatform[] = [
   { src: "/opay.svg", label: "Opay" },
   { src: "/moniepoint.svg", label: "Moniepoint" },
-  { src: "/paystack.svg", label: "Paystack" },
+  {
+    src: "/paystackLight.svg",
+    srcDark: "/paystackDark.svg",
+    label: "Paystack",
+  },
   { src: "/monnify.svg", label: "Monnify" },
   { src: "/resendLight.svg", srcDark: "/resendDark.svg", label: "Resend" },
 ];
