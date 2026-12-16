@@ -7,9 +7,9 @@ export const ReviewMarquee = () => (
   <Marquee.Root pauseOnInteraction>
     <Marquee.Viewport>
       <Marquee.Content>
-        {reviews.map((item, i) => (
-          <Marquee.Item key={i} px="1rem">
-            <ReviewCard item={item} />
+        {reviews.map((review, index) => (
+          <Marquee.Item key={index} px="1rem">
+            <ReviewCard review={review} />
           </Marquee.Item>
         ))}
       </Marquee.Content>
@@ -17,7 +17,7 @@ export const ReviewMarquee = () => (
   </Marquee.Root>
 );
 
-const ReviewCard = ({ item }: { item: Review }) => {
+const ReviewCard = ({ review }: { review: Review }) => {
   return (
     <Card.Root maxW="sm" h="full">
       <Card.Body>
@@ -29,19 +29,19 @@ const ReviewCard = ({ item }: { item: Review }) => {
           </HStack>
 
           <Card.Description color="fg.muted" textStyle="md" minH="16">
-            "{item.content}"
+            "{review.content}"
           </Card.Description>
 
           <HStack gap="3" mt="1">
             <Avatar.Root size="sm">
-              <Avatar.Image src={item.avatar} />
-              <Avatar.Fallback name={item.name} />
+              <Avatar.Image src={review.avatar} />
+              <Avatar.Fallback name={review.name} />
             </Avatar.Root>
             <Box textStyle="sm">
               <Box fontWeight="medium" color="fg">
-                {item.name}
+                {review.name}
               </Box>
-              <Box color="fg.muted">{item.role}</Box>
+              <Box color="fg.muted">{review.role}</Box>
             </Box>
           </HStack>
         </Stack>

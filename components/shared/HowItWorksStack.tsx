@@ -20,7 +20,7 @@ export const HowItWorksStack = () => {
     >
       {steps.map((step, index) => (
         <HowItWorksCard
-          key={step.title}
+          key={index}
           {...step}
           step={index + 1}
           reversed={index % 2 === 1}
