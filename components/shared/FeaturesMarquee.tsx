@@ -17,7 +17,7 @@ export const FeaturesMarquee = () => (
     <Marquee.Edge side="start" />
     <Marquee.Viewport>
       <Marquee.Content>
-        {marqueeItems.map((item, i) => (
+        {features.map((item, i) => (
           <Marquee.Item key={i}>
             {item.icon && (
               <Card.Root size={"sm"} h={8} py={5} justifyContent={"center"}>
@@ -41,7 +41,7 @@ export const FeaturesMarquee = () => (
   </Marquee.Root>
 );
 
-const marqueeItems = [
+const features = [
   { icon: LuCoins, label: "Multi-currency" },
   { icon: LuMapPin, label: "Multiple Locations" },
   { icon: LuTag, label: "Manage Inventories" },

@@ -7,13 +7,10 @@ import {
 import { HowItWorksStack } from "@/components/shared/HowItWorksStack";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
+import { ReviewMarquee } from "@/components/shared/ReviewMarquee";
 import { TradazDashboard } from "@/components/shared/TradazDashboard";
 import { TradazLogo } from "@/components/shared/TradazLogo";
-import {
-  RatingStack,
-  SMEAvatarStack,
-  VerifyStack,
-} from "@/components/shared/TrustedBySection";
+import { RatingStack, VerifyStack } from "@/components/shared/TrustedBySection";
 import { ColorModeButton } from "@/components/ui/color-mode";
 import {
   Box,
@@ -128,9 +125,8 @@ export default function page() {
         </VStack>
       </PageItemContainer>
 
-      <PageItemContainer p={20}>
+      <PageItemContainer py={20}>
         <VStack w={"full"} alignItems={"center"} gapY={8}>
-          <SMEAvatarStack />
           <Text textStyle="4xl">Trusted by more than 10 thousand SMEs</Text>
           <HStack
             gap={8}
@@ -141,11 +137,7 @@ export default function page() {
             <VerifyStack />
             <RatingStack />
           </HStack>
-          <Button size={"md"} colorPalette={"blue"} px={12} asChild>
-            <NextLink href="/merchant/signin">
-              Explore Live Storefronts
-            </NextLink>
-          </Button>
+          <ReviewMarquee />
         </VStack>
       </PageItemContainer>
     </PageContainer>

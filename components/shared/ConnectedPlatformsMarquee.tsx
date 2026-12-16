@@ -7,9 +7,9 @@ export const ConnectedPlatformsMarquee = () => (
     <Marquee.Edge side="start" />
     <Marquee.Viewport>
       <Marquee.Content>
-        {marqueeItems.map((item) => (
+        {connectedPlatforms.map((item) => (
           <Marquee.Item key={item.label} px="2rem">
-            <Image src={item.src} alt={item.label} h="2.5rem" w="auto" />
+            <Image src={item.src} alt={item.label} h={8} w="auto" />
           </Marquee.Item>
         ))}
       </Marquee.Content>
@@ -18,7 +18,7 @@ export const ConnectedPlatformsMarquee = () => (
   </Marquee.Root>
 );
 
-const marqueeItems = [
+const connectedPlatforms = [
   { src: "/OPay_id6sbCso4N_1.svg", label: "Opay" },
   { src: "/Moniepoint_Group_Logo_0.svg", label: "Moniepoint" },
   { src: "/Paystack_idSL4BuSLF_0.svg", label: "Paystack" },

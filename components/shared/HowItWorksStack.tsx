@@ -30,12 +30,8 @@ export const HowItWorksStack = () => {
   );
 };
 
-interface GridCardProps {
-  title: string;
-  description: string;
-  href: string;
-  image: string;
-  step?: number;
+interface GridCardProps extends Step {
+  step: number;
   reversed?: boolean;
 }
 
@@ -65,10 +61,7 @@ export const HowItWorksCard = ({
             {String(step).padStart(2, "0")}
           </Text>
 
-          <Text
-            textStyle={{ base: "2xl", md: "3xl" }}
-            letterSpacing="tight"
-          >
+          <Text textStyle={{ base: "2xl", md: "3xl" }} letterSpacing="tight">
             {title}
           </Text>
         </HStack>
@@ -110,7 +103,14 @@ export const HowItWorksCard = ({
   );
 };
 
-const steps: GridCardProps[] = [
+interface Step {
+  title: string;
+  description: string;
+  href: string;
+  image: string;
+}
+
+const steps: Step[] = [
   {
     title: "Brand & Storefront Setup",
     description:
