@@ -16,14 +16,14 @@ export const ConnectedPlatformsMarquee = () => (
                   alt={item.label}
                   h={8}
                   w="auto"
-                  _dark={{ display: "none" }}
+                  _light={{ display: "none" }}
                 />
                 <Image
                   src={item.srcDark}
                   alt={item.label}
                   h={8}
                   w="auto"
-                  _light={{ display: "none" }}
+                  _dark={{ display: "none" }}
                 />
               </>
             ) : (

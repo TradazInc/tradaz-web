@@ -11,13 +11,13 @@ export const TradazLogo = (props: ImageProps) => (
     <Image
       src={tradazLight.src}
       {...logoImageStyles}
-      _dark={{ display: "none" }}
+      _light={{ display: "none" }}
       {...props}
     />
     <Image
       src={tradazDark.src}
       {...logoImageStyles}
-      _light={{ display: "none" }}
+      _dark={{ display: "none" }}
       {...props}
     />
   </>

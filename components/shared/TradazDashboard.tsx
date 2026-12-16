@@ -17,14 +17,13 @@ export const TradazDashboard = (props: ImageProps) => (
     <Image
       {...dashboardImageStyles}
       src={dashboardLight.src}
-      _dark={{ display: "none" }}
+      _light={{ display: "none" }}
       {...props}
     />
     <Image
       {...dashboardImageStyles}
       src={dashboardDark.src}
-      display="none"
-      _dark={{ display: "block" }}
+      _dark={{ display: "none" }}
       {...props}
     />
   </>
