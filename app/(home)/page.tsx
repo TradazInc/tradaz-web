@@ -5,6 +5,7 @@ import {
   HomePageMenu,
   HopePageMenuItem,
 } from "@/components/shared/HomePageMenu";
+import { HomeFooter } from "@/components/shared/HomeFooter";
 import { HowItWorksStack } from "@/components/shared/HowItWorksStack";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
@@ -152,6 +153,10 @@ export default function page() {
           </VStack>
           <BillingStack />
         </VStack>
+      </PageItemContainer>
+
+      <PageItemContainer mt={20} mb={8}>
+        <HomeFooter />
       </PageItemContainer>
     </PageContainer>
   );
