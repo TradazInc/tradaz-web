@@ -25,7 +25,7 @@ import NextLink from "next/link";
 import { FaGlobeAfrica, FaReadme } from "react-icons/fa";
 import { GiReceiveMoney } from "react-icons/gi";
 import { IoIosStar } from "react-icons/io";
-import { LuChevronDown, LuShieldCheck, LuUsers } from "react-icons/lu";
+import { LuChevronDown, LuUsers } from "react-icons/lu";
 import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
 import { TbShieldCheck } from "react-icons/tb";
 
