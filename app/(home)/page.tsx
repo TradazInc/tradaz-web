@@ -127,7 +127,7 @@ export default function page() {
         </VStack>
       </PageItemContainer>
 
-      <PageItemContainer p={12}>
+      <PageItemContainer p={20}>
         <VStack w={"full"} alignItems={"center"} gapY={8}>
           <SMEAvatarStack />
           <Text textStyle="4xl">Trusted by more than 10 thousand SMEs</Text>

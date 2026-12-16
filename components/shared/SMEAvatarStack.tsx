@@ -10,7 +10,7 @@ export const SMEAvatarStack = () => {
         </Avatar.Root>
       ))}
       <Avatar.Root>
-        <Avatar.Fallback>+3</Avatar.Fallback>
+        <Avatar.Fallback>+93</Avatar.Fallback>
       </Avatar.Root>
     </AvatarGroup>
   );
