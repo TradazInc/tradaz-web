@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { createFetchResponseSchema } from "../utilities/fetchResponse";
-import { Gateway } from "./enums";
+import { Gateway, subaccountGateways } from "./enums";
 
 // Get
 export const GetSubaccountOutputSchema = z.object({
   id: z.cuid2(),
-  gateway: z.enum(Gateway),
+  gateway: z.enum(subaccountGateways),
   subAccountId: z.string(),
   createdAt: z.iso.datetime(),
   organizationId: z.cuid2(),
@@ -14,7 +14,7 @@ export type GetSubaccountOutputData = z.infer<typeof GetSubaccountOutputSchema>;
 
 // Get All
 export const GetAllSubaccountQuerySchema = z.object({
-  gateway: z.enum(Gateway).optional(),
+  gateway: z.enum(subaccountGateways).optional(),
   organizationId: z.cuid2().optional(),
   cursor: z.cuid2().optional(),
   pageSize: z.number().positive().optional(),
@@ -29,7 +29,7 @@ export type GetAllSubaccountOutputData = z.infer<
 
 // Create
 export const CreateSubaccountInputSchema = z.object({
-  gateway: z.enum(Gateway, { error: "select a gateway" }),
+  gateway: z.enum(subaccountGateways, { error: "select a gateway" }),
 
   bankCode: z
     .string({ error: "bank code is required" })

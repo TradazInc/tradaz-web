@@ -85,7 +85,7 @@ export const subaccountDialog = createOverlay<Props>(
         createListCollection({
           items: [
             { label: "Paystack", value: Gateway.paystack },
-            { label: "Moniepoint", value: Gateway.moniepoint },
+            { label: "Monnify", value: Gateway.monnify },
           ],
         }),
       [],

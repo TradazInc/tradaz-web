@@ -1,11 +1,11 @@
 import { z } from "zod";
-import { Gateway } from "./enums";
+import { Gateway, subaccountGateways } from "./enums";
 import { createFetchResponseSchema } from "../utilities/fetchResponse";
 
 // Get All
 export const GetAllBanksQuerySchema = z
   .object({
-    gateway: z.enum(Gateway, { error: "Gateway is required" }),
+    gateway: z.enum(subaccountGateways, { error: "Gateway is required" }),
     country: z.string().min(2, { error: "Invalid country name" }).optional(),
     cursor: z.string().optional(),
     pageSize: z.number().positive().optional(),

@@ -13,8 +13,10 @@ export enum OrderStatus {
 export enum Gateway {
   opay = "opay",
   moniepoint = "moniepoint",
+  monnify = "monnify",
   paystack = "paystack",
 }
+export const subaccountGateways = [Gateway.paystack, Gateway.monnify] as const; // Gateways that support subaccounts (web checkout)
 
 export enum Gender {
   male = "male",
