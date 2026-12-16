@@ -7,15 +7,27 @@ import {
 import { HowItWorksGrid } from "@/components/shared/HowItWorksGrid";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
+import { SMEAvatarStack } from "@/components/shared/SMEAvatarStack";
 import { TradazDashboard } from "@/components/shared/TradazDashboard";
 import { TradazLogo } from "@/components/shared/TradazLogo";
 import { ColorModeButton } from "@/components/ui/color-mode";
-import { Box, Button, Spacer, Text, VStack } from "@chakra-ui/react";
+import {
+  Box,
+  Button,
+  For,
+  HStack,
+  Spacer,
+  StackSeparator,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
 import NextLink from "next/link";
 import { FaGlobeAfrica, FaReadme } from "react-icons/fa";
 import { GiReceiveMoney } from "react-icons/gi";
-import { LuChevronDown, LuUsers } from "react-icons/lu";
+import { IoIosStar } from "react-icons/io";
+import { LuChevronDown, LuShieldCheck, LuUsers } from "react-icons/lu";
 import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
+import { TbShieldCheck } from "react-icons/tb";
 
 export default function page() {
   return (
@@ -114,9 +126,49 @@ export default function page() {
           <ConnectedPlatformsMarquee />
         </VStack>
       </PageItemContainer>
+
+      <PageItemContainer p={12}>
+        <VStack w={"full"} alignItems={"center"} gapY={8}>
+          <SMEAvatarStack />
+          <Text textStyle="4xl">Trusted by more than 10 thousand SMEs</Text>
+          <HStack
+            gap={8}
+            w={"full"}
+            justifyContent={"center"}
+            separator={<StackSeparator alignSelf={"stretch"} />}
+          >
+            <VStack alignItems={"center"}>
+              <TbShieldCheck />
+              <Text>Worry-free</Text>
+              <Text textAlign={"center"} color={"fg.muted"}>
+                99.9% Checkout & POS Uptime
+              </Text>
+            </VStack>
+
+            <VStack alignItems={"center"}>
+              <HStack>
+                <For each={stars}>
+                  {(star) => <IoIosStar key={star} color={"gold"} />}
+                </For>
+              </HStack>
+              <Text>Excellent rating</Text>
+              <Text textAlign={"center"} color={"fg.muted"}>
+                Based on verified reviews
+              </Text>
+            </VStack>
+          </HStack>
+          <Button size={"md"} colorPalette={"blue"} px={12} asChild>
+            <NextLink href="/merchant/signin">
+              Explore Live Storefronts
+            </NextLink>
+          </Button>
+        </VStack>
+      </PageItemContainer>
     </PageContainer>
   );
 }
+
+const stars = [1, 2, 3, 4, 5];
 
 const solutionsMenuItems: HopePageMenuItem[] = [
   {
