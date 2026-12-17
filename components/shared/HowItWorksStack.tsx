@@ -46,7 +46,7 @@ export const HowItWorksCard = ({
   return (
     <Stack
       w={"full"}
-      colorPalette={"green"}
+      colorPalette={"gold"}
       gap={{ base: 8, md: 16 }}
       align={{ base: "stretch", md: "flex-start" }}
       separator={<StackSeparator alignSelf={"stretch"} />}

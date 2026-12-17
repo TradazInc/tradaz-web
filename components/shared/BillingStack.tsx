@@ -29,7 +29,7 @@ const BillingCard = ({ billing }: { billing: Billing }) => {
         </Text>
       </Card.Body>
       <Card.Footer>
-        <Button variant="solid" w={"full"} colorPalette={"green"}>
+        <Button variant="solid" w={"full"} colorPalette={"blue"}>
           Start Free Trial
         </Button>
       </Card.Footer>
