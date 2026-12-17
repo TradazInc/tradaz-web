@@ -31,11 +31,7 @@ import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
 
 export default function page() {
   return (
-    <PageContainer
-      px={32}
-      borderEndColor={"border.emphasized"}
-      borderStartColor={"border.emphasized"}
-    >
+    <PageContainer px={8} mx={24}>
       <PageItemContainer
         py={4}
         bg={"bg"}
