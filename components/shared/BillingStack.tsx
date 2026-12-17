@@ -2,7 +2,11 @@ import { Button, Card, FormatNumber, Stack, Text } from "@chakra-ui/react";
 
 export const BillingStack = () => {
   return (
-    <Stack direction={{ base: "column", md: "row" }}>
+    <Stack
+      direction={{ base: "column", md: "row" }}
+      justify={{ base: undefined, md: "center" }}
+      gap={12}
+    >
       {billings.map((billing, index) => (
         <BillingCard key={index} billing={billing} />
       ))}
@@ -18,10 +22,10 @@ interface Billing {
 
 const BillingCard = ({ billing }: { billing: Billing }) => {
   return (
-    <Card.Root flex={1}>
+    <Card.Root flex={1} maxW={60}>
       <Card.Body gap={2}>
         <Card.Title>{billing.title}</Card.Title>
-        <Card.Description color={"fg.muted"}>
+        <Card.Description color={"fg.muted"} flex={1}>
           {billing.description}
         </Card.Description>
         <Text textStyle="2xl" fontWeight="medium" letterSpacing="tight" mt="2">
@@ -39,28 +43,16 @@ const BillingCard = ({ billing }: { billing: Billing }) => {
 
 const billings: Billing[] = [
   {
-    title: "Tradaz Starter",
+    title: "Tradaz Free",
     description:
       "Start your business with a simple website, record sales & manage orders efficiently.",
-    price: 15000,
+    price: 0,
   },
   {
     title: "Tradaz Pro",
     description:
       "Set up your own sales system with features designed to help you manage your customer base and grow it.",
     price: 25000,
-  },
-  {
-    title: "Tradaz Growth",
-    description:
-      "Automate your business & grow with features that help you manage orders, staff & customers from different channels & locations.",
-    price: 35000,
-  },
-  {
-    title: "Tradaz Scale",
-    description:
-      "Create an efficient operation system with advanced features that let you oversee staff actions, revenue per location & local + international orders.",
-    price: 45000,
   },
   {
     title: "Tradaz Premium",
