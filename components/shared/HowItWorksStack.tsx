@@ -45,11 +45,12 @@ export const HowItWorksCard = ({
 }: GridCardProps) => {
   return (
     <Stack
-      direction={{ base: "column", md: reversed ? "row-reverse" : "row" }}
-      align={{ base: "stretch", md: "flex-start" }}
-      gap={{ base: 8, md: 16 }}
-      w="full"
+      w={"full"}
       colorPalette={"green"}
+      gap={{ base: 8, md: 16 }}
+      align={{ base: "stretch", md: "flex-start" }}
+      separator={<StackSeparator alignSelf={"stretch"} />}
+      direction={{ base: "column", md: reversed ? "row-reverse" : "row" }}
     >
       <VStack flex={1} align="start" gap={5}>
         <HStack>

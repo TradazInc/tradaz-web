@@ -1,11 +1,11 @@
 import { BillingStack } from "@/components/shared/BillingStack";
 import { ConnectedPlatformsMarquee } from "@/components/shared/ConnectedPlatformsMarquee";
 import { FeaturesMarquee } from "@/components/shared/FeaturesMarquee";
+import { HomeFooter } from "@/components/shared/HomeFooter";
 import {
   HomePageMenu,
   HopePageMenuItem,
 } from "@/components/shared/HomePageMenu";
-import { HomeFooter } from "@/components/shared/HomeFooter";
 import { HowItWorksStack } from "@/components/shared/HowItWorksStack";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
@@ -31,7 +31,11 @@ import { MdOutlineInventory2, MdWorkOutline } from "react-icons/md";
 
 export default function page() {
   return (
-    <PageContainer px={32}>
+    <PageContainer
+      px={32}
+      borderEndColor={"border.emphasized"}
+      borderStartColor={"border.emphasized"}
+    >
       <PageItemContainer
         py={4}
         bg={"bg"}
@@ -62,7 +66,7 @@ export default function page() {
         </Button>
       </PageItemContainer>
 
-      <PageItemContainer my={4} py={12}>
+      <PageItemContainer py={16}>
         <VStack alignItems={"center"} gapY={6}>
           <VStack alignItems={"inherit"} gapY={-9}>
             <Text textStyle="6xl">Sell everywhere.</Text>
@@ -86,11 +90,11 @@ export default function page() {
         </VStack>
       </PageItemContainer>
 
-      <PageItemContainer my={4}>
+      <PageItemContainer py={4}>
         <FeaturesMarquee />
       </PageItemContainer>
 
-      <PageItemContainer my={4} justify={"center"}>
+      <PageItemContainer py={6} justify={"center"}>
         <Box
           borderWidth="6px"
           display="flex"
@@ -101,7 +105,7 @@ export default function page() {
         </Box>
       </PageItemContainer>
 
-      <PageItemContainer my={8}>
+      <PageItemContainer py={10}>
         <VStack w={"full"} gapY={8}>
           <VStack>
             <Text textStyle="4xl">How Tradaz Works</Text>
@@ -114,7 +118,7 @@ export default function page() {
         </VStack>
       </PageItemContainer>
 
-      <PageItemContainer my={8}>
+      <PageItemContainer py={24}>
         <VStack w={"full"} gapY={8}>
           <VStack>
             <Text textStyle="4xl">Connected Platforms</Text>
@@ -143,7 +147,7 @@ export default function page() {
         </VStack>
       </PageItemContainer>
 
-      <PageItemContainer>
+      <PageItemContainer py={16}>
         <VStack w={"full"} gapY={8}>
           <VStack>
             <Text textStyle="4xl">Save up to 20% on a yearly plan</Text>
