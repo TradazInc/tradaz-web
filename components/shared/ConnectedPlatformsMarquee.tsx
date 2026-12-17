@@ -60,6 +60,6 @@ const connectedPlatforms: ConnectedPlatform[] = [
     label: "Paystack",
   },
   { src: "/monnify.svg", label: "Monnify" },
-  { src: "/gemini.svg", label: "Gemini" },
+  { src: "/geminiLight.svg",srcDark:"/geminiDark.svg", label: "Gemini" },
   { src: "/resendLight.svg", srcDark: "/resendDark.svg", label: "Resend" },
 ];
