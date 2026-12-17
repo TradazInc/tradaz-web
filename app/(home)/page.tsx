@@ -57,7 +57,7 @@ export default function page() {
         <Button variant={"outline"} size={"sm"} asChild>
           <NextLink href="/merchant/signin">Sign In</NextLink>
         </Button>
-        <Button size={"sm"} colorPalette={"gold"} asChild>
+        <Button size={"sm"} colorPalette={"purple"} asChild>
           <NextLink href="/merchant/signin">Get Started</NextLink>
         </Button>
       </PageItemContainer>
@@ -66,7 +66,7 @@ export default function page() {
         <VStack alignItems={"center"} gapY={6}>
           <VStack alignItems={"inherit"} gapY={-9}>
             <Text textStyle="6xl">Sell everywhere.</Text>
-            <Text color={"gold"} textStyle="6xl">
+            <Text color={"purple"} textStyle="6xl">
               Scale effortlessly.
             </Text>
           </VStack>
@@ -80,7 +80,7 @@ export default function page() {
             and vendor marketplaces from one unified platform. Set up your
             custom brand page in minutes no coding required.
           </Text>
-          <Button size={"md"} colorPalette={"gold"} px={12} asChild>
+          <Button size={"md"} colorPalette={"purple"} px={12} asChild>
             <NextLink href="/merchant/signin">Get Started</NextLink>
           </Button>
         </VStack>
