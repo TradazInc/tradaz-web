@@ -3,10 +3,46 @@ import { createSystem, defaultConfig, defineConfig } from "@chakra-ui/react";
 const config = defineConfig({
   theme: {
     tokens: {
+      colors: {
+        gold: {
+          50: { value: "#fefbe8" },
+          100: { value: "#ffebc6" },
+          200: { value: "#edd77f" },
+          300: { value: "#ffdb89" },
+          400: { value: "#e9c00f" },
+          500: { value: "#e9ab09" },
+          600: { value: "#efbf04" },
+          700: { value: "#c19902" },
+          800: { value: "#947501" },
+          900: { value: "#6a5301" },
+          950: { value: "#433300" },
+        },
+      },
       fonts: {
         body: { value: "var(--font-raleway), system-ui, sans-serif" },
         heading: { value: "var(--font-space-grotesk), system-ui, sans-serif" },
         mono: { value: "var(--font-raleway), system-ui, sans-serif" },
+      },
+    },
+    semanticTokens: {
+      colors: {
+        gold: {
+          solid: { value: "{colors.gold.600}" },
+          contrast: { value: "white" },
+          fg: {
+            value: { _light: "{colors.gold.700}", _dark: "{colors.gold.300}" },
+          },
+          muted: {
+            value: { _light: "{colors.gold.200}", _dark: "{colors.gold.800}" },
+          },
+          subtle: {
+            value: { _light: "{colors.gold.100}", _dark: "{colors.gold.900}" },
+          },
+          emphasized: {
+            value: { _light: "{colors.gold.300}", _dark: "{colors.gold.700}" },
+          },
+          focusRing: { value: "{colors.gold.600}" },
+        },
       },
     },
     recipes: {
