@@ -1,23 +1,36 @@
 import { Config } from "@puckeditor/core";
+import { Hero, HeroProps } from "./components/puck/Hero";
+import { ProductCard } from "./components/puck/ProductCard";
+import { Grid, GridProps } from "./components/puck/Grid";
 
-export interface PuckProps {}
-
-export interface PuckRootProps {
-  title: string;
+export interface Components {
+  Hero: HeroProps;
+  ProductCard: {};
+  Grid: GridProps;
 }
 
-export const puckConfig: Config<PuckProps, PuckRootProps> = {
-  root: {
-    fields: { title: { type: "text" } },
-    defaultProps: { title: "Home" },
+const categories = {
+  layout: { components: ["Grid"] },
+  navigation: { components: [] },
+  media: { components: ["Hero"] },
+  catalog: { components: ["ProductCard"] },
+  promotions: { components: [] },
+  typography: { components: [] },
+} satisfies Config<Components>["categories"];
+
+export const puckConfig: Config<Components> = {
+  categories,
+  components: {
+    Grid: {
+      fields: {
+        Content: { type: "slot", allow: categories.catalog.components },
+      },
+      render: Grid,
+    },
+    Hero: {
+      fields: { title: { type: "text" } },
+      render: Hero,
+    },
+    ProductCard: { render: ProductCard },
   },
-  categories: {
-    layout: { components: [] },
-    navigation: { components: [] },
-    media: { components: [] },
-    catalog: { components: [] },
-    promotions: { components: [] },
-    typography: { components: [] },
-  },
-  components: {},
 };
