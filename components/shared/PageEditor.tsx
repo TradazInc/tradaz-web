@@ -2,9 +2,9 @@
 
 import { toaster } from "@/components/ui/toaster";
 import { useAddUIConfig } from "@/hooks/uiConfig";
-import { puckConfig, PuckProps, PuckRootProps } from "@/puck.config";
+import { puckConfig } from "@/puck.config";
 import { errorToastOptions } from "@/utilities/errorToastOptions";
-import { Data, Puck, WithDefaultRootFieldProps } from "@puckeditor/core";
+import { Data, Puck } from "@puckeditor/core";
 import { EmotionIframe } from "./EmotionIframe";
 
 interface Props {
@@ -15,9 +15,7 @@ interface Props {
 export function PageEditor({ businessId, initialData }: Props) {
   const { trigger } = useAddUIConfig(businessId);
 
-  const onPublish = async (
-    page: Data<PuckProps, WithDefaultRootFieldProps<PuckRootProps>>,
-  ) => {
+  const onPublish = async (page: Data) => {
     const promise = toaster.promise(trigger({ page }), {
       loading: {
         title: "Creating storefront...",
