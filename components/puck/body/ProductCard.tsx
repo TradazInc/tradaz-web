@@ -18,16 +18,22 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const price = prices.length ? Math.min(...prices) : undefined; // "from" price
 
   return (
-    <Card.Root overflow="hidden">
+    <Card.Root overflow="hidden" rounded="lg" border={"none"}>
       {image ? (
         <Image
           src={image}
           alt={product.name}
           aspectRatio={1}
           objectFit="cover"
+          rounded="inherit"
         />
       ) : (
-        <Center aspectRatio={1} bg="bg.muted" color="fg.muted">
+        <Center
+          aspectRatio={1}
+          bg="bg.muted"
+          color="fg.muted"
+          rounded="inherit"
+        >
           No image
         </Center>
       )}
