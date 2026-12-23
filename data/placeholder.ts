@@ -7,11 +7,11 @@ export const unsplash = (id: string) =>
 
 /** Placeholder slides, shown in a Hero until the merchant adds their own images. */
 export const placeholderHeroImages = [
-  { image: unsplash("photo-1441986300917-64674bd600d8") }, // clothing store
-  { image: unsplash("photo-1472851294608-062f824d29cc") }, // shop interior
   { image: unsplash("photo-1523275335684-37898b6baf30") }, // watch
   { image: unsplash("photo-1505740420928-5e560c06d30e") }, // headphones
   { image: unsplash("photo-1542291026-7eec264c27ff") }, // sneaker
+  { image: unsplash("photo-1441986300917-64674bd600d8") }, // clothing store
+  { image: unsplash("photo-1472851294608-062f824d29cc") }, // shop interior
 ] satisfies HeroProps["images"];
 
 /** Builds a placeholder in the shape the approved-products route returns. */
