@@ -38,5 +38,5 @@ export type PuckData = z.infer<typeof PuckDataSchema>;
 
 /** Data passed to `<Puck metadata>` and `<Render metadata>`, read by components via `puck.metadata`. */
 export interface StorefrontMetadata extends Metadata {
-  business?: { name: string; logo?: string | null };
+  business?: { id: string; name: string; logo?: string | null };
 }

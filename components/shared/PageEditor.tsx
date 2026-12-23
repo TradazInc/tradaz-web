@@ -21,7 +21,7 @@ export function PageEditor({ businessId, initialData }: Props) {
   // Business details read by header components (e.g. the logo) via `puck.metadata`
   const metadata: StorefrontMetadata = {
     business: business
-      ? { name: business.name, logo: business.logo }
+      ? { id: business.id, name: business.name, logo: business.logo }
       : undefined,
   };
 

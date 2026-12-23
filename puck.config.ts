@@ -51,13 +51,7 @@ export const puckConfig: Config<Components, Root> = {
       title: { type: "text" },
       header: {
         type: "slot",
-        allow: [
-          "Logo",
-          "Spacer",
-          "ThemeToggle",
-          "CartButton",
-          "AccountButton",
-        ],
+        allow: ["Logo", "Spacer", "ThemeToggle", "CartButton", "AccountButton"],
         disallow: [],
       },
       body: {
@@ -133,9 +127,18 @@ export const puckConfig: Config<Components, Root> = {
       fields: {
         products: {
           type: "array",
-          arrayFields: { name: { type: "text" }, price: { type: "number" } },
+          label: "Placeholder products (shown until the store has products)",
+          arrayFields: {
+            name: { type: "text" },
+            description: { type: "textarea" },
+            price: { type: "number", min: 0 },
+            image: { type: "text", label: "Image URL" },
+          },
+          defaultItemProps: { name: "", description: "", price: 0, image: "" },
+          getItemSummary: (item) => item.name || "Product",
         },
       },
+      defaultProps: { products: [] },
       render: ProductGrid,
     },
   },
