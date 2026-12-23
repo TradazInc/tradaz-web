@@ -33,7 +33,7 @@ export const AccountMenu = ({ isEditing }: Props) => {
   // Links have no href while editing, so clicks in the Puck editor don't navigate away
   if (!session) {
     return (
-      <IconButton asChild size="sm" aria-label="Sign in">
+      <IconButton asChild rounded={"full"} variant={"outline"} size={"sm"}>
         {isEditing ? (
           <a>
             <LuUser />
@@ -50,7 +50,7 @@ export const AccountMenu = ({ isEditing }: Props) => {
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
-        <IconButton size="sm" aria-label="Account">
+        <IconButton rounded={"full"} variant={"outline"} size={"sm"}>
           <LuUser />
         </IconButton>
       </Menu.Trigger>
