@@ -1,5 +1,13 @@
-import { Carousel, Center, IconButton, Image } from "@chakra-ui/react";
-import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
+import {
+  Box,
+  Carousel,
+  Center,
+  IconButton,
+  IconButtonProps,
+  Image,
+} from "@chakra-ui/react";
+import { forwardRef } from "react";
+import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
 export interface HeroProps {
   images: { image: string }[];
@@ -19,43 +27,71 @@ export const Hero = ({ images }: HeroProps) => {
 
   return (
     <Carousel.Root
+      gap={"4"}
       w={"full"}
       mx={"auto"}
       spacing="36px"
       slidesPerPage={1.25}
       slideCount={slides.length}
       autoplay={{ delay: 4000 }}
+      position={"relative"}
+      colorPalette={"white"}
     >
-      <Carousel.ItemGroup>
-        {slides.map((src, index) => (
-          <Carousel.Item key={index} index={index}>
-            <Image
-              src={src}
-              alt={`Slide ${index + 1}`}
-              w="100%"
-              h="300px"
-              objectFit="cover"
-              rounded="lg"
-            />
-          </Carousel.Item>
-        ))}
-      </Carousel.ItemGroup>
-
-      <Carousel.Control justifyContent="center" gap="4">
+      <Carousel.Control gap="4" width="full" position="relative">
         <Carousel.PrevTrigger asChild>
-          <IconButton size="xs" variant="ghost">
-            <LuChevronLeft />
-          </IconButton>
+          <ActionButton insetStart="4">
+            <LuArrowLeft />
+          </ActionButton>
         </Carousel.PrevTrigger>
 
-        <Carousel.Indicators />
+        <Carousel.ItemGroup>
+          {slides.map((src, index) => (
+            <Carousel.Item key={index} index={index}>
+              <Image
+                src={src}
+                alt={`Slide ${index + 1}`}
+                w="100%"
+                h="300px"
+                objectFit="cover"
+                rounded="lg"
+              />
+            </Carousel.Item>
+          ))}
+        </Carousel.ItemGroup>
 
         <Carousel.NextTrigger asChild>
-          <IconButton size="xs" variant="ghost">
-            <LuChevronRight />
-          </IconButton>
+          <ActionButton insetEnd="4">
+            <LuArrowRight />
+          </ActionButton>
         </Carousel.NextTrigger>
+
+        <Box position="absolute" bottom="6" width="full">
+          <Carousel.Indicators
+            transition="width 0.2s ease-in-out"
+            transformOrigin="center"
+            opacity="0.5"
+            boxSize="2"
+            _current={{ width: "10", bg: "colorPalette.subtle", opacity: 1 }}
+          />
+        </Box>
       </Carousel.Control>
     </Carousel.Root>
   );
 };
+
+const ActionButton = forwardRef<HTMLButtonElement, IconButtonProps>(
+  function ActionButton(props, ref) {
+    return (
+      <IconButton
+        {...props}
+        ref={ref}
+        size="xs"
+        variant="outline"
+        rounded="full"
+        position="absolute"
+        zIndex="1"
+        bg="bg"
+      />
+    );
+  },
+);
