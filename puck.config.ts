@@ -4,6 +4,7 @@ import { Layout } from "./components/puck/Layout";
 import { AccountButton } from "./components/puck/header/AccountButton";
 import { CartButton } from "./components/puck/header/CartButton";
 import { Logo, LogoProps } from "./components/puck/header/Logo";
+import { Spacer } from "./components/puck/header/Spacer";
 import { ThemeToggle } from "./components/puck/header/ThemeToggle";
 import {
   ProductGrid,
@@ -19,6 +20,7 @@ export interface Root {
 
 export interface Components {
   Logo: LogoProps;
+  Spacer: object;
   ThemeToggle: object;
   CartButton: object;
   AccountButton: object;
@@ -29,7 +31,13 @@ export interface Components {
 
 const categories = {
   header: {
-    components: ["Logo", "ThemeToggle", "CartButton", "AccountButton"],
+    components: [
+      "Logo",
+      "Spacer",
+      "ThemeToggle",
+      "CartButton",
+      "AccountButton",
+    ],
     visible: false,
   },
   body: { components: ["Hero", "ProductGrid"] },
@@ -43,18 +51,36 @@ export const puckConfig: Config<Components, Root> = {
       title: { type: "text" },
       header: {
         type: "slot",
-        allow: ["Logo", "ThemeToggle", "CartButton", "AccountButton"],
+        allow: [
+          "Logo",
+          "Spacer",
+          "ThemeToggle",
+          "CartButton",
+          "AccountButton",
+        ],
         disallow: [],
       },
       body: {
         type: "slot",
         allow: [],
-        disallow: ["Logo", "ThemeToggle", "CartButton", "AccountButton"],
+        disallow: [
+          "Logo",
+          "Spacer",
+          "ThemeToggle",
+          "CartButton",
+          "AccountButton",
+        ],
       },
       footer: {
         type: "slot",
         allow: [],
-        disallow: ["Logo", "ThemeToggle", "CartButton", "AccountButton"],
+        disallow: [
+          "Logo",
+          "Spacer",
+          "ThemeToggle",
+          "CartButton",
+          "AccountButton",
+        ],
       },
     },
     defaultProps: { title: "", header: [], body: [], footer: [] },
@@ -70,6 +96,12 @@ export const puckConfig: Config<Components, Root> = {
       defaultProps: { height: 32 },
       permissions: { delete: false, duplicate: false, insert: false },
       render: Logo,
+    },
+    Spacer: {
+      label: "Spacer",
+      inline: true, // no Puck wrapper, so flex: 1 fills the header row
+      permissions: { delete: false, duplicate: false, insert: false },
+      render: Spacer,
     },
     ThemeToggle: {
       label: "Dark mode toggle",

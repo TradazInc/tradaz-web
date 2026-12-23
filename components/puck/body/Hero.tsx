@@ -1,23 +1,35 @@
-import { Carousel, IconButton, Box } from "@chakra-ui/react";
+import { Carousel, Center, IconButton, Image } from "@chakra-ui/react";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 
 export interface HeroProps {
-  images: string[];
+  images: { image: string }[];
 }
 
-const items = Array.from({ length: 5 });
-
 export const Hero = ({ images }: HeroProps) => {
-  const array = images.length ? images : items;
+  const slides = images.map(({ image }) => image).filter(Boolean);
+
+  // Keeps an empty hero visible (and selectable) in the editor
+  if (!slides.length) {
+    return (
+      <Center w="full" h="300px" rounded="lg" bg="bg.muted" color="fg.muted">
+        Add images to the hero
+      </Center>
+    );
+  }
 
   return (
-    <Carousel.Root slideCount={items.length} w={"full"} mx="auto">
+    <Carousel.Root slideCount={slides.length} w={"full"} mx="auto">
       <Carousel.ItemGroup>
-        {array.map((_, index) => (
+        {slides.map((src, index) => (
           <Carousel.Item key={index} index={index}>
-            <Box w="100%" h="300px" rounded="lg" fontSize="2.5rem">
-              {index + 1}
-            </Box>
+            <Image
+              src={src}
+              alt={`Slide ${index + 1}`}
+              w="100%"
+              h="300px"
+              objectFit="cover"
+              rounded="lg"
+            />
           </Carousel.Item>
         ))}
       </Carousel.ItemGroup>
