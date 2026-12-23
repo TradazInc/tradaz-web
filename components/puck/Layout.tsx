@@ -1,4 +1,4 @@
-import { Box, Flex, VStack } from "@chakra-ui/react";
+import { Box, VStack } from "@chakra-ui/react";
 import { SlotComponent } from "@puckeditor/core";
 
 export interface LayoutProps {
