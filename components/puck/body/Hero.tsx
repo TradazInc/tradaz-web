@@ -19,7 +19,7 @@ export const Hero = ({ images }: HeroProps) => {
   // Keeps an empty hero visible (and selectable) in the editor
   if (!slides.length) {
     return (
-      <Center w="full" h="300px" rounded="lg" bg="bg.muted" color="fg.muted">
+      <Center w="full" h="300px" rounded="2xl" bg="bg.muted" color="fg.muted">
         Add images to the hero
       </Center>
     );
@@ -53,7 +53,7 @@ export const Hero = ({ images }: HeroProps) => {
                 w="100%"
                 h="300px"
                 objectFit="cover"
-                rounded="xl"
+                rounded="2xl"
               />
             </Carousel.Item>
           ))}

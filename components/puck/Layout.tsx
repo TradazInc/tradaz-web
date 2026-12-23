@@ -9,7 +9,7 @@ export interface LayoutProps {
 
 export const Layout = ({ header, body, footer }: LayoutProps) => {
   return (
-    <Flex direction={"column"} minH={"100vh"} w="full" px={24} py={0} my={0}>
+    <Flex direction={"column"} minH={"100vh"} w="full" px={24}>
       <Header Content={header} />
       <Body Content={body} />
       <Footer Content={footer} />
