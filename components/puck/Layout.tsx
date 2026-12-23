@@ -25,12 +25,11 @@ export const Header = ({ Content }: HeaderProps) => {
   return (
     <Box
       as="header"
-      bg="bg"
-      w="full"
       top={0}
-      zIndex="sticky"
-      position="sticky"
-      borderBottomWidth="1px"
+      bg={"bg"}
+      w={"full"}
+      zIndex={"sticky"}
+      position={"sticky"}
     >
       <Content
         as="nav"
