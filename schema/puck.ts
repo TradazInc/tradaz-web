@@ -1,5 +1,6 @@
 import type { Data } from "@puckeditor/core";
 import { z } from "zod";
+import type { Metadata } from "@puckeditor/core";
 
 // Puck Root Schema
 const PuckRootDataSchema = z.object({
@@ -34,3 +35,8 @@ export const PuckDataSchema = z.object({
   zones: PuckZonesSchema.optional(),
 });
 export type PuckData = z.infer<typeof PuckDataSchema>;
+
+/** Data passed to `<Puck metadata>` and `<Render metadata>`, read by components via `puck.metadata`. */
+export interface StorefrontMetadata extends Metadata {
+  business?: { name: string; logo?: string | null };
+}

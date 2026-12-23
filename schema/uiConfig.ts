@@ -20,7 +20,11 @@ export const GetStorefrontUIConfigParamsSchema = z.object({
 
 export const GetStorefrontUIConfigOutputSchema = UIConfigOutputSchema.pick({
   page: true,
-}).nullable();
+})
+  .extend({
+    organization: z.object({ name: z.string(), logo: z.string().nullable() }),
+  })
+  .nullable();
 export type GetStorefrontUIConfigOutputData = z.infer<
   typeof GetStorefrontUIConfigOutputSchema
 >;

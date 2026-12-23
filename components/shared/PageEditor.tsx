@@ -1,6 +1,8 @@
 "use client";
 
+import { StorefrontMetadata } from "@/schema/puck";
 import { toaster } from "@/components/ui/toaster";
+import { useBusiness } from "@/hooks/business";
 import { useAddUIConfig } from "@/hooks/uiConfig";
 import { puckConfig } from "@/puck.config";
 import { errorToastOptions } from "@/utilities/errorToastOptions";
@@ -14,6 +16,14 @@ interface Props {
 
 export function PageEditor({ businessId, initialData }: Props) {
   const { trigger } = useAddUIConfig(businessId);
+  const { data: business } = useBusiness(businessId);
+
+  // Business details read by header components (e.g. the logo) via `puck.metadata`
+  const metadata: StorefrontMetadata = {
+    business: business
+      ? { name: business.name, logo: business.logo }
+      : undefined,
+  };
 
   const onPublish = async (page: Data) => {
     const promise = toaster.promise(trigger({ page }), {
@@ -38,6 +48,7 @@ export function PageEditor({ businessId, initialData }: Props) {
     <Puck
       config={puckConfig}
       data={initialData}
+      metadata={metadata}
       onPublish={onPublish}
       overrides={{ iframe: EmotionIframe }}
     />

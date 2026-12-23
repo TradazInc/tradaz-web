@@ -1,3 +1,4 @@
+import { StorefrontMetadata } from "@/schema/puck";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { rootDomain } from "@/ini/configs";
 import { puckConfig } from "@/puck.config";
@@ -33,7 +34,11 @@ export default async function page({ params }: Props) {
 
   return (
     <PageContainer>
-      <Render config={puckConfig} data={uiConfig?.page ?? emptyPage} />
+      <Render
+        config={puckConfig}
+        data={uiConfig.page ?? emptyPage}
+        metadata={{ business: uiConfig.organization } satisfies StorefrontMetadata}
+      />
     </PageContainer>
   );
 }

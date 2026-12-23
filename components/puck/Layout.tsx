@@ -2,15 +2,15 @@ import { Box, Flex } from "@chakra-ui/react";
 import { SlotComponent } from "@puckeditor/core";
 
 export interface LayoutProps {
-  nav: SlotComponent;
+  header: SlotComponent;
   body: SlotComponent;
   footer: SlotComponent;
 }
 
-export const Layout = ({ nav, body, footer }: LayoutProps) => {
+export const Layout = ({ header, body, footer }: LayoutProps) => {
   return (
-    <Flex direction="column" minH="100vh" w="full">
-      <Header Nav={nav} />
+    <Flex direction={"column"} minH={"100vh"} w="full" px={24}>
+      <Header Content={header} />
       <Body Content={body} />
       <Footer Content={footer} />
     </Flex>
@@ -18,10 +18,10 @@ export const Layout = ({ nav, body, footer }: LayoutProps) => {
 };
 
 export interface HeaderProps {
-  Nav: SlotComponent;
+  Content: SlotComponent;
 }
 
-export const Header = ({ Nav }: HeaderProps) => {
+export const Header = ({ Content }: HeaderProps) => {
   return (
     <Box
       as="header"
@@ -32,7 +32,7 @@ export const Header = ({ Nav }: HeaderProps) => {
       bg="bg"
       borderBottomWidth="1px"
     >
-      <Nav
+      <Content
         as="nav"
         minEmptyHeight={56}
         style={{
