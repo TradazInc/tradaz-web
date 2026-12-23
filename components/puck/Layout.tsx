@@ -1,4 +1,4 @@
-import { Box, Flex } from "@chakra-ui/react";
+import { Box, Flex, VStack } from "@chakra-ui/react";
 import { SlotComponent } from "@puckeditor/core";
 
 export interface LayoutProps {
@@ -9,11 +9,11 @@ export interface LayoutProps {
 
 export const Layout = ({ header, body, footer }: LayoutProps) => {
   return (
-    <Flex direction={"column"} minH={"100vh"} w="full" px={24}>
+    <VStack minH={"100vh"} w="full" px={24} gapY={4}>
       <Header Content={header} />
       <Body Content={body} />
       <Footer Content={footer} />
-    </Flex>
+    </VStack>
   );
 };
 
