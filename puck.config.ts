@@ -1,32 +1,38 @@
-import { Config } from "@puckeditor/core";
-import { Body, BodyProps } from "./components/puck/Body";
-import { Footer, FooterProps } from "./components/puck/Footer";
-import { Header, HeaderProps } from "./components/puck/Header";
+import { Config, Slot } from "@puckeditor/core";
 import { Hero, HeroProps } from "./components/puck/Hero";
+import { Layout } from "./components/puck/Layout";
 import { ProductGrid, ProductGridProps } from "./components/puck/ProductGrid";
 
 export interface Components {
-  Header: HeaderProps;
-  Body: BodyProps;
-  Footer: FooterProps;
-  
   Hero: HeroProps;
   ProductGrid: ProductGridProps;
 }
 
+export interface Root {
+  title?: string;
+  nav: Slot;
+  body: Slot;
+  footer: Slot;
+}
+
 const categories = {
-  layout: { components: ["Header", "Body", "Footer"] },
   section: { components: ["Hero", "ProductGrid"] },
   blocks: { components: [] },
-} satisfies Config<Components>["categories"];
+} satisfies Config<Components, Root>["categories"];
 
-export const puckConfig: Config<Components> = {
+export const puckConfig: Config<Components, Root> = {
   categories,
+  root: {
+    fields: {
+      title: { type: "text" },
+      nav: { type: "slot", allow: [] },
+      body: { type: "slot", disallow: [] },
+      footer: { type: "slot", disallow: [] },
+    },
+    defaultProps: { title: "", nav: [], body: [], footer: [] },
+    render: Layout,
+  },
   components: {
-    Header: { render: Header },
-    Body: { render: Body },
-    Footer: { render: Footer },
-
     Hero: {
       fields: {
         images: {
