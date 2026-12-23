@@ -53,7 +53,7 @@ export const Hero = ({ images }: HeroProps) => {
                 w="100%"
                 h="300px"
                 objectFit="cover"
-                rounded="lg"
+                rounded="xl"
               />
             </Carousel.Item>
           ))}

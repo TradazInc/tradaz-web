@@ -18,7 +18,7 @@ export const ProductCard = ({ product }: ProductCardProps) => {
   const price = prices.length ? Math.min(...prices) : undefined; // "from" price
 
   return (
-    <Card.Root overflow="hidden" rounded="lg" border={"none"}>
+    <Card.Root overflow="hidden" rounded="xl" border={"none"}>
       {image ? (
         <Image
           src={image}
