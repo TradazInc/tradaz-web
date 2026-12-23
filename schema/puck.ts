@@ -1,6 +1,7 @@
 import type { Data } from "@puckeditor/core";
 import { z } from "zod";
 import type { Metadata } from "@puckeditor/core";
+import type { GetAllApprovedProductOutputData } from "./product";
 
 // Puck Root Schema
 const PuckRootDataSchema = z.object({
@@ -39,4 +40,5 @@ export type PuckData = z.infer<typeof PuckDataSchema>;
 /** Data passed to `<Puck metadata>` and `<Render metadata>`, read by components via `puck.metadata`. */
 export interface StorefrontMetadata extends Metadata {
   business?: { id: string; name: string; logo?: string | null };
+  initialProducts?: Promise<GetAllApprovedProductOutputData[]>;
 }

@@ -153,6 +153,11 @@ export const GetAllApprovedProductOutputSchema = createFetchResponseSchema(
 export type GetAllApprovedProductOutputData = z.infer<
   typeof GetAllApprovedProductOutputSchema
 >;
+export type GetAllApprovedProductOutputItemData =
+  GetAllApprovedProductOutputData["data"][number];
+export type GetAllApprovedProductQueryData = z.infer<
+  typeof GetAllApprovedProductQuerySchema
+>;
 
 // Get All (business members, any status; filter with productStatus)
 export const GetAllProductQuerySchema = z.object({

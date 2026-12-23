@@ -1,5 +1,6 @@
 import type { HeroProps } from "@/components/puck/body/Hero";
-import type { ProductGridProps } from "@/components/puck/body/ProductGrid";
+import { ProductStatus } from "@/schema/enums";
+import type { GetAllApprovedProductOutputItemData } from "@/schema/product";
 
 export const unsplash = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`;
@@ -13,54 +14,101 @@ export const placeholderHeroImages = [
   { image: unsplash("photo-1542291026-7eec264c27ff") }, // sneaker
 ] satisfies HeroProps["images"];
 
+/** Builds a placeholder in the shape the approved-products route returns. */
+const placeholderProduct = ({
+  key,
+  name,
+  description,
+  price,
+  photoId,
+}: {
+  key: string;
+  name: string;
+  description: string;
+  price: number;
+  photoId: string;
+}): GetAllApprovedProductOutputItemData => {
+  const id = `placeholder-${key}`;
+  return {
+    id,
+    name,
+    description,
+    brand: null,
+    categoryId: "placeholder-category",
+    createdAt: "2026-01-01T00:00:00.000Z",
+    productStatus: ProductStatus.approved,
+    images: [{ id: `${id}-image`, url: unsplash(photoId), productId: id }],
+    variations: [
+      {
+        id: `${id}-variation`,
+        sku: id.toUpperCase(),
+        color: "default",
+        price,
+        size: null,
+        teamVariations: [{ quantity: 10 }],
+      },
+    ],
+    vendor: null,
+    _count: { variations: 1 },
+  };
+};
+
 /** Placeholder products, shown in a ProductGrid until the store has approved products. */
 export const placeholderProducts = [
-  {
+  placeholderProduct({
+    key: "poncho",
     name: "Knit Fringe Poncho",
     description: "Lightweight cream knit with a relaxed fit and fringed hem.",
     price: 18500,
-    image: unsplash("photo-1434389677669-e08b4cac3105"),
-  },
-  {
+    photoId: "photo-1434389677669-e08b4cac3105",
+  }),
+  placeholderProduct({
+    key: "running-sneakers",
     name: "Running Sneakers",
     description: "Breathable everyday trainers with a cushioned sole.",
     price: 42000,
-    image: unsplash("photo-1491553895911-0055eca6402d"),
-  },
-  {
+    photoId: "photo-1491553895911-0055eca6402d",
+  }),
+  placeholderProduct({
+    key: "smart-watch",
     name: "Smart Watch",
     description: "Fitness tracking, notifications and all-day battery.",
     price: 65000,
-    image: unsplash("photo-1546868871-7041f2a55e12"),
-  },
-  {
+    photoId: "photo-1546868871-7041f2a55e12",
+  }),
+  placeholderProduct({
+    key: "backpack",
     name: "City Backpack",
     description: "Water-resistant daypack with a padded laptop sleeve.",
     price: 24000,
-    image: unsplash("photo-1553062407-98eeb64c6a62"),
-  },
-  {
+    photoId: "photo-1553062407-98eeb64c6a62",
+  }),
+  placeholderProduct({
+    key: "brogues",
     name: "Suede Brogues",
     description: "Teal suede lace-ups with classic brogue detailing.",
     price: 38000,
-    image: unsplash("photo-1560343090-f0409e92791a"),
-  },
-  {
+    photoId: "photo-1560343090-f0409e92791a",
+  }),
+  placeholderProduct({
+    key: "sunglasses",
     name: "Classic Sunglasses",
     description: "Polarised lenses in a timeless black frame.",
     price: 12500,
-    image: unsplash("photo-1572635196237-14b3f281503f"),
-  },
-  {
+    photoId: "photo-1572635196237-14b3f281503f",
+  }),
+  placeholderProduct({
+    key: "headphones",
     name: "Over-Ear Headphones",
     description: "Comfortable wired headphones with rich, balanced sound.",
     price: 21000,
-    image: unsplash("photo-1583394838336-acd977736f90"),
-  },
-  {
+    photoId: "photo-1583394838336-acd977736f90",
+  }),
+  placeholderProduct({
+    key: "lifestyle-sneakers",
     name: "Lifestyle Sneakers",
     description: "Retro-inspired trainers in white and coral.",
     price: 45000,
-    image: unsplash("photo-1600185365483-26d7a4cc7519"),
-  },
-] satisfies ProductGridProps["products"];
+    photoId: "photo-1600185365483-26d7a4cc7519",
+  }),
+] satisfies GetAllApprovedProductOutputItemData[];

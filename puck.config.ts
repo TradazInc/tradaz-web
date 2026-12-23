@@ -1,4 +1,6 @@
 import { Config, Slot } from "@puckeditor/core";
+import { createElement } from "react";
+import type { StorefrontMetadata } from "./schema/puck";
 import { placeholderHeroImages, placeholderProducts } from "./data/placeholder";
 import { Hero, HeroProps } from "./components/puck/body/Hero";
 import { Layout } from "./components/puck/Layout";
@@ -53,7 +55,7 @@ export const puckConfig: Config<Components, Root> = {
       header: {
         type: "slot",
         allow: ["Logo", "Spacer", "ThemeToggle", "CartButton", "AccountButton"],
-        disallow: [],
+        disallow: ["Hero", "ProductGrid"],
       },
       body: {
         type: "slot",
@@ -75,6 +77,8 @@ export const puckConfig: Config<Components, Root> = {
           "ThemeToggle",
           "CartButton",
           "AccountButton",
+          "Hero",
+          "ProductGrid",
         ],
       },
     },
@@ -124,35 +128,19 @@ export const puckConfig: Config<Components, Root> = {
         },
       },
       defaultProps: { images: placeholderHeroImages },
-      // Pages saved before the placeholders existed have an empty list; refill it
-      resolveData: ({ props }) =>
-        props.images?.length
-          ? { props }
-          : { props: { ...props, images: placeholderHeroImages } },
       render: Hero,
     },
     ProductGrid: {
-      fields: {
-        products: {
-          type: "array",
-          label: "Placeholder products (shown until the store has products)",
-          arrayFields: {
-            name: { type: "text" },
-            description: { type: "textarea" },
-            price: { type: "number", min: 0 },
-            image: { type: "text", label: "Image URL" },
-          },
-          defaultItemProps: { name: "", description: "", price: 0, image: "" },
-          getItemSummary: (item) => item.name || "Product",
-        },
-      },
       defaultProps: { products: placeholderProducts },
-      // Pages saved before the placeholders existed have an empty list; refill it
-      resolveData: ({ props }) =>
-        props.products?.length
-          ? { props }
-          : { props: { ...props, products: placeholderProducts } },
-      render: ProductGrid,
+      render: ({ products, puck }) => {
+        const { business, initialProducts } =
+          puck.metadata as StorefrontMetadata;
+        return createElement(ProductGrid, {
+          products,
+          organizationId: business?.id,
+          initialProducts,
+        });
+      },
     },
   },
 };

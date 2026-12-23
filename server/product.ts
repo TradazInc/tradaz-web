@@ -1,6 +1,9 @@
 import { PAGE_SIZE } from "@/data/constants";
 import { apiClient, apiConfig } from "@/lib/apiClient";
-import { GetApprovedProductQueryData } from "@/schema/product";
+import {
+  GetAllApprovedProductQueryData,
+  GetApprovedProductQueryData,
+} from "@/schema/product";
 import { scopeHeaders } from "@/utilities/scopeHeaders";
 
 export async function getApprovedProduct(
@@ -21,6 +24,15 @@ export async function getProduct(
   return apiClient("@get/api/products/:id", {
     params: { id },
     headers: scopeHeaders(organizationId),
+    ...apiConfig,
+  });
+}
+
+export async function getApprovedProducts(
+  query: GetAllApprovedProductQueryData,
+) {
+  return apiClient("@get/api/products/approved", {
+    query: { pageSize: PAGE_SIZE, ...query },
     ...apiConfig,
   });
 }

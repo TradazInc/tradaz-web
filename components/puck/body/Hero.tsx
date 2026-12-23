@@ -18,7 +18,14 @@ export const Hero = ({ images }: HeroProps) => {
   }
 
   return (
-    <Carousel.Root slideCount={slides.length} w={"full"} mx="auto">
+    <Carousel.Root
+      w={"full"}
+      mx={"auto"}
+      spacing="36px"
+      slidesPerPage={1.25}
+      slideCount={slides.length}
+      autoplay={{ delay: 4000 }}
+    >
       <Carousel.ItemGroup>
         {slides.map((src, index) => (
           <Carousel.Item key={index} index={index}>

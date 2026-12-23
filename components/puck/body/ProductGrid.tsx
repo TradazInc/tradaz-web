@@ -1,22 +1,97 @@
-import { Metadata, PuckComponent } from "@puckeditor/core";
-import { PlaceholderProduct, ProductGridList } from "./ProductGridList";
+"use client";
+
+import { useApprovedProducts } from "@/hooks/product";
+import {
+  GetAllApprovedProductOutputData,
+  GetAllApprovedProductOutputItemData,
+} from "@/schema/product";
+import { parseCursorData } from "@/utilities/parsePageData";
+import {
+  Button,
+  Center,
+  SimpleGrid,
+  Spinner,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
+import { useMemo } from "react";
+import InfiniteScroll from "react-infinite-scroll-component";
+import { ProductCard } from "./ProductCard";
 
 export interface ProductGridProps {
-  /** Shown only when the store has no approved products (e.g. a new store). */
-  products: PlaceholderProduct[];
+  products: GetAllApprovedProductOutputItemData[];
 }
 
-interface ProductGridMetadata extends Metadata {
-  business?: { id: string };
+interface Props extends ProductGridProps {
+  organizationId: string | undefined;
+  initialProducts?: Promise<GetAllApprovedProductOutputData[]>;
 }
 
-export const ProductGrid: PuckComponent<ProductGridProps> = ({
-  products,
-  puck,
-}) => {
-  const { business } = puck.metadata as ProductGridMetadata;
+export const ProductGrid = ({
+  products: placeholders,
+  organizationId,
+  initialProducts,
+}: Props) => {
+  const { data, size, setSize, error, mutate } = useApprovedProducts(
+    organizationId,
+    undefined, // all stores of the business
+    {
+      fallbackData: initialProducts,
+      isPaused: () => !organizationId, // never fetch products across businesses
+    },
+  );
+  const { flatData: products, hasMore } = useMemo(
+    () => parseCursorData(data),
+    [data],
+  );
+
+  // Still loading the first page
+  if (organizationId && !data && !error) {
+    return (
+      <Center w="full" py={10}>
+        <Spinner />
+      </Center>
+    );
+  }
+
+  // No business yet, or the store has no approved products: show the placeholders
+  if (!organizationId || (data && products.length === 0)) {
+    return <ProductCards products={placeholders} />;
+  }
 
   return (
-    <ProductGridList organizationId={business?.id} placeholders={products} />
+    <InfiniteScroll
+      dataLength={products.length}
+      next={() => setSize(size + 1)}
+      hasMore={hasMore && !error}
+      loader={
+        <Center w="full" py={6}>
+          <Spinner />
+        </Center>
+      }
+      style={{ overflow: "visible" }} // don't clip card shadows
+    >
+      <ProductCards products={products} />
+      {error && (
+        <VStack w="full" mt={4}>
+          <Text color="fg.muted">Products unavailable. Retry to continue.</Text>
+          <Button size="md" variant="subtle" onClick={() => mutate()}>
+            Retry
+          </Button>
+        </VStack>
+      )}
+    </InfiniteScroll>
   );
 };
+
+const ProductCards = ({
+  products,
+}: {
+  products: GetAllApprovedProductOutputItemData[];
+}) => (
+  <SimpleGrid columns={{ base: 2, md: 4, "2xl": 5 }} gap={5} w="full">
+    {products.map((product) => (
+      <ProductCard key={product.id} product={product} />
+    ))}
+  </SimpleGrid>
+);
