@@ -1,36 +1,49 @@
 import { Config } from "@puckeditor/core";
+import { Body, BodyProps } from "./components/puck/Body";
+import { Footer, FooterProps } from "./components/puck/Footer";
+import { Header, HeaderProps } from "./components/puck/Header";
 import { Hero, HeroProps } from "./components/puck/Hero";
-import { ProductCard } from "./components/puck/ProductCard";
-import { Grid, GridProps } from "./components/puck/Grid";
+import { ProductGrid, ProductGridProps } from "./components/puck/ProductGrid";
 
 export interface Components {
+  Header: HeaderProps;
+  Body: BodyProps;
+  Footer: FooterProps;
+  
   Hero: HeroProps;
-  ProductCard: {};
-  Grid: GridProps;
+  ProductGrid: ProductGridProps;
 }
 
 const categories = {
-  layout: { components: ["Grid"] },
-  navigation: { components: [] },
-  media: { components: ["Hero"] },
-  catalog: { components: ["ProductCard"] },
-  promotions: { components: [] },
-  typography: { components: [] },
+  layout: { components: ["Header", "Body", "Footer"] },
+  section: { components: ["Hero", "ProductGrid"] },
+  blocks: { components: [] },
 } satisfies Config<Components>["categories"];
 
 export const puckConfig: Config<Components> = {
   categories,
   components: {
-    Grid: {
-      fields: {
-        Content: { type: "slot", allow: categories.catalog.components },
-      },
-      render: Grid,
-    },
+    Header: { render: Header },
+    Body: { render: Body },
+    Footer: { render: Footer },
+
     Hero: {
-      fields: { title: { type: "text" } },
+      fields: {
+        images: {
+          type: "array",
+          arrayFields: { image: { type: "text" } },
+        },
+      },
       render: Hero,
     },
-    ProductCard: { render: ProductCard },
+    ProductGrid: {
+      fields: {
+        products: {
+          type: "array",
+          arrayFields: { name: { type: "text" }, price: { type: "number" } },
+        },
+      },
+      render: ProductGrid,
+    },
   },
 };

@@ -1,5 +1,23 @@
-import { Button, Card, Image, Text } from "@chakra-ui/react"
+import { Button, Card, Image, Text } from "@chakra-ui/react";
+import { SimpleGrid } from "@chakra-ui/react";
 
+export interface ProductGridProps {
+  products: { name: string; price: number }[];
+}
+
+const items = Array.from({ length: 15 });
+
+export const ProductGrid = ({ products }: ProductGridProps) => {
+  const array = products.length ? products : items;
+
+  return (
+    <SimpleGrid columns={{ base: 2, md: 3, "2xl": 4 }}>
+      {array.map(() => (
+        <ProductCard />
+      ))}
+    </SimpleGrid>
+  );
+};
 
 export const ProductCard = () => {
   return (
@@ -23,5 +41,5 @@ export const ProductCard = () => {
         <Button variant="ghost">Add to cart</Button>
       </Card.Footer>
     </Card.Root>
-  )
-}
+  );
+};
