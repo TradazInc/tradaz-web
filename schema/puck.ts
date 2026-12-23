@@ -1,0 +1,36 @@
+import type { Data } from "@puckeditor/core";
+import { z } from "zod";
+
+// Puck Root Schema
+const PuckRootDataSchema = z.object({
+  title: z.string().optional(),
+  props: z.record(z.string(), z.any()).optional(), // whatever the theme's root defines
+  readOnly: z.record(z.string(), z.boolean()).optional(),
+});
+
+// Puck Content Schema
+const PuckComponentDataSchema = z.toZod<Data["content"][number]>()(
+  z.object({
+    type: z.string(),
+    props: z.any(), // component props are typed `any` by Puck
+    readOnly: z
+      .partialRecord(z.union([z.string(), z.number(), z.symbol()]), z.boolean())
+      .optional(),
+  }),
+);
+const PuckContentSchema = z.toZod<Data["content"]>()(
+  z.array(PuckComponentDataSchema),
+);
+
+// Puck Zones Schema
+const PuckZonesSchema = z.toZod<NonNullable<Data["zones"]>>()(
+  z.record(z.string(), PuckContentSchema),
+);
+
+// Puck Data Schema
+export const PuckDataSchema = z.object({
+  root: PuckRootDataSchema,
+  content: PuckContentSchema,
+  zones: PuckZonesSchema.optional(),
+});
+export type PuckData = z.infer<typeof PuckDataSchema>;

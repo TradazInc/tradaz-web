@@ -1,32 +1,6 @@
 import type { Data } from "@puckeditor/core";
 import { z } from "zod";
-
-const PuckComponentDataSchema = z.toZod<Data["content"][number]>()(
-  z.object({
-    type: z.string(),
-    props: z.any(), // component props are typed `any` by Puck
-    readOnly: z
-      .partialRecord(z.union([z.string(), z.number(), z.symbol()]), z.boolean())
-      .optional(),
-  }),
-);
-const PuckRootDataSchema = z.object({
-  title: z.string().optional(),
-  props: z.object({ title: z.string().optional() }).optional(),
-  readOnly: z.object({ title: z.boolean().optional() }).optional(),
-});
-const PuckContentSchema = z.toZod<Data["content"]>()(
-  z.array(PuckComponentDataSchema),
-);
-const PuckZonesSchema = z.toZod<NonNullable<Data["zones"]>>()(
-  z.record(z.string(), PuckContentSchema),
-);
-export const PuckDataSchema = z
-  .toZod<Omit<Data, "zones">>()(
-    z.object({ root: PuckRootDataSchema, content: PuckContentSchema }),
-  )
-  .extend({ zones: PuckZonesSchema.optional() });
-export type PuckData = z.infer<typeof PuckDataSchema>;
+import { PuckDataSchema } from "./puck";
 
 const UIConfigOutputSchema = z.object({
   id: z.cuid2(),
