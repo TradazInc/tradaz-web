@@ -11,7 +11,7 @@ export const ProductGrid = ({ products }: ProductGridProps) => {
   const array = products.length ? products : items;
 
   return (
-    <SimpleGrid columns={{ base: 2, md: 3, "2xl": 4 }}>
+    <SimpleGrid columns={{ base: 2, md: 3, "2xl": 4 }} gap={5}>
       {array.map(() => (
         <ProductCard />
       ))}
