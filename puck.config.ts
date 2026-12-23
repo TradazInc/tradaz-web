@@ -1,4 +1,5 @@
 import { Config, Slot } from "@puckeditor/core";
+import { placeholderHeroImages, placeholderProducts } from "./data/placeholder";
 import { Hero, HeroProps } from "./components/puck/body/Hero";
 import { Layout } from "./components/puck/Layout";
 import { AccountButton } from "./components/puck/header/AccountButton";
@@ -118,9 +119,16 @@ export const puckConfig: Config<Components, Root> = {
       fields: {
         images: {
           type: "array",
-          arrayFields: { image: { type: "text" } },
+          arrayFields: { image: { type: "text", label: "Image URL" } },
+          defaultItemProps: { image: "" },
         },
       },
+      defaultProps: { images: placeholderHeroImages },
+      // Pages saved before the placeholders existed have an empty list; refill it
+      resolveData: ({ props }) =>
+        props.images?.length
+          ? { props }
+          : { props: { ...props, images: placeholderHeroImages } },
       render: Hero,
     },
     ProductGrid: {
@@ -138,7 +146,12 @@ export const puckConfig: Config<Components, Root> = {
           getItemSummary: (item) => item.name || "Product",
         },
       },
-      defaultProps: { products: [] },
+      defaultProps: { products: placeholderProducts },
+      // Pages saved before the placeholders existed have an empty list; refill it
+      resolveData: ({ props }) =>
+        props.products?.length
+          ? { props }
+          : { props: { ...props, products: placeholderProducts } },
       render: ProductGrid,
     },
   },
