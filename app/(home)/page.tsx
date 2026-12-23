@@ -37,7 +37,7 @@ export default function page() {
         bg={"bg"}
         position={"sticky"}
         top={0}
-        zIndex={9999}
+        zIndex={"sticky"}
       >
         <TradazLogo h={4} />
         <HomePageMenu data={solutionsMenuItems}>
