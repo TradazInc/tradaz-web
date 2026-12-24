@@ -16,7 +16,7 @@ import {
   Stack,
 } from "@chakra-ui/react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useId, useMemo } from "react";
+import React, { useId, useMemo } from "react";
 import { LuScanLine } from "react-icons/lu";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { useDebouncedCallback } from "use-debounce";
@@ -27,6 +27,7 @@ interface Props {
   placeholder: string;
   searchField: string;
   onSelect?: (variation: GetAllProductOutputVariationData) => void;
+  startElement?: React.ReactNode;
   inline?: boolean; /** Render the dropdown in place instead of in document.body (e.g. inside the Puck editor iframe). */
 }
 
@@ -36,6 +37,7 @@ const ProductSearch = ({
   placeholder,
   searchField,
   onSelect,
+  startElement = <LuScanLine />,
   inline = false,
 }: Props) => {
   const { replace } = useRouter();
@@ -90,7 +92,7 @@ const ProductSearch = ({
       positioning={{ sameWidth: false, placement: "bottom-start" }}
     >
       <Combobox.Control>
-        <InputGroup startElement={<LuScanLine />}>
+        <InputGroup startElement={startElement}>
           <Combobox.Input placeholder={placeholder} borderRadius={"full"} />
         </InputGroup>
         <Combobox.IndicatorGroup>

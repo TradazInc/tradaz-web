@@ -1,5 +1,4 @@
 import { Config, Slot } from "@puckeditor/core";
-import { createElement } from "react";
 import type { StorefrontMetadata } from "./schema/puck";
 import { placeholderHeroImages, placeholderProducts } from "./data/placeholder";
 import { Hero, HeroProps } from "./components/puck/body/Hero";
@@ -14,6 +13,7 @@ import {
   ProductGrid,
   ProductGridProps,
 } from "./components/puck/body/ProductGrid";
+import { CiSearch } from "react-icons/ci";
 
 export interface Root {
   title?: string;
@@ -23,8 +23,9 @@ export interface Root {
 }
 
 export interface Components {
-  Logo: LogoProps;
   Spacer: object;
+
+  Logo: LogoProps;
   ThemeToggle: object;
   CartButton: object;
   AccountButton: object;
@@ -84,6 +85,14 @@ export const puckConfig: Config<Components, Root> = {
     render: Layout,
   },
   components: {
+    // Layout components
+    Spacer: {
+      label: "Spacer",
+      inline: true, // no Puck wrapper, so flex: 1 fills the header row
+      permissions: { delete: true, duplicate: true, insert: true },
+      render: Spacer,
+    },
+
     // Header Components
     Logo: {
       label: "Logo",
@@ -93,12 +102,6 @@ export const puckConfig: Config<Components, Root> = {
       defaultProps: { height: 32 },
       permissions: { delete: false, duplicate: false, insert: false },
       render: Logo,
-    },
-    Spacer: {
-      label: "Spacer",
-      inline: true, // no Puck wrapper, so flex: 1 fills the header row
-      permissions: { delete: true, duplicate: true, insert: true },
-      render: Spacer,
     },
     ThemeToggle: {
       label: "Dark mode toggle",
@@ -122,13 +125,16 @@ export const puckConfig: Config<Components, Root> = {
       permissions: { delete: false, duplicate: false, insert: false },
       render: ({ puck, placeholder }) => {
         const { business } = puck.metadata as StorefrontMetadata;
-        return createElement(ProductSearch, {
-          businessId: business?.id,
-          storeId: undefined, // all stores of the business
-          placeholder,
-          searchField: "productSearch", // the URL param the product grid filters by
-          inline: puck.isEditing,
-        });
+        return (
+          <ProductSearch
+            businessId={business?.id}
+            storeId={undefined} // all stores of the business
+            placeholder={placeholder}
+            searchField="productSearch" // the URL param the product grid filters by
+            inline={puck.isEditing}
+            startElement={<CiSearch />}
+          />
+        );
       },
     },
 
@@ -149,11 +155,13 @@ export const puckConfig: Config<Components, Root> = {
       render: ({ products, puck }) => {
         const { business, initialProducts } =
           puck.metadata as StorefrontMetadata;
-        return createElement(ProductGrid, {
-          products,
-          organizationId: business?.id,
-          initialProducts,
-        });
+        return (
+          <ProductGrid
+            products={products}
+            organizationId={business?.id}
+            initialProducts={initialProducts}
+          />
+        );
       },
     },
   },
