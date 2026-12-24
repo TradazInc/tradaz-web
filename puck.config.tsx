@@ -1,19 +1,19 @@
 import { Config, Slot } from "@puckeditor/core";
-import type { StorefrontMetadata } from "./schema/puck";
-import { placeholderHeroImages, placeholderProducts } from "./data/placeholder";
+import { LuSearch } from "react-icons/lu";
 import { Hero, HeroProps } from "./components/puck/body/Hero";
-import { Layout } from "./components/puck/Layout";
+import {
+  ProductGrid,
+  ProductGridProps,
+} from "./components/puck/body/ProductGrid";
 import { AccountButton } from "./components/puck/header/AccountButton";
 import { CartButton } from "./components/puck/header/CartButton";
 import { Logo, LogoProps } from "./components/puck/header/Logo";
 import { Spacer } from "./components/puck/header/Spacer";
 import { ThemeToggle } from "./components/puck/header/ThemeToggle";
+import { Layout } from "./components/puck/Layout";
 import ProductSearch from "./components/shared/ProductSearch";
-import {
-  ProductGrid,
-  ProductGridProps,
-} from "./components/puck/body/ProductGrid";
-import { CiSearch } from "react-icons/ci";
+import { placeholderHeroImages, placeholderProducts } from "./data/placeholder";
+import type { StorefrontMetadata } from "./schema/puck";
 
 export interface Root {
   title?: string;
@@ -132,7 +132,7 @@ export const puckConfig: Config<Components, Root> = {
             placeholder={placeholder}
             searchField="productSearch" // the URL param the product grid filters by
             inline={puck.isEditing}
-            startElement={<CiSearch />}
+            startElement={<LuSearch />}
           />
         );
       },
