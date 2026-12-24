@@ -33,14 +33,9 @@ export interface Components {
 }
 
 const categories = {
+  layout: { components: ["Spacer"] },
   header: {
-    components: [
-      "Logo",
-      "Spacer",
-      "ThemeToggle",
-      "CartButton",
-      "AccountButton",
-    ],
+    components: ["Logo", "ThemeToggle", "CartButton", "AccountButton"],
     visible: false,
   },
   body: { components: ["Hero", "ProductGrid"] },
@@ -99,7 +94,7 @@ export const puckConfig: Config<Components, Root> = {
     Spacer: {
       label: "Spacer",
       inline: true, // no Puck wrapper, so flex: 1 fills the header row
-      permissions: { delete: false, duplicate: false, insert: false },
+      permissions: { delete: true, duplicate: true, insert: true },
       render: Spacer,
     },
     ThemeToggle: {
