@@ -38,7 +38,9 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         </Center>
       )}
       <Card.Body gap="2">
-        <Card.Title lineClamp={1}>{product.name}</Card.Title>
+        <Card.Title lineClamp={1} textTransform={"capitalize"}>
+          {product.name}
+        </Card.Title>
         {product.description && (
           <Card.Description lineClamp={2}>
             {product.description}
