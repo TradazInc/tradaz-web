@@ -55,33 +55,48 @@ const config = defineConfig({
     'iframe[src^="https://upload-widget.cloudinary.com/"]': {
       colorScheme: "light",
     },
-    /* Dark mode for the Puck editor (it has no built-in dark theme). */
-    ".dark": {
-      "--puck-color-surface": "var(--puck-color-grey-01) !important",
-      "--puck-color-surface-subtle": "var(--puck-color-grey-02) !important",
-      "--puck-color-surface-muted": "var(--puck-color-grey-03) !important",
-      "--puck-color-surface-inverse": "var(--puck-color-grey-12) !important",
+    /* Puck editor colours, mapped to Chakra semantic tokens (light/dark mode) */
+    ":root": {
+      "--puck-color-surface": "{colors.bg} !important",
+      "--puck-color-surface-subtle": "{colors.bg.subtle} !important",
+      "--puck-color-surface-muted": "{colors.bg.muted} !important",
+      "--puck-color-surface-inverse": "{colors.bg.inverted} !important",
 
-      "--puck-color-text": "var(--puck-color-grey-12) !important",
-      "--puck-color-text-secondary": "var(--puck-color-grey-08) !important",
-      "--puck-color-text-muted": "var(--puck-color-grey-07) !important",
-      "--puck-color-text-subtle": "var(--puck-color-grey-06) !important",
-      "--puck-color-text-disabled": "var(--puck-color-grey-05) !important",
-      "--puck-color-text-inverse": "var(--puck-color-grey-01) !important",
+      "--puck-color-text": "{colors.fg} !important",
+      "--puck-color-text-secondary": "{colors.fg.muted} !important",
+      "--puck-color-text-muted": "{colors.fg.subtle} !important",
+      "--puck-color-text-subtle": "{colors.fg.subtle} !important",
+      "--puck-color-text-disabled":
+        "color-mix(in srgb, {colors.fg.subtle} 60%, transparent) !important",
+      "--puck-color-text-inverse": "{colors.fg.inverted} !important",
 
-      "--puck-color-border": "var(--puck-color-grey-03) !important",
-      "--puck-color-border-muted": "var(--puck-color-grey-02) !important",
-      "--puck-color-border-hover": "var(--puck-color-grey-05) !important",
-      "--puck-color-border-inverse": "var(--puck-color-grey-08) !important",
-      "--puck-color-bg-disabled": "var(--puck-color-grey-03) !important",
+      "--puck-color-border": "{colors.border} !important",
+      "--puck-color-border-muted": "{colors.border.muted} !important",
+      "--puck-color-border-hover": "{colors.border.emphasized} !important",
+      "--puck-color-border-inverse": "{colors.border.inverted} !important",
+      "--puck-color-bg-disabled": "{colors.bg.muted} !important",
 
-      "--puck-color-interactive-neutral-hover":
-        "var(--puck-color-grey-03) !important",
+      /* Interactive: solid fg, with fg tints for the soft backgrounds */
+      "--puck-color-interactive": "{colors.fg} !important",
+      "--puck-color-interactive-hover": "{colors.fg.muted} !important",
+      "--puck-color-interactive-active": "{colors.fg.muted} !important",
       "--puck-color-interactive-subtle":
-        "var(--puck-color-azure-02) !important",
-      "--puck-color-interactive-soft": "var(--puck-color-azure-02) !important",
+        "color-mix(in srgb, {colors.fg} 6%, transparent) !important",
+      "--puck-color-interactive-soft":
+        "color-mix(in srgb, {colors.fg} 10%, transparent) !important",
       "--puck-color-interactive-soft-hover":
-        "var(--puck-color-azure-03) !important",
+        "color-mix(in srgb, {colors.fg} 16%, transparent) !important",
+      "--puck-color-interactive-neutral-hover": "{colors.bg.muted} !important",
+      "--puck-color-interactive-inverse-hover":
+        "{colors.fg.inverted} !important",
+      "--puck-color-interactive-inverse-active":
+        "{colors.fg.inverted} !important",
+
+      "--puck-color-focus-ring": "{colors.fg} !important",
+      "--puck-color-selection-border": "{colors.fg} !important",
+      "--puck-color-selection-bg":
+        "color-mix(in srgb, {colors.fg} 10%, transparent) !important",
+      "--puck-color-line-placeholder": "{colors.fg} !important",
     },
   },
 });
