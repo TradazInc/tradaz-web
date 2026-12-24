@@ -8,6 +8,7 @@ export const puckTemplate = {
       title: "Home",
       header: [
         { type: "Logo", props: { id: "Logo-template", height: 32 } },
+        { type: "ProductSearch", props: { id: "ProductSearch-template" } },
         { type: "Spacer", props: { id: "Spacer-template" } },
         { type: "ThemeToggle", props: { id: "ThemeToggle-template" } },
         { type: "CartButton", props: { id: "CartButton-template" } },

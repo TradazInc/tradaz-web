@@ -27,6 +27,7 @@ interface Props {
   placeholder: string;
   searchField: string;
   onSelect?: (variation: GetAllProductOutputVariationData) => void;
+  inline?: boolean; /** Render the dropdown in place instead of in document.body (e.g. inside the Puck editor iframe). */
 }
 
 const ProductSearch = ({
@@ -35,6 +36,7 @@ const ProductSearch = ({
   placeholder,
   searchField,
   onSelect,
+  inline = false,
 }: Props) => {
   const { replace } = useRouter();
   const pathname = usePathname();
@@ -96,7 +98,7 @@ const ProductSearch = ({
         </Combobox.IndicatorGroup>
       </Combobox.Control>
 
-      <Portal>
+      <Portal disabled={inline}>
         <Combobox.Positioner>
           <Combobox.Content minW={"sm"}>
             {isLoading ? (

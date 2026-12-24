@@ -9,6 +9,7 @@ import { CartButton } from "./components/puck/header/CartButton";
 import { Logo, LogoProps } from "./components/puck/header/Logo";
 import { Spacer } from "./components/puck/header/Spacer";
 import { ThemeToggle } from "./components/puck/header/ThemeToggle";
+import ProductSearch from "./components/shared/ProductSearch";
 import {
   ProductGrid,
   ProductGridProps,
@@ -27,6 +28,7 @@ export interface Components {
   ThemeToggle: object;
   CartButton: object;
   AccountButton: object;
+  ProductSearch: object;
 
   Hero: HeroProps;
   ProductGrid: ProductGridProps;
@@ -35,7 +37,13 @@ export interface Components {
 const categories = {
   layout: { components: ["Spacer"] },
   header: {
-    components: ["Logo", "ThemeToggle", "CartButton", "AccountButton"],
+    components: [
+      "Logo",
+      "ProductSearch",
+      "ThemeToggle",
+      "CartButton",
+      "AccountButton",
+    ],
     visible: false,
   },
   body: { components: ["Hero", "ProductGrid"] },
@@ -106,6 +114,21 @@ export const puckConfig: Config<Components, Root> = {
       label: "Account button",
       permissions: { delete: false, duplicate: false, insert: false },
       render: AccountButton,
+    },
+    ProductSearch: {
+      label: "Product search",
+      permissions: { delete: false, duplicate: false, insert: false },
+      // Client component: pass only serializable props, not Puck's `puck` prop
+      render: ({ puck }) => {
+        const { business } = puck.metadata as StorefrontMetadata;
+        return createElement(ProductSearch, {
+          businessId: business?.id,
+          storeId: undefined, // all stores of the business
+          placeholder: "Search products",
+          searchField: "productSearch", // the URL param the product grid filters by
+          inline: puck.isEditing,
+        });
+      },
     },
 
     // Body Components
