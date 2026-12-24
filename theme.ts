@@ -45,24 +45,11 @@ const config = defineConfig({
         },
       },
     },
-    recipes: {
-      heading: {
-        base: {
-          fontWeight: "normal",
-          textTransform: "uppercase",
-        },
-      },
-    },
   },
   globalCss: {
     "html, body": {
       fontFamily: "body",
       fontWeight: "medium",
-    },
-    "h1, h2, h3, h4, h5, h6": {
-      fontFamily: "heading",
-      fontWeight: "normal",
-      textTransform: "uppercase",
     },
     /* Force cloudinary iFrame to light mode for transparent canvas */
     'iframe[src^="https://upload-widget.cloudinary.com/"]': {
