@@ -45,6 +45,7 @@ const ProductSearch = ({
 
   const handleSearch = useDebouncedCallback((searchValue: string) => {
     const params = new URLSearchParams(searchParams);
+    searchValue = searchValue.trim(); // the API rejects blank searches
     if (searchValue) params.set(searchField, searchValue);
     else params.delete(searchField);
     replace(`${pathname}?${params.toString()}`);

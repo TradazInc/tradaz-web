@@ -28,7 +28,7 @@ export interface Components {
   ThemeToggle: object;
   CartButton: object;
   AccountButton: object;
-  ProductSearch: object;
+  ProductSearch: { placeholder: string };
 
   Hero: HeroProps;
   ProductGrid: ProductGridProps;
@@ -117,14 +117,15 @@ export const puckConfig: Config<Components, Root> = {
     },
     ProductSearch: {
       label: "Product search",
+      fields: { placeholder: { type: "text" } },
+      defaultProps: { placeholder: "Explore products" },
       permissions: { delete: false, duplicate: false, insert: false },
-      // Client component: pass only serializable props, not Puck's `puck` prop
-      render: ({ puck }) => {
+      render: ({ puck, placeholder }) => {
         const { business } = puck.metadata as StorefrontMetadata;
         return createElement(ProductSearch, {
           businessId: business?.id,
           storeId: undefined, // all stores of the business
-          placeholder: "Search products",
+          placeholder,
           searchField: "productSearch", // the URL param the product grid filters by
           inline: puck.isEditing,
         });
