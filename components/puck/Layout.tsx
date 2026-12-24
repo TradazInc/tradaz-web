@@ -9,7 +9,7 @@ export interface LayoutProps {
 
 export const Layout = ({ header, body, footer }: LayoutProps) => {
   return (
-    <VStack minH={"100vh"} w="full" px={24} gapY={4}>
+    <VStack minH={"100vh"} w="full" px={{ base: 8, md: 16, lg: 24 }} gapY={4}>
       <Header Content={header} />
       <Body Content={body} />
       <Footer Content={footer} />
