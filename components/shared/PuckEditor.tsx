@@ -10,11 +10,11 @@ import { Data, Puck } from "@puckeditor/core";
 import { EmotionIframe } from "./EmotionIframe";
 
 interface Props {
-  initialData: Data;
+  initialData: Partial<Data>;
   businessId: string | undefined;
 }
 
-export function PageEditor({ businessId, initialData }: Props) {
+export function PuckEditor({ businessId, initialData }: Props) {
   const { trigger } = useAddUIConfig(businessId);
   const { data: business } = useBusiness(businessId);
 
