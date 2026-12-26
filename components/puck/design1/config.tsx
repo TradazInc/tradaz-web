@@ -1,28 +1,18 @@
-import { Config, Slot } from "@puckeditor/core";
+import ProductSearch from "@/components/shared/ProductSearch";
+import { placeholderHeroImages, placeholderProducts } from "@/data/placeholder";
+import { Page } from "@/schema/enums";
+import type { Root, StorefrontMetadata } from "@/schema/puck";
+import { createConfig } from "@/utilities/storePage";
+import { Config } from "@puckeditor/core";
 import { LuSearch } from "react-icons/lu";
-import { Hero, HeroProps } from "./components/puck/body/Hero";
-import {
-  ProductGrid,
-  ProductGridProps,
-} from "./components/puck/body/ProductGrid";
-import { AccountButton } from "./components/puck/header/AccountButton";
-import { CartButton } from "./components/puck/header/CartButton";
-import { Logo, LogoProps } from "./components/puck/header/Logo";
-import { Spacer } from "./components/puck/header/Spacer";
-import { ThemeToggle } from "./components/puck/header/ThemeToggle";
-import { Layout } from "./components/puck/Layout";
-import ProductSearch from "./components/shared/ProductSearch";
-import { placeholderHeroImages, placeholderProducts } from "./data/placeholder";
-import { Page } from "./schema/enums";
-import type { StorefrontMetadata } from "./schema/puck";
-import { createConfig } from "./utilities/storePage";
-
-export interface Root {
-  title?: string;
-  header: Slot;
-  body: Slot;
-  footer: Slot;
-}
+import { Hero, HeroProps } from "./body/Hero";
+import { ProductGrid, ProductGridProps } from "./body/ProductGrid";
+import { AccountButton } from "./header/AccountButton";
+import { CartButton } from "./header/CartButton";
+import { Logo, LogoProps } from "./header/Logo";
+import { Spacer } from "./header/Spacer";
+import { ThemeToggle } from "./header/ThemeToggle";
+import { Layout } from "./Layout";
 
 export interface Components {
   Spacer: object;
@@ -53,7 +43,7 @@ const categories = {
   footer: { components: [] },
 } satisfies Config<Components, Root>["categories"];
 
-export type BodyComponent = (typeof categories.body.components)[number];
+type BodyComponent = (typeof categories.body.components)[number];
 
 const root: Config<Components, Root>["root"] = {
   fields: {
@@ -168,17 +158,19 @@ const components: Config<Components, Root>["components"] = {
   },
 };
 
-// Everything available to a page. createConfig narrows the body for each one
 const baseConfig: Config<Components, Root> = { categories, root, components };
+
+const createPageConfig = (body: BodyComponent[]) =>
+  createConfig(baseConfig, body);
 
 // Body components each page accepts. Add a page's own components here as they're built
 export const puckConfigs: Record<Page, Config> = {
-  products: createConfig(baseConfig, ["Hero", "ProductGrid"]),
-  product: createConfig(baseConfig, []),
-  cart: createConfig(baseConfig, []),
-  checkout: createConfig(baseConfig, []),
-  orders: createConfig(baseConfig, []),
-  order: createConfig(baseConfig, []),
-  coupons: createConfig(baseConfig, []),
-  signin: createConfig(baseConfig, []),
+  products: createPageConfig(["Hero", "ProductGrid"]),
+  product: createPageConfig([]),
+  cart: createPageConfig([]),
+  checkout: createPageConfig([]),
+  orders: createPageConfig([]),
+  order: createPageConfig([]),
+  coupons: createPageConfig([]),
+  signin: createPageConfig([]),
 };

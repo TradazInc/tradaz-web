@@ -1,7 +1,8 @@
+import { placeholderHeroImages, placeholderProducts } from "@/data/placeholder";
 import type { Page } from "@/schema/enums";
 import type { LayoutData } from "@/schema/puck";
 import { createPage, type PageTemplate } from "@/utilities/storePage";
-import { placeholderHeroImages, placeholderProducts } from "./placeholder";
+import type { Components } from "./config";
 
 // Default header and footer, shared by every page
 export const layoutTemplate = {
@@ -23,7 +24,7 @@ export const layoutTemplate = {
 } satisfies LayoutData;
 
 // Default title and body of each page. Empty bodies are pages without blocks yet
-export const pageTemplates: Record<Page, PageTemplate> = {
+export const pageTemplates: Record<Page, PageTemplate<Components>> = {
   products: createPage("Home", [
     {
       type: "Hero",

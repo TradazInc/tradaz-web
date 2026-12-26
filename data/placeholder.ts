@@ -1,4 +1,3 @@
-import type { HeroProps } from "@/components/puck/body/Hero";
 import { ProductStatus } from "@/schema/enums";
 import type { GetAllApprovedProductOutputItemData } from "@/schema/product";
 
@@ -12,7 +11,7 @@ export const placeholderHeroImages = [
   { image: unsplash("photo-1542291026-7eec264c27ff") }, // sneaker
   { image: unsplash("photo-1441986300917-64674bd600d8") }, // clothing store
   { image: unsplash("photo-1472851294608-062f824d29cc") }, // shop interior
-] satisfies HeroProps["images"];
+] satisfies { image: string }[];
 
 /** Builds a placeholder in the shape the approved-products route returns. */
 const placeholderProduct = ({

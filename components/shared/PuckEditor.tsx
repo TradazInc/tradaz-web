@@ -1,10 +1,13 @@
 "use client";
 
 import { toaster } from "@/components/ui/toaster";
-import { layoutTemplate, pageTemplates } from "@/data/puckTemplate";
+import {
+  layoutTemplate,
+  pageTemplates,
+} from "@/components/puck/design1/template";
 import { useBusiness } from "@/hooks/business";
 import { useUpsertUIConfig } from "@/hooks/uiConfig";
-import { puckConfigs } from "@/puck.config";
+import { puckConfigs } from "@/components/puck/design1/config";
 import { Page } from "@/schema/enums";
 import type { PuckData, StorefrontMetadata } from "@/schema/puck";
 import type { GetUIConfigOutputData } from "@/schema/uiConfig";

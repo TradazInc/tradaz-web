@@ -1,20 +1,27 @@
-import type { BodyComponent, Components, Root } from "@/puck.config";
-import type { LayoutData, PuckData } from "@/schema/puck";
+import type { LayoutData, PuckData, Root } from "@/schema/puck";
 import type { UpsertUIConfigInputData } from "@/schema/uiConfig";
-import type { Config, Data } from "@puckeditor/core";
+import type { Config, Data, DefaultComponents } from "@puckeditor/core";
 
-export type PageTemplate = Data<Components, Omit<Root, keyof LayoutData>>;
-type PageBody = NonNullable<PageTemplate["root"]["props"]>["body"];
+export type PageTemplate<Components extends DefaultComponents> = Data<
+  Components,
+  Omit<Root, keyof LayoutData>
+>;
+type PageBody<Components extends DefaultComponents> = NonNullable<
+  PageTemplate<Components>["root"]["props"]
+>["body"];
 
 /** Creates a page without the header and footer, which are shared. */
-export function createPage(title: string, body: PageBody): PageTemplate {
+export function createPage<Components extends DefaultComponents>(
+  title: string,
+  body: PageBody<Components>,
+): PageTemplate<Components> {
   return { root: { props: { title, body } }, content: [], zones: {} };
 }
 
 /** Narrows the base config to a page whose body accepts only the given components. */
 export function createConfig(
-  { categories, root, components }: Config<Components, Root>,
-  body: BodyComponent[],
+  { categories, root, components }: Config,
+  body: string[],
 ): Config {
   const pageCategories = { ...categories, body: { components: body } };
 

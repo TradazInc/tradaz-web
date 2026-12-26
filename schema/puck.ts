@@ -1,6 +1,5 @@
-import type { Data } from "@puckeditor/core";
+import type { Data, Metadata, Slot } from "@puckeditor/core";
 import { z } from "zod";
-import type { Metadata } from "@puckeditor/core";
 import type { GetAllApprovedProductOutputData } from "./product";
 
 // Puck Root Schema
@@ -43,6 +42,14 @@ export const LayoutDataSchema = z.object({
   footer: PuckContentSchema,
 });
 export type LayoutData = z.infer<typeof LayoutDataSchema>;
+
+// Root props of every design. The header and footer are saved separately, so each design needs these slots
+export interface Root {
+  title?: string;
+  header: Slot;
+  body: Slot;
+  footer: Slot;
+}
 
 // Extended Puck Metadata
 export interface StorefrontMetadata extends Metadata {

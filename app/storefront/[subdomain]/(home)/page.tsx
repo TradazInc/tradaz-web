@@ -1,10 +1,13 @@
 import { StorefrontMetadata } from "@/schema/puck";
 import { PageContainer } from "@/components/shared/PageContainer";
 import { rootDomain } from "@/ini/configs";
-import { puckConfigs } from "@/puck.config";
+import { puckConfigs } from "@/components/puck/design1/config";
 import { Page } from "@/schema/enums";
 import { getStorePage } from "@/server/uiConfig";
-import { layoutTemplate, pageTemplates } from "@/data/puckTemplate";
+import {
+  layoutTemplate,
+  pageTemplates,
+} from "@/components/puck/design1/template";
 import { mergePage } from "@/utilities/storePage";
 import { getApprovedProducts } from "@/server/product";
 import { GetAllApprovedProductQuerySchema } from "@/schema/product";
