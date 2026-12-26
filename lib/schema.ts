@@ -189,12 +189,13 @@ import {
   GetTransactionParamSchema,
 } from "@/schema/transaction";
 import {
-  CreateUIConfigInputSchema,
-  CreateUIConfigOutputSchema,
   DeleteUIConfigOutputSchema,
-  GetStorefrontUIConfigOutputSchema,
-  GetStorefrontUIConfigParamsSchema,
+  GetStorePageOutputSchema,
+  GetStorePageParamsSchema,
   GetUIConfigOutputSchema,
+  UpsertUIConfigInputSchema,
+  UpsertUIConfigOutputSchema,
+  UpsertUIConfigParamsSchema,
 } from "@/schema/uiConfig";
 import { createSchema } from "@better-fetch/fetch";
 
@@ -490,13 +491,14 @@ export const schema = createSchema(
     "@get/api/ui-configs": {
       output: GetUIConfigOutputSchema,
     },
-    "@get/api/ui-configs/storefront/:slug": {
-      params: GetStorefrontUIConfigParamsSchema,
-      output: GetStorefrontUIConfigOutputSchema,
+    "@get/api/ui-configs/:slug/pages/:key": {
+      params: GetStorePageParamsSchema,
+      output: GetStorePageOutputSchema,
     },
-    "@post/api/ui-configs": {
-      input: CreateUIConfigInputSchema,
-      output: CreateUIConfigOutputSchema,
+    "@put/api/ui-configs/pages/:key": {
+      params: UpsertUIConfigParamsSchema,
+      input: UpsertUIConfigInputSchema,
+      output: UpsertUIConfigOutputSchema,
     },
     "@delete/api/ui-configs": {
       output: DeleteUIConfigOutputSchema,

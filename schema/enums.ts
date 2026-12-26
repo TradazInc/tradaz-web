@@ -34,3 +34,15 @@ export enum DiscountType {
   percentage = "percentage",
   fixed = "fixed",
 }
+
+// Storefront pages a business can customize
+export enum Page {
+  cart = "cart",
+  checkout = "checkout",
+  coupons = "coupons",
+  products = "products",
+  product = "product",
+  orders = "orders",
+  order = "order",
+  signin = "signin",
+}

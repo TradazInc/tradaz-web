@@ -1,6 +1,7 @@
 import { UI_CONFIG_KEY } from "@/data/cacheKeys";
 import { apiClient, apiConfig } from "@/lib/apiClient";
-import { CreateUIConfigInputData } from "@/schema/uiConfig";
+import type { Page } from "@/schema/enums";
+import { UpsertUIConfigInputData } from "@/schema/uiConfig";
 import { cache } from "@/utilities/cacheKey";
 import { scopeHeaders } from "@/utilities/scopeHeaders";
 import useSWR from "swr";
@@ -15,12 +16,13 @@ export const useUIConfig = (organizationId: string | undefined) => {
   );
 };
 
-export const useAddUIConfig = (organizationId: string | undefined) => {
+export const useUpsertUIConfig = (organizationId: string | undefined) => {
   return useSWRMutation(
     cache.scopedKey(UI_CONFIG_KEY, organizationId),
-    (key, { arg }: { arg: CreateUIConfigInputData }) =>
-      apiClient("@post/api/ui-configs", {
-        body: arg,
+    (key, { arg }: { arg: { key: Page; data: UpsertUIConfigInputData } }) =>
+      apiClient("@put/api/ui-configs/pages/:key", {
+        params: { key: arg.key },
+        body: arg.data,
         headers: scopeHeaders(organizationId),
         ...apiConfig,
       }),

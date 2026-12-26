@@ -37,7 +37,14 @@ export const PuckDataSchema = z.object({
 });
 export type PuckData = z.infer<typeof PuckDataSchema>;
 
-/** Data passed to `<Puck metadata>` and `<Render metadata>`, read by components via `puck.metadata`. */
+// Layout Schema
+export const LayoutDataSchema = z.object({
+  header: PuckContentSchema,
+  footer: PuckContentSchema,
+});
+export type LayoutData = z.infer<typeof LayoutDataSchema>;
+
+// Extended Puck Metadata
 export interface StorefrontMetadata extends Metadata {
   business?: { id: string; name: string; logo?: string | null };
   initialProducts?: Promise<GetAllApprovedProductOutputData[]>;

@@ -1,47 +1,46 @@
-import type { Data } from "@puckeditor/core";
 import { z } from "zod";
-import { PuckDataSchema } from "./puck";
+import { Page } from "./enums";
+import { LayoutDataSchema, PuckDataSchema } from "./puck";
 
-const UIConfigOutputSchema = z.object({
-  id: z.cuid2(),
-  page: PuckDataSchema.nullable(),
-  createdAt: z.iso.datetime(),
-  organizationId: z.cuid2(),
-});
-
-// Get (by business id)
-export const GetUIConfigOutputSchema = UIConfigOutputSchema.nullable();
-export type GetUIConfigOutputData = z.infer<typeof GetUIConfigOutputSchema>;
-
-// Get storefront (public, by business slug)
-export const GetStorefrontUIConfigParamsSchema = z.object({
-  slug: z.string(),
-});
-
-export const GetStorefrontUIConfigOutputSchema = UIConfigOutputSchema.pick({
-  page: true,
-})
-  .extend({
-    organization: z.object({
-      id: z.string(),
-      name: z.string(),
-      logo: z.string().nullable(),
-    }),
+// Get (by business id): the shared layout and all saved pages
+export const GetUIConfigOutputSchema = z
+  .object({
+    id: z.cuid2(),
+    layout: LayoutDataSchema.nullable(),
+    pages: z.array(z.object({ page: z.enum(Page), data: PuckDataSchema })),
+    createdAt: z.iso.datetime(),
+    organizationId: z.cuid2(),
   })
   .nullable();
-export type GetStorefrontUIConfigOutputData = z.infer<
-  typeof GetStorefrontUIConfigOutputSchema
->;
+export type GetUIConfigOutputData = z.infer<typeof GetUIConfigOutputSchema>;
 
-// Create (upsert)
-export const CreateUIConfigInputSchema = z.object({ page: PuckDataSchema });
-export type CreateUIConfigInputData = z.input<typeof CreateUIConfigInputSchema>;
-
-export const CreateUIConfigOutputSchema = UIConfigOutputSchema;
-
-// Delete
-export const DeleteUIConfigOutputSchema = CreateUIConfigOutputSchema.pick({
-  id: true,
+// Get store page (public, by business slug)
+export const GetStorePageParamsSchema = z.object({
+  slug: z.string(),
+  key: z.enum(Page),
 });
 
-export const emptyPage = { root: { props: {} }, content: [] } satisfies Data;
+export const GetStorePageOutputSchema = z.object({
+  organization: z.object({
+    id: z.string(),
+    name: z.string(),
+    logo: z.string().nullable(),
+  }),
+  layout: LayoutDataSchema.nullable(),
+  page: PuckDataSchema.nullable(),
+});
+export type GetStorePageOutputData = z.infer<typeof GetStorePageOutputSchema>;
+
+// Upsert (publishes one page; saves the page and the shared layout)
+export const UpsertUIConfigParamsSchema = z.object({ key: z.enum(Page) });
+
+export const UpsertUIConfigInputSchema = z.object({
+  layout: LayoutDataSchema,
+  page: PuckDataSchema,
+});
+export type UpsertUIConfigInputData = z.input<typeof UpsertUIConfigInputSchema>;
+
+export const UpsertUIConfigOutputSchema = UpsertUIConfigInputSchema;
+
+// Delete
+export const DeleteUIConfigOutputSchema = z.object({ id: z.cuid2() });

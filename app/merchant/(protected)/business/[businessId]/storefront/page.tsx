@@ -1,7 +1,6 @@
 import { PageContainer } from "@/components/shared/PageContainer";
-import { PuckEditor } from "@/components/shared/PuckEditor";
 import PageHeader from "@/components/shared/PageHeader";
-import { puckTemplate } from "@/data/puckTemplate";
+import { PuckEditor } from "@/components/shared/PuckEditor";
 import { getUIConfig } from "@/server/uiConfig";
 
 interface Props {
@@ -16,10 +15,7 @@ export default async function page({ params }: Props) {
     <PageContainer alignItems="stretch">
       <PageHeader>Storefront Themes</PageHeader>
 
-      <PuckEditor
-        businessId={businessId}
-        initialData={uiConfig?.page ?? puckTemplate}
-      />
+      <PuckEditor businessId={businessId} uiConfig={uiConfig} />
     </PageContainer>
   );
 }
