@@ -1,10 +1,9 @@
-import ProductSearch from "@/components/shared/ProductSearch";
+import Search from "@/components/shared/Search";
 import { placeholderHeroImages, placeholderProducts } from "@/data/placeholder";
 import { Page } from "@/schema/enums";
 import type { Root, StorefrontMetadata } from "@/schema/puck";
 import { createConfig } from "@/utilities/storePage";
 import { Config } from "@puckeditor/core";
-import { LuSearch } from "react-icons/lu";
 import { Hero, HeroProps } from "./body/Hero";
 import { ProductGrid, ProductGridProps } from "./body/ProductGrid";
 import { AccountButton } from "./header/AccountButton";
@@ -116,19 +115,12 @@ const components: Config<Components, Root>["components"] = {
     fields: { placeholder: { type: "text" } },
     defaultProps: { placeholder: "Explore products" },
     permissions: { delete: false, duplicate: false, insert: false },
-    render: ({ puck, placeholder }) => {
-      const { business } = puck.metadata as StorefrontMetadata;
-      return (
-        <ProductSearch
-          businessId={business?.id}
-          storeId={undefined} // all stores of the business
-          placeholder={placeholder}
-          searchField="productSearch" // the URL param the product grid filters by
-          inline={puck.isEditing}
-          startElement={<LuSearch />}
-        />
-      );
-    },
+    render: ({ placeholder }) => (
+      <Search
+        placeholder={placeholder}
+        searchField="productSearch" // the URL param the product grid filters by
+      />
+    ),
   },
 
   // Body Components
