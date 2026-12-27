@@ -69,7 +69,13 @@ export const Footer = ({ Content }: FooterProps) => {
     <Box as="footer" w="full" borderTopWidth="1px">
       <Content
         minEmptyHeight={80}
-        style={{ display: "flex", flexDirection: "column", gap: 16 }}
+        style={{
+          display: "flex",
+          flexWrap: "wrap", // columns stack on small screens
+          justifyContent: "space-between",
+          gap: "32px 48px",
+          padding: "32px 16px 16px",
+        }}
       />
     </Box>
   );

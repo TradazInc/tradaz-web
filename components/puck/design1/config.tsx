@@ -6,6 +6,20 @@ import { createConfig } from "@/utilities/storePage";
 import { Config } from "@puckeditor/core";
 import { Hero, HeroProps } from "./body/Hero";
 import { ProductGrid, ProductGridProps } from "./body/ProductGrid";
+import { ContactInfo, ContactInfoProps } from "./footer/ContactInfo";
+import { Copyright, CopyrightProps } from "./footer/Copyright";
+import {
+  contactInfoDefaults,
+  copyrightDefaults,
+  footerBrandDefaults,
+  socialLinksDefaults,
+} from "./footer/defaults";
+import { FooterBrand, FooterBrandProps } from "./footer/FooterBrand";
+import {
+  SocialLinks,
+  SocialLinksProps,
+  socialPlatformOptions,
+} from "./footer/SocialLinks";
 import { AccountButton } from "./header/AccountButton";
 import { CartButton } from "./header/CartButton";
 import { Logo, LogoProps } from "./header/Logo";
@@ -24,6 +38,11 @@ export interface Components {
 
   Hero: HeroProps;
   ProductGrid: ProductGridProps;
+
+  FooterBrand: FooterBrandProps;
+  ContactInfo: ContactInfoProps;
+  SocialLinks: SocialLinksProps;
+  Copyright: CopyrightProps;
 }
 
 const categories = {
@@ -39,7 +58,14 @@ const categories = {
     visible: false,
   },
   body: { components: ["Hero", "ProductGrid"] },
-  footer: { components: [] },
+  footer: {
+    components: [
+      "FooterBrand",
+      "ContactInfo",
+      "SocialLinks",
+      "Copyright",
+    ],
+  },
 } satisfies Config<Components, Root>["categories"];
 
 type BodyComponent = (typeof categories.body.components)[number];
@@ -147,6 +173,71 @@ const components: Config<Components, Root>["components"] = {
         />
       );
     },
+  },
+
+  // Footer Components. Inline (no Puck wrapper), so they're laid out by the footer row
+  FooterBrand: {
+    label: "Store info",
+    inline: true,
+    fields: {
+      tagline: { type: "textarea", label: "Tagline" },
+      logoHeight: {
+        type: "number",
+        label: "Logo height (px)",
+        min: 16,
+        max: 96,
+      },
+    },
+    defaultProps: footerBrandDefaults,
+    render: FooterBrand,
+  },
+  ContactInfo: {
+    label: "Contact details",
+    inline: true,
+    fields: {
+      title: { type: "text", label: "Title" },
+      phone: { type: "text", label: "Phone" },
+      whatsapp: {
+        type: "text",
+        label: "WhatsApp (with country code, e.g. +234…)",
+      },
+      email: { type: "text", label: "Email" },
+      address: { type: "textarea", label: "Address" },
+      hours: { type: "textarea", label: "Opening hours" },
+    },
+    defaultProps: contactInfoDefaults,
+    render: ContactInfo,
+  },
+  SocialLinks: {
+    label: "Social links",
+    inline: true,
+    fields: {
+      links: {
+        type: "array",
+        label: "Links",
+        arrayFields: {
+          platform: {
+            type: "select",
+            label: "Platform",
+            options: socialPlatformOptions,
+          },
+          url: { type: "text", label: "URL" },
+        },
+        defaultItemProps: { platform: "instagram", url: "" },
+        getItemSummary: ({ platform }) =>
+          socialPlatformOptions.find(({ value }) => value === platform)
+            ?.label ?? "Social link",
+      },
+    },
+    defaultProps: socialLinksDefaults,
+    render: SocialLinks,
+  },
+  Copyright: {
+    label: "Copyright",
+    inline: true,
+    fields: { text: { type: "text", label: "Text" } },
+    defaultProps: copyrightDefaults,
+    render: Copyright,
   },
 };
 

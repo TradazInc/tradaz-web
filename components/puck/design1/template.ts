@@ -3,6 +3,12 @@ import type { Page } from "@/schema/enums";
 import type { LayoutData } from "@/schema/puck";
 import { createPage, type PageTemplate } from "@/utilities/storePage";
 import type { Components } from "./config";
+import {
+  contactInfoDefaults,
+  copyrightDefaults,
+  footerBrandDefaults,
+  socialLinksDefaults,
+} from "./footer/defaults";
 
 // Default header and footer, shared by every page
 export const layoutTemplate = {
@@ -20,7 +26,24 @@ export const layoutTemplate = {
     { type: "CartButton", props: { id: "CartButton-template" } },
     { type: "AccountButton", props: { id: "AccountButton-template" } },
   ],
-  footer: [],
+  footer: [
+    {
+      type: "FooterBrand",
+      props: { id: "FooterBrand-template", ...footerBrandDefaults },
+    },
+    {
+      type: "ContactInfo",
+      props: { id: "ContactInfo-template", ...contactInfoDefaults },
+    },
+    {
+      type: "SocialLinks",
+      props: { id: "SocialLinks-template", ...socialLinksDefaults },
+    },
+    {
+      type: "Copyright",
+      props: { id: "Copyright-template", ...copyrightDefaults },
+    },
+  ],
 } satisfies LayoutData;
 
 // Default title and body of each page. Empty bodies are pages without blocks yet
