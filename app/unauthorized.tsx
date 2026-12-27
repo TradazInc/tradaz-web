@@ -19,8 +19,8 @@ export default function Unauthorized() {
       icon={<PiUserCircleDashedDuotone />}
       code="401"
       colorPalette="green"
-      title="You're not signed in"
-      description="Your session has expired or you haven't signed in yet. Sign in to continue where you left off."
+      title="Sign in to continue"
+      description="You haven't signed in here yet, or your session has expired. Sign in to continue where you left off."
     >
       <Button asChild w={{ base: "full", sm: "auto" }}>
         <Link href={href}>Go to sign in</Link>
