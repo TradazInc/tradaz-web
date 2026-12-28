@@ -1,5 +1,5 @@
 import Search from "@/components/shared/Search";
-import { placeholderHeroImages, placeholderProducts } from "@/data/placeholder";
+import { placeholderHeroImages, placeholderProducts } from "@/components/puck/placeholder";
 import { Page } from "@/schema/enums";
 import type { Root, StorefrontMetadata } from "@/schema/puck";
 import { createConfig } from "@/utilities/storePage";

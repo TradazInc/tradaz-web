@@ -1,4 +1,4 @@
-import { placeholderHeroImages, placeholderProducts } from "@/data/placeholder";
+import { placeholderHeroImages, placeholderProducts } from "@/components/puck/placeholder";
 import type { Page } from "@/schema/enums";
 import type { LayoutData } from "@/schema/puck";
 import { createPage, type PageTemplate } from "@/utilities/storePage";
