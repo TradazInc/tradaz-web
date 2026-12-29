@@ -9,7 +9,7 @@ import { StoreForm, StoreFormViewport } from "@/components/shared/StoreForm";
 import StoreGrid from "@/components/shared/StoreGrid";
 import { StoreStat } from "@/components/shared/StoreStat";
 import { VisitorsStat } from "@/components/shared/VisitorsStat";
-import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
+import { GridSkeleton } from "@/components/shared/GridSkeleton";
 import { StatSkeleton } from "@/components/shared/StatSkeleton";
 import { getStores } from "@/server/store";
 import { Spacer } from "@chakra-ui/react";
@@ -46,7 +46,7 @@ export default async function page({ params }: Props) {
         <RevenueStat />
       </PageItemContainer>
 
-      <Suspense fallback={<CardGridSkeleton />}>
+      <Suspense fallback={<GridSkeleton />}>
         <StoreGrid initialStores={stores} businessId={businessId} />
       </Suspense>
       <StoreFormViewport />

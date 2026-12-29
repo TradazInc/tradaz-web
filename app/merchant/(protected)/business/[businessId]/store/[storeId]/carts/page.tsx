@@ -4,7 +4,7 @@ import { PageContainer } from "@/components/shared/PageContainer";
 import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import Search from "@/components/shared/Search";
-import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
+import { GridSkeleton } from "@/components/shared/GridSkeleton";
 import { getCarts } from "@/server/cart";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -29,7 +29,7 @@ export default async function page({ params }: Props) {
         <NewCartButton businessId={businessId} storeId={storeId} />
       </PageItemContainer>
 
-      <Suspense fallback={<CardGridSkeleton hasActions gap={2} />}>
+      <Suspense fallback={<GridSkeleton hasActions gap={2} />}>
         <CartGrid
           initialCarts={carts}
           businessId={businessId}

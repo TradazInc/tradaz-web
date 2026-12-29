@@ -7,7 +7,7 @@ interface Props extends SimpleGridProps {
   hasActions?: boolean;
 }
 
-export const CardGridSkeleton = ({
+export const GridSkeleton = ({
   count = 12,
   hasActions,
   ...props

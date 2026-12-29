@@ -1,4 +1,4 @@
-import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
+import { GridSkeleton } from "@/components/shared/GridSkeleton";
 import { PageSkeleton } from "@/components/shared/PageSkeleton";
 import { ToolbarSkeleton } from "@/components/shared/ToolbarSkeleton";
 
@@ -6,7 +6,7 @@ const loading = () => {
   return (
     <PageSkeleton title={"Carts"}>
       <ToolbarSkeleton />
-      <CardGridSkeleton hasActions gap={2} />
+      <GridSkeleton hasActions gap={2} />
     </PageSkeleton>
   );
 };

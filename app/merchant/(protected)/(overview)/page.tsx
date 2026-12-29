@@ -12,7 +12,7 @@ import { SalesStat } from "@/components/shared/SalesStat";
 import Search from "@/components/shared/Search";
 import UserName from "@/components/shared/UserName";
 import { VisitorsStat } from "@/components/shared/VisitorsStat";
-import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
+import { GridSkeleton } from "@/components/shared/GridSkeleton";
 import { StatSkeleton } from "@/components/shared/StatSkeleton";
 import { getBusinesses } from "@/server/business";
 import { Spacer } from "@chakra-ui/react";
@@ -49,7 +49,7 @@ export default async function page({ searchParams }: Props) {
         <RevenueStat />
       </PageItemContainer>
 
-      <Suspense fallback={<CardGridSkeleton />}>
+      <Suspense fallback={<GridSkeleton />}>
         <BusinessGrid initialBusinesses={businesses} />
       </Suspense>
       <BusinessFormViewport />
