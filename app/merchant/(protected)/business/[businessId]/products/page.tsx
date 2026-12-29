@@ -4,6 +4,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import ProductGrid from "@/components/shared/ProductGrid";
 import Search from "@/components/shared/Search";
+import { ProductGridSkeleton } from "@/components/shared/ProductGridSkeleton";
 import { getProducts } from "@/server/product";
 import { computePath } from "@/utilities/computePath";
 import { Spacer } from "@chakra-ui/react";
@@ -37,7 +38,9 @@ export default async function page({ params }: Props) {
         {/* add dropdown */}
       </PageItemContainer>
 
-      <ProductGrid businessId={businessId} initialProducts={products} />
+      <Suspense fallback={<ProductGridSkeleton />}>
+        <ProductGrid businessId={businessId} initialProducts={products} />
+      </Suspense>
     </PageContainer>
   );
 }

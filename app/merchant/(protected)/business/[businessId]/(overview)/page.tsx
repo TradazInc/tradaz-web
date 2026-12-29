@@ -9,6 +9,8 @@ import { StoreForm, StoreFormViewport } from "@/components/shared/StoreForm";
 import StoreGrid from "@/components/shared/StoreGrid";
 import { StoreStat } from "@/components/shared/StoreStat";
 import { VisitorsStat } from "@/components/shared/VisitorsStat";
+import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
+import { StatSkeleton } from "@/components/shared/StatSkeleton";
 import { getStores } from "@/server/store";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -36,7 +38,7 @@ export default async function page({ params }: Props) {
       </PageItemContainer>
 
       <PageItemContainer my={2}>
-        <Suspense>
+        <Suspense fallback={<StatSkeleton />}>
           <StoreStat initialStores={stores} businessId={businessId} />
         </Suspense>
         <VisitorsStat />
@@ -44,7 +46,7 @@ export default async function page({ params }: Props) {
         <RevenueStat />
       </PageItemContainer>
 
-      <Suspense>
+      <Suspense fallback={<CardGridSkeleton />}>
         <StoreGrid initialStores={stores} businessId={businessId} />
       </Suspense>
       <StoreFormViewport />

@@ -7,6 +7,7 @@ import { SalesStat } from "@/components/shared/SalesStat";
 import { ShowMore } from "@/components/shared/ShowMore";
 import { StoreStat } from "@/components/shared/StoreStat";
 import { VisitorsStat } from "@/components/shared/VisitorsStat";
+import { AnalyticsSkeleton } from "@/components/shared/StatSkeleton";
 import { getStores } from "@/server/store";
 import { Suspense } from "react";
 
@@ -24,7 +25,7 @@ export default async function page({ params }: Props) {
         <BusinessName businessId={businessId} suffix={"Analytics"} />
       </PageHeader>
 
-      <Suspense>
+      <Suspense fallback={<AnalyticsSkeleton />}>
         <ShowMore
           initial={
             <PageItemContainer>

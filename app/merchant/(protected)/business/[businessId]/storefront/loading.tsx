@@ -1,7 +1,12 @@
-import { PageContainer } from "@/components/shared/PageContainer";
+import { EditorSkeleton } from "@/components/shared/EditorSkeleton";
+import { PageSkeleton } from "@/components/shared/PageSkeleton";
 
 const loading = () => {
-  return <PageContainer>loading...</PageContainer>;
+  return (
+    <PageSkeleton title={"Storefront Themes"} alignItems={"stretch"}>
+      <EditorSkeleton />
+    </PageSkeleton>
+  );
 };
 
 export default loading;

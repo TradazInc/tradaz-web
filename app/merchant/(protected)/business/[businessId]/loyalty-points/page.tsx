@@ -7,6 +7,7 @@ import {
 } from "@/components/shared/PointsConfigForm";
 import PointsConfigTable from "@/components/shared/PointsConfigTable";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getPointsConfigs } from "@/server/pointsConfig";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -34,10 +35,12 @@ export default async function page({ params }: Props) {
         <PointsConfigForm />
       </PageItemContainer>
 
-      <PointsConfigTable
-        initialPointsConfigs={pointsConfigs}
-        businessId={businessId}
-      />
+      <Suspense fallback={<TableSkeleton columns={5} />}>
+        <PointsConfigTable
+          initialPointsConfigs={pointsConfigs}
+          businessId={businessId}
+        />
+      </Suspense>
       <PointsConfigFormViewport />
     </PageContainer>
   );

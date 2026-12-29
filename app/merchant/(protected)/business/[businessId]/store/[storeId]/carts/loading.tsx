@@ -1,25 +1,13 @@
-import GridCardSkeleton from "@/components/shared/GridCardSkeleton";
-import GridContainer from "@/components/shared/GridContainer";
-import { PageContainer } from "@/components/shared/PageContainer";
-import PageHeader from "@/components/shared/PageHeader";
-import { For, Skeleton, VStack } from "@chakra-ui/react";
+import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
+import { PageSkeleton } from "@/components/shared/PageSkeleton";
+import { ToolbarSkeleton } from "@/components/shared/ToolbarSkeleton";
 
 const loading = () => {
-  const skeletons = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
-
   return (
-    <PageContainer>
-      <VStack w={"full"} h={"full"}>
-        <PageHeader>
-          <Skeleton w={"160px"} h={10} />
-        </PageHeader>
-        <GridContainer>
-          <For each={skeletons}>
-            {(skeleton) => <GridCardSkeleton key={skeleton} />}
-          </For>
-        </GridContainer>
-      </VStack>
-    </PageContainer>
+    <PageSkeleton title={"Carts"}>
+      <ToolbarSkeleton />
+      <CardGridSkeleton hasActions gap={2} />
+    </PageSkeleton>
   );
 };
 

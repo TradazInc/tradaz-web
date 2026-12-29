@@ -7,6 +7,7 @@ import {
   SubaccountFormViewport,
 } from "@/components/shared/SubaccountForm";
 import SubaccountTable from "@/components/shared/SubaccountTable";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getSubaccounts } from "@/server/subaccount";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -34,10 +35,12 @@ export default async function page({ params }: Props) {
         <SubaccountForm />
       </PageItemContainer>
 
-      <SubaccountTable
-        initialSubaccounts={Subaccounts}
-        businessId={businessId}
-      />
+      <Suspense fallback={<TableSkeleton columns={4} />}>
+        <SubaccountTable
+          initialSubaccounts={Subaccounts}
+          businessId={businessId}
+        />
+      </Suspense>
       <SubaccountFormViewport />
     </PageContainer>
   );

@@ -7,6 +7,7 @@ import {
   ShippingConfigFormViewport,
 } from "@/components/shared/ShippingConfigForm";
 import ShippingConfigTable from "@/components/shared/ShippingConfigTable";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getShippingConfigs } from "@/server/shippingConfig";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -34,10 +35,12 @@ export default async function page({ params }: Props) {
         <ShippingConfigForm />
       </PageItemContainer>
 
-      <ShippingConfigTable
-        initialShippingConfigs={shippingConfigs}
-        businessId={businessId}
-      />
+      <Suspense fallback={<TableSkeleton columns={3} />}>
+        <ShippingConfigTable
+          initialShippingConfigs={shippingConfigs}
+          businessId={businessId}
+        />
+      </Suspense>
       <ShippingConfigFormViewport />
     </PageContainer>
   );

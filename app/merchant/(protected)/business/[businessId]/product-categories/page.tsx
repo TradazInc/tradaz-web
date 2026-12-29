@@ -7,6 +7,7 @@ import {
 } from "@/components/shared/ProductCategoryForm";
 import ProductCategoryTable from "@/components/shared/ProductCategoryTable";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getProductCategories } from "@/server/productCategory";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -34,10 +35,12 @@ export default async function page({ params }: Props) {
         <ProductCategoryForm />
       </PageItemContainer>
 
-      <ProductCategoryTable
-        initialCategories={categories}
-        businessId={businessId}
-      />
+      <Suspense fallback={<TableSkeleton columns={3} />}>
+        <ProductCategoryTable
+          initialCategories={categories}
+          businessId={businessId}
+        />
+      </Suspense>
       <ProductCategoryFormViewport />
     </PageContainer>
   );

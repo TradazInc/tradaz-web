@@ -4,6 +4,7 @@ import { PageContainer } from "@/components/shared/PageContainer";
 import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getExpenses } from "@/server/expense";
 import { computePath } from "@/utilities/computePath";
 import { Spacer } from "@chakra-ui/react";
@@ -39,7 +40,9 @@ export default async function page({ params }: Props) {
         </FormButton>
       </PageItemContainer>
 
-      <ExpenseTable initialExpenses={expenses} businessId={businessId} />
+      <Suspense fallback={<TableSkeleton columns={6} />}>
+        <ExpenseTable initialExpenses={expenses} businessId={businessId} />
+      </Suspense>
     </PageContainer>
   );
 }

@@ -4,6 +4,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import RoleFilter from "@/components/shared/RoleFilter";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { STAFF_ROLE_FILTER } from "@/data/constants";
 import { getMembers } from "@/server/member";
 import { Spacer } from "@chakra-ui/react";
@@ -41,13 +42,15 @@ export default async function page({ params }: Props) {
         </Suspense>
       </PageItemContainer>
 
-      <MemberTable
-        initialMembers={members}
-        businessId={businessId}
-        roleFilter={STAFF_ROLE_FILTER}
-        emptyTitle={"No staff found"}
-        emptyDescription={"Invite a new staff member"}
-      />
+      <Suspense fallback={<TableSkeleton columns={5} />}>
+        <MemberTable
+          initialMembers={members}
+          businessId={businessId}
+          roleFilter={STAFF_ROLE_FILTER}
+          emptyTitle={"No staff found"}
+          emptyDescription={"Invite a new staff member"}
+        />
+      </Suspense>
     </PageContainer>
   );
 }

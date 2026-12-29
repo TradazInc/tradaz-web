@@ -1,9 +1,11 @@
 import Search from "@/components/shared/Search";
 import { placeholderHeroImages, placeholderProducts } from "@/components/puck/placeholder";
+import { StorefrontProductGridSkeleton } from "@/components/shared/ProductGridSkeleton";
 import { Page } from "@/schema/enums";
 import type { Root, StorefrontMetadata } from "@/schema/puck";
 import { createConfig } from "@/utilities/storePage";
 import { Config } from "@puckeditor/core";
+import { Suspense } from "react";
 import { Hero, HeroProps } from "./body/Hero";
 import { ProductGrid, ProductGridProps } from "./body/ProductGrid";
 import { ContactInfo, ContactInfoProps } from "./footer/ContactInfo";
@@ -166,11 +168,13 @@ const components: Config<Components, Root>["components"] = {
     render: ({ products, puck }) => {
       const { business, initialProducts } = puck.metadata as StorefrontMetadata;
       return (
-        <ProductGrid
-          products={products}
-          organizationId={business?.id}
-          initialProducts={initialProducts}
-        />
+        <Suspense fallback={<StorefrontProductGridSkeleton />}>
+          <ProductGrid
+            products={products}
+            organizationId={business?.id}
+            initialProducts={initialProducts}
+          />
+        </Suspense>
       );
     },
   },

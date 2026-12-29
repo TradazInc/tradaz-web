@@ -3,6 +3,7 @@ import { PageContainer } from "@/components/shared/PageContainer";
 import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { VENDOR_ROLE_FILTER } from "@/data/constants";
 import { getMembers } from "@/server/member";
 import { Suspense } from "react";
@@ -31,13 +32,15 @@ export default async function page({ params }: Props) {
         </Suspense>
       </PageItemContainer>
 
-      <MemberTable
-        initialMembers={members}
-        businessId={businessId}
-        roleFilter={VENDOR_ROLE_FILTER}
-        emptyTitle={"No vendors found"}
-        emptyDescription={"Invite a new vendor"}
-      />
+      <Suspense fallback={<TableSkeleton columns={5} />}>
+        <MemberTable
+          initialMembers={members}
+          businessId={businessId}
+          roleFilter={VENDOR_ROLE_FILTER}
+          emptyTitle={"No vendors found"}
+          emptyDescription={"Invite a new vendor"}
+        />
+      </Suspense>
     </PageContainer>
   );
 }

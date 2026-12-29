@@ -1,7 +1,7 @@
-import { PageContainer } from "@/components/shared/PageContainer";
+import { StorefrontSkeleton } from "@/components/shared/StorefrontSkeleton";
 
 const loading = () => {
-  return <PageContainer>loading...</PageContainer>;
+  return <StorefrontSkeleton />;
 };
 
 export default loading;

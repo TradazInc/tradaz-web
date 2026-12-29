@@ -1,7 +1,12 @@
-import { PageContainer } from "@/components/shared/PageContainer";
+import { CheckoutSkeleton } from "@/components/shared/CheckoutSkeleton";
+import { PageSkeleton } from "@/components/shared/PageSkeleton";
 
 const loading = () => {
-  return <PageContainer>loading...</PageContainer>;
+  return (
+    <PageSkeleton px={12}>
+      <CheckoutSkeleton />
+    </PageSkeleton>
+  );
 };
 
 export default loading;

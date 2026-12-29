@@ -1,5 +1,6 @@
 "use client";
 
+import { StorefrontProductGridSkeleton } from "@/components/shared/ProductGridSkeleton";
 import { useApprovedProducts } from "@/hooks/product";
 import {
   GetAllApprovedProductOutputData,
@@ -47,11 +48,7 @@ export const ProductGrid = ({
 
   // Still loading the first page
   if (organizationId && !data && !error) {
-    return (
-      <Center w="full" py={10}>
-        <Spinner />
-      </Center>
-    );
+    return <StorefrontProductGridSkeleton />;
   }
 
   // No business yet, or the store has no approved products: show the placeholders

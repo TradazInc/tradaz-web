@@ -2,7 +2,9 @@ import CartCheckoutForm from "@/components/shared/CartCheckoutForm";
 import CartName from "@/components/shared/CartName";
 import { PageContainer } from "@/components/shared/PageContainer";
 import PageHeader from "@/components/shared/PageHeader";
+import { CheckoutSkeleton } from "@/components/shared/CheckoutSkeleton";
 import { getCart } from "@/server/cart";
+import { Suspense } from "react";
 
 interface Props {
   params: Promise<{ businessId?: string; storeId?: string; cartId: string }>;
@@ -18,12 +20,14 @@ export default async function page({ params }: Props) {
         <CartName cartId={cartId} businessId={businessId} storeId={storeId} />
       </PageHeader>
 
-      <CartCheckoutForm
-        initialCart={cartPromise}
-        businessId={businessId}
-        storeId={storeId}
-        cartId={cartId}
-      />
+      <Suspense fallback={<CheckoutSkeleton />}>
+        <CartCheckoutForm
+          initialCart={cartPromise}
+          businessId={businessId}
+          storeId={storeId}
+          cartId={cartId}
+        />
+      </Suspense>
     </PageContainer>
   );
 }

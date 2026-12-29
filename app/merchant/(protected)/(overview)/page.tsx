@@ -12,6 +12,8 @@ import { SalesStat } from "@/components/shared/SalesStat";
 import Search from "@/components/shared/Search";
 import UserName from "@/components/shared/UserName";
 import { VisitorsStat } from "@/components/shared/VisitorsStat";
+import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
+import { StatSkeleton } from "@/components/shared/StatSkeleton";
 import { getBusinesses } from "@/server/business";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -39,7 +41,7 @@ export default async function page({ searchParams }: Props) {
       </PageItemContainer>
 
       <PageItemContainer my={2}>
-        <Suspense>
+        <Suspense fallback={<StatSkeleton />}>
           <BusinessStat initialBusinesses={businesses} />
         </Suspense>
         <VisitorsStat />
@@ -47,7 +49,7 @@ export default async function page({ searchParams }: Props) {
         <RevenueStat />
       </PageItemContainer>
 
-      <Suspense>
+      <Suspense fallback={<CardGridSkeleton />}>
         <BusinessGrid initialBusinesses={businesses} />
       </Suspense>
       <BusinessFormViewport />

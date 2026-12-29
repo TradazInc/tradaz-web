@@ -1,9 +1,7 @@
-import React from 'react'
+import { PageSkeleton } from "@/components/shared/PageSkeleton";
 
 const loading = () => {
-  return (
-    <div>loading</div>
-  )
-}
+  return <PageSkeleton />;
+};
 
-export default loading
+export default loading;

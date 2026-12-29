@@ -11,13 +11,14 @@ import { errorToastOptions } from "@/utilities/errorToastOptions";
 import { Avatar, Card, HStack, Stack, Strong, Text } from "@chakra-ui/react";
 import { useRouter } from "next/navigation";
 import { LuCheck, LuX } from "react-icons/lu";
+import { InvitationCardSkeleton } from "./InvitationCardSkeleton";
 import { toaster } from "../ui/toaster";
 import { CardDeleteButton } from "./CardDeleteButton";
 import { CardViewButton } from "./CardViewButton";
 
 export const InvitationCard = ({ invitationId }: { invitationId: string }) => {
   const { data: session } = useSession();
-  const { data: invitation } = useInvitation(invitationId);
+  const { data: invitation, isLoading } = useInvitation(invitationId);
   const { trigger: accept, isMutating: isAccepting } = useAcceptInvitation();
   const { trigger: reject, isMutating: isRejecting } = useRejectInvitation();
   const { push } = useRouter();
@@ -57,6 +58,7 @@ export const InvitationCard = ({ invitationId }: { invitationId: string }) => {
     } catch {} // Error displayed by toaster
   };
 
+  if (isLoading) return <InvitationCardSkeleton />;
   if (!session) return null;
 
   return (

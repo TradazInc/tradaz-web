@@ -3,6 +3,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import Search from "@/components/shared/Search";
 import UserInvitationTable from "@/components/shared/UserInvitationTable";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getUserInvitations } from "@/server/invitation";
 import { Suspense } from "react";
 
@@ -22,7 +23,7 @@ export default async function page() {
         </Suspense>
       </PageItemContainer>
 
-      <Suspense>
+      <Suspense fallback={<TableSkeleton columns={5} />}>
         <UserInvitationTable initialInvitations={invitations} />
       </Suspense>
     </PageContainer>

@@ -1,7 +1,7 @@
-import { PageContainer } from "@/components/shared/PageContainer";
+import { TablePageSkeleton } from "@/components/shared/TablePageSkeleton";
 
 const loading = () => {
-  return <PageContainer>loading...</PageContainer>;
+  return <TablePageSkeleton title={"Product Categories"} columns={3} />;
 };
 
 export default loading;

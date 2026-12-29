@@ -7,6 +7,7 @@ import {
 } from "@/components/shared/PosConfigForm";
 import PosConfigTable from "@/components/shared/PosConfigTable";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getPosConfigs } from "@/server/posConfig";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -34,11 +35,13 @@ export default async function page({ params }: Props) {
         <PosConfigForm />
       </PageItemContainer>
 
-      <PosConfigTable
-        initialPosConfigs={posConfigs}
-        businessId={businessId}
-        storeId={storeId}
-      />
+      <Suspense fallback={<TableSkeleton columns={7} />}>
+        <PosConfigTable
+          initialPosConfigs={posConfigs}
+          businessId={businessId}
+          storeId={storeId}
+        />
+      </Suspense>
       <PosConfigFormViewport />
     </PageContainer>
   );

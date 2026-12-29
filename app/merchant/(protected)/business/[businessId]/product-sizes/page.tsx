@@ -7,6 +7,7 @@ import {
 } from "@/components/shared/ProductSizeForm";
 import ProductSizeTable from "@/components/shared/ProductSizeTable";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getSizeTypes } from "@/server/sizeType";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -34,7 +35,9 @@ export default async function page({ params }: Props) {
         <ProductSizeForm />
       </PageItemContainer>
 
-      <ProductSizeTable initialSizeTypes={sizeTypes} businessId={businessId} />
+      <Suspense fallback={<TableSkeleton columns={3} />}>
+        <ProductSizeTable initialSizeTypes={sizeTypes} businessId={businessId} />
+      </Suspense>
       <ProductSizeFormViewport />
     </PageContainer>
   );

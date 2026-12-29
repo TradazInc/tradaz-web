@@ -1,7 +1,12 @@
-import { PageContainer } from "@/components/shared/PageContainer";
+import { PageSkeleton } from "@/components/shared/PageSkeleton";
+import { AnalyticsSkeleton } from "@/components/shared/StatSkeleton";
 
 const loading = () => {
-  return <PageContainer>loading...</PageContainer>;
+  return (
+    <PageSkeleton>
+      <AnalyticsSkeleton count={3} />
+    </PageSkeleton>
+  );
 };
 
 export default loading;

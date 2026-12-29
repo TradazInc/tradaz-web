@@ -4,6 +4,7 @@ import { PageContainer } from "@/components/shared/PageContainer";
 import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getCoupons } from "@/server/coupon";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -31,7 +32,9 @@ export default async function page({ params }: Props) {
         <CouponForm />
       </PageItemContainer>
 
-      <CouponTable initialCoupons={coupons} businessId={businessId} />
+      <Suspense fallback={<TableSkeleton columns={11} />}>
+        <CouponTable initialCoupons={coupons} businessId={businessId} />
+      </Suspense>
       <CouponFormViewport />
     </PageContainer>
   );

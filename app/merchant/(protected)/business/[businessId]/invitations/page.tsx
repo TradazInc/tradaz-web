@@ -7,6 +7,7 @@ import { PageContainer } from "@/components/shared/PageContainer";
 import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import Search from "@/components/shared/Search";
+import { TableSkeleton } from "@/components/shared/TableSkeleton";
 import { getInvitations } from "@/server/invitation";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -34,7 +35,7 @@ export default async function page({ params }: Props) {
         <InvitationForm />
       </PageItemContainer>
 
-      <Suspense>
+      <Suspense fallback={<TableSkeleton columns={6} />}>
         <InvitationTable
           initialInvitations={invitations}
           businessId={businessId}
