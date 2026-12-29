@@ -1,16 +1,16 @@
 import BusinessName from "@/components/shared/BusinessName";
+import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
 import { PageContainer } from "@/components/shared/PageContainer";
 import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import { RevenueStat } from "@/components/shared/RevenueStat";
 import { SalesStat } from "@/components/shared/SalesStat";
 import Search from "@/components/shared/Search";
+import { StatSkeleton } from "@/components/shared/StatSkeleton";
 import { StoreForm, StoreFormViewport } from "@/components/shared/StoreForm";
 import StoreGrid from "@/components/shared/StoreGrid";
 import { StoreStat } from "@/components/shared/StoreStat";
 import { VisitorsStat } from "@/components/shared/VisitorsStat";
-import { GridSkeleton } from "@/components/shared/GridSkeleton";
-import { StatSkeleton } from "@/components/shared/StatSkeleton";
 import { getStores } from "@/server/store";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -46,7 +46,7 @@ export default async function page({ params }: Props) {
         <RevenueStat />
       </PageItemContainer>
 
-      <Suspense fallback={<GridSkeleton />}>
+      <Suspense fallback={<CardGridSkeleton />}>
         <StoreGrid initialStores={stores} businessId={businessId} />
       </Suspense>
       <StoreFormViewport />

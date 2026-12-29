@@ -4,16 +4,16 @@ import {
 } from "@/components/shared/BusinessForm";
 import BusinessGrid from "@/components/shared/BusinessGrid";
 import { BusinessStat } from "@/components/shared/BusinessStat";
+import { CardGridSkeleton } from "@/components/shared/CardGridSkeleton";
 import { PageContainer } from "@/components/shared/PageContainer";
 import PageHeader from "@/components/shared/PageHeader";
 import { PageItemContainer } from "@/components/shared/PageItemContainer";
 import { RevenueStat } from "@/components/shared/RevenueStat";
 import { SalesStat } from "@/components/shared/SalesStat";
 import Search from "@/components/shared/Search";
+import { StatSkeleton } from "@/components/shared/StatSkeleton";
 import UserName from "@/components/shared/UserName";
 import { VisitorsStat } from "@/components/shared/VisitorsStat";
-import { GridSkeleton } from "@/components/shared/GridSkeleton";
-import { StatSkeleton } from "@/components/shared/StatSkeleton";
 import { getBusinesses } from "@/server/business";
 import { Spacer } from "@chakra-ui/react";
 import { Suspense } from "react";
@@ -34,7 +34,10 @@ export default async function page({ searchParams }: Props) {
 
       <PageItemContainer>
         <Suspense>
-          <Search placeholder={"Search for a business"} searchField={"search"} />
+          <Search
+            placeholder={"Search for a business"}
+            searchField={"search"}
+          />
         </Suspense>
         <Spacer />
         <BusinessForm signup={signup} />
@@ -49,7 +52,7 @@ export default async function page({ searchParams }: Props) {
         <RevenueStat />
       </PageItemContainer>
 
-      <Suspense fallback={<GridSkeleton />}>
+      <Suspense fallback={<CardGridSkeleton />}>
         <BusinessGrid initialBusinesses={businesses} />
       </Suspense>
       <BusinessFormViewport />
