@@ -1,6 +1,6 @@
 import GridContainer from "@/components/shared/GridContainer";
 import { SimpleGridProps } from "@chakra-ui/react";
-import GridCardSkeleton from "./GridCardSkeleton";
+import { CardSkeleton } from "./CardSkeleton";
 
 interface Props extends SimpleGridProps {
   count?: number;
@@ -14,7 +14,7 @@ export const CardGridSkeleton = ({
 }: Props) => (
   <GridContainer {...props}>
     {Array.from({ length: count }, (_, index) => (
-      <GridCardSkeleton key={index} hasActions={hasActions} />
+      <CardSkeleton key={index} hasActions={hasActions} />
     ))}
   </GridContainer>
 );

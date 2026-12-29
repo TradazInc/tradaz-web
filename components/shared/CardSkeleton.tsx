@@ -10,7 +10,7 @@ interface Props {
   hasActions?: boolean; // cards with footer buttons, e.g. carts
 }
 
-const GridCardSkeleton = ({ hasActions = false }: Props) => {
+export const CardSkeleton = ({ hasActions = false }: Props) => {
   return (
     <Card.Root size={"sm"}>
       <Card.Body asChild>
@@ -29,5 +29,3 @@ const GridCardSkeleton = ({ hasActions = false }: Props) => {
     </Card.Root>
   );
 };
-
-export default GridCardSkeleton;
