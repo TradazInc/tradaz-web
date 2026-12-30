@@ -1,18 +1,17 @@
-import Search from "@/components/shared/Search";
 import {
   placeholderHeroImages,
   placeholderProducts,
 } from "@/components/puck/placeholder";
 import { StorefrontProductGridSkeleton } from "@/components/shared/ProductGridSkeleton";
+import Search from "@/components/shared/Search";
 import { Page } from "@/schema/enums";
 import type { Root, StorefrontMetadata } from "@/schema/puck";
 import { createConfig } from "@/utilities/storePage";
-import { Config, Fields } from "@puckeditor/core";
+import { Config } from "@puckeditor/core";
 import { Suspense } from "react";
 import {
   AuthForm,
   AuthFormProps,
-  AuthTabContent,
   buttonColorOptions,
   surfaceOptions,
   tabStyleOptions,
