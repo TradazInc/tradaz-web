@@ -61,6 +61,7 @@ export interface Components {
   Copyright: CopyrightProps;
 }
 
+/* CATEGORIES CONFIG */
 const categories = {
   layout: { components: ["Spacer"] },
   header: {
@@ -80,14 +81,6 @@ const categories = {
 } satisfies Config<Components, Root>["categories"];
 
 type BodyComponent = (typeof categories.body.components)[number];
-
-// Text of one tab of the sign-in form
-const authTabFields = {
-  label: { type: "text", label: "Tab label" },
-  heading: { type: "text", label: "Heading" },
-  description: { type: "textarea", label: "Description" },
-  submitLabel: { type: "text", label: "Button text" },
-} satisfies Fields<AuthTabContent>;
 
 /* ROOT CONFIG */
 const root: Config<Components, Root>["root"] = {
@@ -203,12 +196,22 @@ const components: Config<Components, Root>["components"] = {
       signin: {
         type: "object",
         label: "Sign in tab",
-        objectFields: authTabFields,
+        objectFields: {
+          label: { type: "text", label: "Tab label" },
+          heading: { type: "text", label: "Heading" },
+          description: { type: "textarea", label: "Description" },
+          submitLabel: { type: "text", label: "Button text" },
+        },
       },
       signup: {
         type: "object",
         label: "Sign up tab",
-        objectFields: authTabFields,
+        objectFields: {
+          label: { type: "text", label: "Tab label" },
+          heading: { type: "text", label: "Heading" },
+          description: { type: "textarea", label: "Description" },
+          submitLabel: { type: "text", label: "Button text" },
+        },
       },
       tabStyle: {
         type: "select",
@@ -302,6 +305,7 @@ const components: Config<Components, Root>["components"] = {
   },
 };
 
+/* BASE CONFIG */
 const baseConfig: Config<Components, Root> = { categories, root, components };
 
 const createPageConfig = (body: BodyComponent[]) =>
