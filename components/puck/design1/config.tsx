@@ -89,6 +89,7 @@ const authTabFields = {
   submitLabel: { type: "text", label: "Button text" },
 } satisfies Fields<AuthTabContent>;
 
+/* ROOT CONFIG */
 const root: Config<Components, Root>["root"] = {
   fields: {
     title: { type: "text" },
@@ -121,6 +122,7 @@ const root: Config<Components, Root>["root"] = {
   render: Layout,
 };
 
+/* COMPONENT CONFIG */
 const components: Config<Components, Root>["components"] = {
   // Layout components
   Spacer: {
