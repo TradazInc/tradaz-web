@@ -1,55 +1,34 @@
-import SignInForm from "@/components/shared/SignInForm";
-import SignUpForm from "@/components/shared/SignUpForm";
-import { Center, Heading, Tabs, VStack } from "@chakra-ui/react";
-import { IoIosLogIn } from "react-icons/io";
-import { IoCreateOutline } from "react-icons/io5";
+import { puckConfigs } from "@/components/puck/design1/config";
+import {
+  layoutTemplate,
+  pageTemplates,
+} from "@/components/puck/design1/template";
+import { PageContainer } from "@/components/shared/PageContainer";
+import { Page } from "@/schema/enums";
+import { StorefrontMetadata } from "@/schema/puck";
+import { getStorePage } from "@/server/uiConfig";
+import { mergePage } from "@/utilities/storePage";
+import { Render } from "@puckeditor/core";
 
-// Customers sign in on the storefront host (shop.root.com/signin → /storefront/shop/signin),
-// so "/" is the storefront home on that same host.
-const CustomerSigninPage = async ({
-  params,
-}: {
+interface Props {
   params: Promise<{ subdomain: string }>;
-}) => {
+}
+
+// Customers sign in on the storefront host (shop.root.com/signin → /storefront/shop/signin)
+export default async function page({ params }: Props) {
   const { subdomain } = await params;
+  const { organization, layout, page } = await getStorePage(
+    subdomain,
+    Page.signin,
+  );
 
   return (
-    <Center minH={"dvh"} w={"full"}>
-      <VStack gap={8}>
-        <Heading size={"2xl"}>{subdomain}</Heading>
-        <Tabs.Root
-          w={"lg"}
-          fitted
-          defaultValue={"signin"}
-          variant={"plain"}
-          css={{
-            "--tabs-indicator-bg": "colors.gray.subtle",
-            "--tabs-indicator-shadow": "shadows.xs",
-            "--tabs-trigger-radius": "radii.full",
-          }}
-        >
-          <Tabs.List>
-            <Tabs.Trigger value="signin">
-              <IoIosLogIn />
-              Sign In
-            </Tabs.Trigger>
-            <Tabs.Trigger value="signup">
-              <IoCreateOutline />
-              Sign Up
-            </Tabs.Trigger>
-            <Tabs.Indicator />
-          </Tabs.List>
-
-          <Tabs.Content value="signin">
-            <SignInForm redirectTo={"/"} />
-          </Tabs.Content>
-          <Tabs.Content value="signup">
-            <SignUpForm redirectTo={"/"} />
-          </Tabs.Content>
-        </Tabs.Root>
-      </VStack>
-    </Center>
+    <PageContainer>
+      <Render
+        config={puckConfigs[Page.signin]}
+        data={mergePage(layout ?? layoutTemplate, page ?? pageTemplates.signin)}
+        metadata={{ business: organization } satisfies StorefrontMetadata}
+      />
+    </PageContainer>
   );
-};
-
-export default CustomerSigninPage;
+}

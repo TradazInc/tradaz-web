@@ -9,7 +9,16 @@ import { useEmailSignup, useGoogleSignin } from "@/hooks/auth";
 import { EmailSignUpSchema } from "@/schema/auth";
 import { destination } from "@/utilities/destination";
 import { errorToastOptions } from "@/utilities/errorToastOptions";
-import { Button, Field, Fieldset, Input, Stack, Text } from "@chakra-ui/react";
+import {
+  Button,
+  ButtonProps,
+  chakra,
+  Field,
+  Fieldset,
+  Input,
+  Stack,
+  Text,
+} from "@chakra-ui/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { type Options, passwordStrength } from "check-password-strength";
 import { useMemo } from "react";
@@ -26,9 +35,19 @@ const strengthOptions: Options<string> = [
 
 interface Props {
   redirectTo?: string;
+  submitLabel?: string;
+  colorPalette?: ButtonProps["colorPalette"];
+  showGoogle?: boolean;
+  isEditing?: boolean; // in the Puck editor, where submitting does nothing
 }
 
-const SignUpForm = ({ redirectTo = "/merchant?signup=true" }: Props) => {
+const SignUpForm = ({
+  redirectTo = "/merchant?signup=true",
+  submitLabel = "Sign Up",
+  colorPalette,
+  showGoogle = true,
+  isEditing = false,
+}: Props) => {
   const { trigger: emailTrigger, isMutating: emailMutating } = useEmailSignup();
   const { trigger, isMutating } = useGoogleSignin();
 
@@ -47,7 +66,7 @@ const SignUpForm = ({ redirectTo = "/merchant?signup=true" }: Props) => {
     return result.id;
   }, [password]);
 
-  const onSubmit = handleSubmit(async (signUpData) => {
+  const submit = handleSubmit(async (signUpData) => {
     const promise = toaster.promise(emailTrigger({ signUpData }), {
       loading: { title: "Signing up…", description: "Please wait" },
       success: (session) => ({
@@ -64,7 +83,13 @@ const SignUpForm = ({ redirectTo = "/merchant?signup=true" }: Props) => {
     } catch {} // Error displayed by toaster
   });
 
+  const onSubmit = (e: React.FormEvent) => {
+    if (isEditing) return e.preventDefault();
+    return submit(e);
+  };
+
   const handleGoogleSignup = async () => {
+    if (isEditing) return;
     const callbackURL = `${window.location.origin}${destination(redirectTo)}`;
     const promise = toaster.promise(trigger(callbackURL), {
       loading: { title: "Redirecting…", description: "Please wait" },
@@ -81,60 +106,68 @@ const SignUpForm = ({ redirectTo = "/merchant?signup=true" }: Props) => {
   };
 
   return (
-    <Fieldset.Root size={"lg"} maxW={"lg"}>
-      <Fieldset.Content>
-        <Field.Root required invalid={!!errors.name}>
-          <Field.Label>Full Name</Field.Label>
-          <Input {...register("name")} placeholder={"Enter your full name"} />
-          <Field.ErrorText>{errors.name?.message}</Field.ErrorText>
-        </Field.Root>
+    <chakra.form onSubmit={onSubmit} noValidate w={"full"} maxW={"lg"}>
+      <Fieldset.Root size={"lg"}>
+        <Fieldset.Content>
+          <Field.Root required invalid={!!errors.name}>
+            <Field.Label>Full Name</Field.Label>
+            <Input {...register("name")} placeholder={"Enter your full name"} />
+            <Field.ErrorText>{errors.name?.message}</Field.ErrorText>
+          </Field.Root>
 
-        <Field.Root required invalid={!!errors.email}>
-          <Field.Label>Email Address</Field.Label>
-          <Input
-            type={"email"}
-            {...register("email")}
-            placeholder={"e.g., example@email.com"}
-          />
-          <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
-        </Field.Root>
-
-        <Field.Root required invalid={!!errors.password}>
-          <Stack gap={3} w={"full"}>
-            <Field.Label>Password</Field.Label>
-            <PasswordInput
-              {...register("password")}
-              placeholder={"Minimum 5 characters"}
+          <Field.Root required invalid={!!errors.email}>
+            <Field.Label>Email Address</Field.Label>
+            <Input
+              type={"email"}
+              {...register("email")}
+              placeholder={"e.g., example@email.com"}
             />
-            <PasswordStrengthMeter value={strength} />
-          </Stack>
-          <Field.HelperText></Field.HelperText>
-          <Field.ErrorText>{errors.password?.message}</Field.ErrorText>
-        </Field.Root>
-      </Fieldset.Content>
+            <Field.ErrorText>{errors.email?.message}</Field.ErrorText>
+          </Field.Root>
 
-      <Button
-        onClick={onSubmit}
-        loading={emailMutating}
-        disabled={!isValid || isSubmitting || emailMutating || isMutating}
-        w={"full"}
-      >
-        Sign Up
-      </Button>
+          <Field.Root required invalid={!!errors.password}>
+            <Stack gap={3} w={"full"}>
+              <Field.Label>Password</Field.Label>
+              <PasswordInput
+                {...register("password")}
+                placeholder={"Minimum 5 characters"}
+              />
+              <PasswordStrengthMeter value={strength} />
+            </Stack>
+            <Field.HelperText></Field.HelperText>
+            <Field.ErrorText>{errors.password?.message}</Field.ErrorText>
+          </Field.Root>
+        </Fieldset.Content>
 
-      <SeparatorText>Or</SeparatorText>
+        <Button
+          type={"submit"}
+          colorPalette={colorPalette}
+          loading={emailMutating}
+          disabled={!isValid || isSubmitting || emailMutating || isMutating}
+          w={"full"}
+        >
+          {submitLabel}
+        </Button>
 
-      <Button
-        type={"button"}
-        onClick={handleGoogleSignup}
-        loading={isMutating}
-        disabled={isMutating || emailMutating}
-        w={"full"}
-      >
-        <FcGoogle />
-        <Text>Sign Up With Google</Text>
-      </Button>
-    </Fieldset.Root>
+        {showGoogle && (
+          <>
+            <SeparatorText>Or</SeparatorText>
+
+            <Button
+              type={"button"}
+              colorPalette={colorPalette}
+              onClick={handleGoogleSignup}
+              loading={isMutating}
+              disabled={isMutating || emailMutating}
+              w={"full"}
+            >
+              <FcGoogle />
+              <Text>Sign Up With Google</Text>
+            </Button>
+          </>
+        )}
+      </Fieldset.Root>
+    </chakra.form>
   );
 };
 

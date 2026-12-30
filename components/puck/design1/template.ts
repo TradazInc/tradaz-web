@@ -1,7 +1,11 @@
-import { placeholderHeroImages, placeholderProducts } from "@/components/puck/placeholder";
+import {
+  placeholderHeroImages,
+  placeholderProducts,
+} from "@/components/puck/placeholder";
 import type { Page } from "@/schema/enums";
 import type { LayoutData } from "@/schema/puck";
 import { createPage, type PageTemplate } from "@/utilities/storePage";
+import { authFormDefaults } from "./body/defaults";
 import type { Components } from "./config";
 import {
   contactInfoDefaults,
@@ -64,5 +68,10 @@ export const pageTemplates: Record<Page, PageTemplate<Components>> = {
   orders: createPage("Orders", []),
   order: createPage("Order", []),
   coupons: createPage("Coupons", []),
-  signin: createPage("Sign in", []),
+  signin: createPage("Sign in", [
+    {
+      type: "AuthForm",
+      props: { id: "AuthForm-template", ...authFormDefaults },
+    },
+  ]),
 };

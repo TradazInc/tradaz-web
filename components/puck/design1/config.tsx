@@ -1,11 +1,24 @@
 import Search from "@/components/shared/Search";
-import { placeholderHeroImages, placeholderProducts } from "@/components/puck/placeholder";
+import {
+  placeholderHeroImages,
+  placeholderProducts,
+} from "@/components/puck/placeholder";
 import { StorefrontProductGridSkeleton } from "@/components/shared/ProductGridSkeleton";
 import { Page } from "@/schema/enums";
 import type { Root, StorefrontMetadata } from "@/schema/puck";
 import { createConfig } from "@/utilities/storePage";
-import { Config } from "@puckeditor/core";
+import { Config, Fields } from "@puckeditor/core";
 import { Suspense } from "react";
+import {
+  AuthForm,
+  AuthFormProps,
+  AuthTabContent,
+  buttonColorOptions,
+  surfaceOptions,
+  tabStyleOptions,
+  widthOptions,
+} from "./body/AuthForm";
+import { authFormDefaults } from "./body/defaults";
 import { Hero, HeroProps } from "./body/Hero";
 import { ProductGrid, ProductGridProps } from "./body/ProductGrid";
 import { ContactInfo, ContactInfoProps } from "./footer/ContactInfo";
@@ -40,6 +53,7 @@ export interface Components {
 
   Hero: HeroProps;
   ProductGrid: ProductGridProps;
+  AuthForm: AuthFormProps;
 
   FooterBrand: FooterBrandProps;
   ContactInfo: ContactInfoProps;
@@ -59,18 +73,21 @@ const categories = {
     ],
     visible: false,
   },
-  body: { components: ["Hero", "ProductGrid"] },
+  body: { components: ["Hero", "ProductGrid", "AuthForm"] },
   footer: {
-    components: [
-      "FooterBrand",
-      "ContactInfo",
-      "SocialLinks",
-      "Copyright",
-    ],
+    components: ["FooterBrand", "ContactInfo", "SocialLinks", "Copyright"],
   },
 } satisfies Config<Components, Root>["categories"];
 
 type BodyComponent = (typeof categories.body.components)[number];
+
+// Text of one tab of the sign-in form
+const authTabFields = {
+  label: { type: "text", label: "Tab label" },
+  heading: { type: "text", label: "Heading" },
+  description: { type: "textarea", label: "Description" },
+  submitLabel: { type: "text", label: "Button text" },
+} satisfies Fields<AuthTabContent>;
 
 const root: Config<Components, Root>["root"] = {
   fields: {
@@ -178,6 +195,44 @@ const components: Config<Components, Root>["components"] = {
       );
     },
   },
+  AuthForm: {
+    label: "Sign in form",
+    fields: {
+      signin: {
+        type: "object",
+        label: "Sign in tab",
+        objectFields: authTabFields,
+      },
+      signup: {
+        type: "object",
+        label: "Sign up tab",
+        objectFields: authTabFields,
+      },
+      tabStyle: {
+        type: "select",
+        label: "Tab style",
+        options: tabStyleOptions,
+      },
+      buttonColor: {
+        type: "select",
+        label: "Button color",
+        options: buttonColorOptions,
+      },
+      width: { type: "radio", label: "Width", options: widthOptions },
+      surface: { type: "radio", label: "Background", options: surfaceOptions },
+      showGoogle: {
+        type: "radio",
+        label: "Google button",
+        options: [
+          { value: true, label: "Show" },
+          { value: false, label: "Hide" },
+        ],
+      },
+    },
+    defaultProps: authFormDefaults,
+    permissions: { delete: false, duplicate: false, insert: false },
+    render: AuthForm,
+  },
 
   // Footer Components. Inline (no Puck wrapper), so they're laid out by the footer row
   FooterBrand: {
@@ -259,5 +314,5 @@ export const puckConfigs: Record<Page, Config> = {
   orders: createPageConfig([]),
   order: createPageConfig([]),
   coupons: createPageConfig([]),
-  signin: createPageConfig([]),
+  signin: createPageConfig(["AuthForm"]),
 };
