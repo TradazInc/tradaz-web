@@ -26,12 +26,14 @@ export interface ProductGridProps {
 interface Props extends ProductGridProps {
   organizationId: string | undefined;
   initialProducts?: Promise<GetAllApprovedProductOutputData[]>;
+  isEditing: boolean;
 }
 
 export const ProductGrid = ({
   products: placeholders,
   organizationId,
   initialProducts,
+  isEditing,
 }: Props) => {
   const { data, size, setSize, error, mutate } = useApprovedProducts(
     organizationId,
@@ -68,7 +70,10 @@ export const ProductGrid = ({
       }
       style={{ overflow: "visible" }} // don't clip card shadows
     >
-      <ProductCards products={products} />
+      <ProductCards
+        products={products}
+        organizationId={isEditing ? undefined : organizationId}
+      />
       {error && (
         <VStack w="full" mt={4}>
           <Text color="fg.muted">Products unavailable. Retry to continue.</Text>
@@ -83,12 +88,18 @@ export const ProductGrid = ({
 
 const ProductCards = ({
   products,
+  organizationId,
 }: {
   products: GetAllApprovedProductOutputItemData[];
+  organizationId?: string;
 }) => (
   <SimpleGrid columns={{ base: 2, md: 4, "2xl": 5 }} gap={5} w="full">
     {products.map((product) => (
-      <ProductCard key={product.id} product={product} />
+      <ProductCard
+        key={product.id}
+        product={product}
+        organizationId={organizationId}
+      />
     ))}
   </SimpleGrid>
 );

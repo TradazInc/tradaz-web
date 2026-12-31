@@ -184,6 +184,7 @@ const components: Config<Components, Root>["components"] = {
             products={products}
             organizationId={business?.id}
             initialProducts={initialProducts}
+            isEditing={puck.isEditing}
           />
         </Suspense>
       );

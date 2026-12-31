@@ -1,4 +1,8 @@
+import { toaster } from "@/components/ui/toaster";
+import { useAddCartItem } from "@/hooks/cart";
 import { GetAllApprovedProductOutputItemData } from "@/schema/product";
+import { errorToastOptions } from "@/utilities/errorToastOptions";
+import { needsStoreSignin } from "@/utilities/needsStoreSignin";
 import {
   Button,
   Card,
@@ -7,16 +11,38 @@ import {
   Image,
   Text,
 } from "@chakra-ui/react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { VariationBadges } from "./VariationBadges";
 
 export interface ProductCardProps {
   product: GetAllApprovedProductOutputItemData;
+  organizationId?: string; // left out for placeholders and in the editor, where nothing is added
 }
 
-export const ProductCard = ({ product }: ProductCardProps) => {
+export const ProductCard = ({ product, organizationId }: ProductCardProps) => {
   const [variationId, setVariationId] = useState<string | null>(null);
   const selected = product.variations.find(({ id }) => id === variationId);
+
+  const { push } = useRouter();
+  const { trigger, isMutating } = useAddCartItem(organizationId, undefined);
+
+  const handleAddToCart = async () => {
+    if (!organizationId || !selected) return;
+    try {
+      await trigger({ variationId: selected.id, quantity: 1 });
+      toaster.create({
+        title: "Added to cart",
+        description: product.name,
+        type: "success",
+      });
+    } catch (e) {
+      if (!needsStoreSignin(e)) return toaster.create(errorToastOptions(e));
+
+      const { pathname, search } = window.location;
+      push(`/signin?${new URLSearchParams({ next: pathname + search })}`);
+    }
+  };
 
   const image = product.images[0]?.url;
   const prices = product.variations.map(({ price }) => price);
@@ -67,7 +93,13 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         )}
       </Card.Body>
       <Card.Footer>
-        <Button variant="solid" w="full" disabled={!selected}>
+        <Button
+          variant="solid"
+          w="full"
+          disabled={!selected}
+          loading={isMutating}
+          onClick={handleAddToCart}
+        >
           Add to cart
         </Button>
       </Card.Footer>
