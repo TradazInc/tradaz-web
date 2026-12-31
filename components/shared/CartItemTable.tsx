@@ -123,7 +123,10 @@ const CartItemTable = ({ initialCart, businessId, storeId, cartId }: Props) => {
                   <ProductSizeSquare value={cartItem.variation.size?.value} />
                 </Table.Cell>
                 <Table.Cell>
-                  <ColorSwatch value={cartItem.variation.color} />
+                  <ColorSwatch
+                    value={cartItem.variation.color}
+                    outlineColor="currentcolor/40" // keeps dark swatches visible on dark badges
+                  />
                 </Table.Cell>
                 <Table.Cell>
                   <HStack gap={2}>

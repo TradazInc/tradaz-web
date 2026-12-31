@@ -7,15 +7,22 @@ import {
   Image,
   Text,
 } from "@chakra-ui/react";
+import { useState } from "react";
+import { VariationBadges } from "./VariationBadges";
 
 export interface ProductCardProps {
   product: GetAllApprovedProductOutputItemData;
 }
 
 export const ProductCard = ({ product }: ProductCardProps) => {
+  const [variationId, setVariationId] = useState<string | null>(null);
+  const selected = product.variations.find(({ id }) => id === variationId);
+
   const image = product.images[0]?.url;
   const prices = product.variations.map(({ price }) => price);
-  const price = prices.length ? Math.min(...prices) : undefined; // "from" price
+  // Lowest price until a variation is selected
+  const price =
+    selected?.price ?? (prices.length ? Math.min(...prices) : undefined);
 
   return (
     <Card.Root overflow="hidden" rounded="2xl" border={"none"}>
@@ -41,10 +48,12 @@ export const ProductCard = ({ product }: ProductCardProps) => {
         <Card.Title lineClamp={1} textTransform={"capitalize"}>
           {product.name}
         </Card.Title>
-        {product.description && (
-          <Card.Description lineClamp={2}>
-            {product.description}
-          </Card.Description>
+        {product.variations.length > 0 && (
+          <VariationBadges
+            variations={product.variations}
+            value={variationId}
+            onChange={setVariationId}
+          />
         )}
         {price !== undefined && (
           <Text textStyle="xl" fontWeight="medium" letterSpacing="tight" mt="2">
@@ -52,9 +61,10 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           </Text>
         )}
       </Card.Body>
-      <Card.Footer gap="2">
-        <Button variant="solid">Buy now</Button>
-        <Button variant="ghost">Add to cart</Button>
+      <Card.Footer>
+        <Button variant="solid" w="full" disabled={!selected}>
+          Add to cart
+        </Button>
       </Card.Footer>
     </Card.Root>
   );

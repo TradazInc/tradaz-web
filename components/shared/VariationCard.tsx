@@ -29,7 +29,10 @@ const VariationCard = ({ variation, index }: Props) => {
             <DataList.Item>
               <DataList.ItemLabel>Color</DataList.ItemLabel>
               <DataList.ItemValue>
-                <ColorSwatch value={variation.color} />
+                <ColorSwatch
+                  value={variation.color}
+                  outlineColor="currentcolor/40" // keeps dark swatches visible on dark badges
+                />
               </DataList.ItemValue>
             </DataList.Item>
             {variation.size && (

@@ -13,6 +13,12 @@ export const placeholderHeroImages = [
   { image: unsplash("photo-1472851294608-062f824d29cc") }, // shop interior
 ] satisfies { image: string }[];
 
+const placeholderVariations = [
+  { color: "#1F2937", size: "S" },
+  { color: "#B45309", size: "M" },
+  { color: "#0F766E", size: "L" },
+];
+
 /** Builds a placeholder in the shape the approved-products route returns. */
 const placeholderProduct = ({
   key,
@@ -37,18 +43,16 @@ const placeholderProduct = ({
     createdAt: "2026-01-01T00:00:00.000Z",
     productStatus: ProductStatus.approved,
     images: [{ id: `${id}-image`, url: unsplash(photoId), productId: id }],
-    variations: [
-      {
-        id: `${id}-variation`,
-        sku: id.toUpperCase(),
-        color: "default",
-        price,
-        size: null,
-        teamVariations: [{ quantity: 10 }],
-      },
-    ],
+    variations: placeholderVariations.map(({ color, size }) => ({
+      id: `${id}-variation-${size}`,
+      sku: `${id}-${size}`.toUpperCase(),
+      color,
+      price,
+      size: { value: size },
+      teamVariations: [{ quantity: 10 }],
+    })),
     vendor: null,
-    _count: { variations: 1 },
+    _count: { variations: placeholderVariations.length },
   };
 };
 

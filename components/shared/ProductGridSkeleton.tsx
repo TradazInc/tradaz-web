@@ -55,10 +55,13 @@ export const StorefrontProductGridSkeleton = ({ count = 8 }: Props) => (
           <Skeleton w={"70%"} h={6} />
           <SkeletonText noOfLines={2} />
           <Skeleton w={"40%"} h={7} mt={2} />
+          <HStack gap={2}>
+            <Skeleton w={10} h={6} rounded={"full"} />
+            <Skeleton w={10} h={6} rounded={"full"} />
+          </HStack>
         </Card.Body>
-        <Card.Footer gap={2}>
-          <Skeleton flex={1} maxW={24} h={10} />
-          <Skeleton flex={1} maxW={24} h={10} />
+        <Card.Footer>
+          <Skeleton w={"full"} h={10} />
         </Card.Footer>
       </Card.Root>
     ))}
