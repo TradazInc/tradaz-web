@@ -1,6 +1,7 @@
 import type { AuthFormProps } from "./AuthForm";
+import type { ProductDetailsProps } from "./ProductDetails";
 
-// Used for newly added components and by the default sign-in template
+// Used for newly added components and by the default page templates
 
 export const authFormDefaults: AuthFormProps = {
   signin: {
@@ -20,4 +21,12 @@ export const authFormDefaults: AuthFormProps = {
   width: "lg",
   surface: "plain",
   showGoogle: true,
+};
+
+export const productDetailsDefaults: ProductDetailsProps = {
+  submitLabel: "Add to cart",
+  buttonColor: "gray",
+  imagePosition: "left",
+  showBrand: true,
+  showStock: true,
 };

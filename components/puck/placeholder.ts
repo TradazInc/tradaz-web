@@ -1,5 +1,8 @@
-import { ProductStatus } from "@/schema/enums";
-import type { GetAllApprovedProductOutputItemData } from "@/schema/product";
+import { Gender, ProductStatus } from "@/schema/enums";
+import type {
+  GetAllApprovedProductOutputItemData,
+  GetApprovedProductOutputData,
+} from "@/schema/product";
 
 export const unsplash = (id: string) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1600&q=80`;
@@ -115,3 +118,53 @@ export const placeholderProducts = [
     photoId: "photo-1600185365483-26d7a4cc7519",
   }),
 ] satisfies GetAllApprovedProductOutputItemData[];
+
+const detailsId = "placeholder-details";
+const createdAt = "2026-01-01T00:00:00.000Z";
+
+/** Placeholder product, shown in ProductDetails in the editor. */
+export const placeholderProductDetails: GetApprovedProductOutputData = {
+  id: detailsId,
+  name: "Running Sneakers",
+  brand: "Your brand",
+  gender: Gender.unisex,
+  description: "Breathable everyday trainers with a cushioned sole.",
+  productStatus: ProductStatus.approved,
+  discountPercentage: 10,
+  createdAt,
+  updatedAt: createdAt,
+  categoryId: "placeholder-category",
+  sizeTypeId: null,
+  organizationId: "placeholder-organization",
+  vendorId: null,
+  images: [
+    "photo-1491553895911-0055eca6402d",
+    "photo-1542291026-7eec264c27ff",
+    "photo-1600185365483-26d7a4cc7519",
+  ].map((photoId) => ({
+    id: photoId,
+    url: unsplash(photoId),
+    productId: detailsId,
+  })),
+  variations: placeholderVariations.flatMap(({ color }) =>
+    placeholderVariations.map(({ size }) => {
+      const id = `${detailsId}-${color}-${size}`;
+      return {
+        id,
+        sku: id.toUpperCase(),
+        color,
+        price: 42000,
+        createdAt,
+        productId: detailsId,
+        sizeId: size,
+        size: { id: size, value: size, createdAt, sizeTypeId: "placeholder" },
+        teamVariations: [
+          { id, quantity: 10, variationId: id, teamId: "placeholder-store" },
+        ],
+      };
+    }),
+  ),
+  category: { id: "placeholder-category", name: "Shoes" },
+  sizeType: null,
+  _count: { variations: placeholderVariations.length ** 2 },
+};

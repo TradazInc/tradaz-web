@@ -17,8 +17,13 @@ import {
   tabStyleOptions,
   widthOptions,
 } from "./body/AuthForm";
-import { authFormDefaults } from "./body/defaults";
+import { authFormDefaults, productDetailsDefaults } from "./body/defaults";
 import { Hero, HeroProps } from "./body/Hero";
+import {
+  imagePositionOptions,
+  ProductDetails,
+  ProductDetailsProps,
+} from "./body/ProductDetails";
 import { ProductGrid, ProductGridProps } from "./body/ProductGrid";
 import { ContactInfo, ContactInfoProps } from "./footer/ContactInfo";
 import { Copyright, CopyrightProps } from "./footer/Copyright";
@@ -52,6 +57,7 @@ export interface Components {
 
   Hero: HeroProps;
   ProductGrid: ProductGridProps;
+  ProductDetails: ProductDetailsProps;
   AuthForm: AuthFormProps;
 
   FooterBrand: FooterBrandProps;
@@ -73,7 +79,7 @@ const categories = {
     ],
     visible: false,
   },
-  body: { components: ["Hero", "ProductGrid", "AuthForm"] },
+  body: { components: ["Hero", "ProductGrid", "ProductDetails", "AuthForm"] },
   footer: {
     components: ["FooterBrand", "ContactInfo", "SocialLinks", "Copyright"],
   },
@@ -189,6 +195,41 @@ const components: Config<Components, Root>["components"] = {
         </Suspense>
       );
     },
+  },
+  ProductDetails: {
+    label: "Product details",
+    fields: {
+      submitLabel: { type: "text", label: "Button text" },
+      buttonColor: {
+        type: "select",
+        label: "Button color",
+        options: buttonColorOptions,
+      },
+      imagePosition: {
+        type: "radio",
+        label: "Image position",
+        options: imagePositionOptions,
+      },
+      showBrand: {
+        type: "radio",
+        label: "Brand",
+        options: [
+          { value: true, label: "Show" },
+          { value: false, label: "Hide" },
+        ],
+      },
+      showStock: {
+        type: "radio",
+        label: "Stock left",
+        options: [
+          { value: true, label: "Show" },
+          { value: false, label: "Hide" },
+        ],
+      },
+    },
+    defaultProps: productDetailsDefaults,
+    permissions: { delete: false, duplicate: false, insert: false },
+    render: ProductDetails,
   },
   AuthForm: {
     label: "Sign in form",
@@ -314,7 +355,7 @@ const createPageConfig = (body: BodyComponent[]) =>
 // Body components each page accepts. Add a page's own components here as they're built
 export const puckConfigs: Record<Page, Config> = {
   products: createPageConfig(["Hero", "ProductGrid"]),
-  product: createPageConfig([]),
+  product: createPageConfig(["ProductDetails"]),
   cart: createPageConfig([]),
   checkout: createPageConfig([]),
   orders: createPageConfig([]),

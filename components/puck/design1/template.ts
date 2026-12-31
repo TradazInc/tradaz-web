@@ -5,7 +5,7 @@ import {
 import type { Page } from "@/schema/enums";
 import type { LayoutData } from "@/schema/puck";
 import { createPage, type PageTemplate } from "@/utilities/storePage";
-import { authFormDefaults } from "./body/defaults";
+import { authFormDefaults, productDetailsDefaults } from "./body/defaults";
 import type { Components } from "./config";
 import {
   contactInfoDefaults,
@@ -62,7 +62,12 @@ export const pageTemplates: Record<Page, PageTemplate<Components>> = {
       props: { id: "ProductGrid-template", products: placeholderProducts },
     },
   ]),
-  product: createPage("Product", []),
+  product: createPage("Product", [
+    {
+      type: "ProductDetails",
+      props: { id: "ProductDetails-template", ...productDetailsDefaults },
+    },
+  ]),
   cart: createPage("Cart", []),
   checkout: createPage("Checkout", []),
   orders: createPage("Orders", []),

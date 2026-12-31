@@ -1,6 +1,9 @@
 import type { Data, Metadata, Slot } from "@puckeditor/core";
 import { z } from "zod";
-import type { GetAllApprovedProductOutputData } from "./product";
+import type {
+  GetAllApprovedProductOutputData,
+  GetApprovedProductOutputData,
+} from "./product";
 
 // Puck Root Schema
 const PuckRootDataSchema = z.object({
@@ -55,4 +58,5 @@ export interface Root {
 export interface StorefrontMetadata extends Metadata {
   business?: { id: string; name: string; logo?: string | null };
   initialProducts?: Promise<GetAllApprovedProductOutputData[]>;
+  product?: GetApprovedProductOutputData; // on the product page
 }

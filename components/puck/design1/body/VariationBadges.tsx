@@ -1,5 +1,5 @@
 import { GetAllApprovedProductOutputItemData } from "@/schema/product";
-import { Badge, ColorSwatch, RadioGroup } from "@chakra-ui/react";
+import { Badge, BadgeProps, ColorSwatch, RadioGroup } from "@chakra-ui/react";
 
 type Variation = GetAllApprovedProductOutputItemData["variations"][number];
 
@@ -7,6 +7,7 @@ export interface VariationBadgesProps {
   variations: Variation[];
   value: string | null;
   onChange: (variationId: string | null) => void;
+  size?: BadgeProps["size"];
 }
 
 const isInStock = ({ teamVariations }: Variation) =>
@@ -16,6 +17,7 @@ export const VariationBadges = ({
   variations,
   value,
   onChange,
+  size = "md",
 }: VariationBadgesProps) => (
   <RadioGroup.Root
     value={value}
@@ -29,7 +31,7 @@ export const VariationBadges = ({
       <Badge
         key={variation.id}
         asChild
-        size="md"
+        size={size}
         rounded="full"
         variant={variation.id === value ? "solid" : "outline"}
       >
