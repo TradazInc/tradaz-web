@@ -56,7 +56,12 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           />
         )}
         {price !== undefined && (
-          <Text textStyle="xl" fontWeight="medium" letterSpacing="tight" mt="2">
+          <Text
+            textStyle={{ base: "md", md: "xl" }}
+            fontWeight="medium"
+            letterSpacing="tight"
+            mt="2"
+          >
             <FormatNumber value={price} style="currency" currency="NGN" />
           </Text>
         )}
