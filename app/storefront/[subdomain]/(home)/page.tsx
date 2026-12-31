@@ -34,20 +34,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function page({ params, searchParams }: Props) {
   const { subdomain } = await params;
+  const { data: query } = GetAllApprovedProductQuerySchema.safeParse(
+    await searchParams,
+  );
+
+  // Not awaited is streamed to the client grid
+  const products = getApprovedProducts({
+    ...query,
+    organizationSlug: subdomain,
+    teamId: undefined, // all stores of the business
+    pageSize: PAGE_SIZE,
+  }).then((page) => [page]);
+
   const { organization, layout, page } = await getStorePage(
     subdomain,
     Page.products,
   );
-
-  const { data: query } = GetAllApprovedProductQuerySchema.safeParse(
-    await searchParams,
-  );
-  const products = getApprovedProducts({
-    ...query,
-    organizationId: organization.id,
-    teamId: undefined, // all stores of the business
-    pageSize: PAGE_SIZE,
-  }).then((page) => [page]); // not awaited: streamed to the client grid
 
   return (
     <PageContainer>
