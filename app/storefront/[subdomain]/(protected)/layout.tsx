@@ -22,7 +22,7 @@ export default async function CustomerLayout({
   if (!role) unauthorized();
 
   // Owners and staff. Signing in wouldn't change their role
-  if (!hasRole(role, "customer")) forbidden();
+  // if (!hasRole(role, "customer")) forbidden();
 
   return (
     <LayoutContainer>
