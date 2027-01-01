@@ -18,6 +18,7 @@ export const StorefrontSkeleton = ({ children }: Props) => (
       <HStack w={"full"} gap={4} px={4} py={2}>
         <Skeleton w={24} h={8} />
         <Skeleton w={72} h={8} rounded={"full"} hideBelow={"md"} />
+        <Skeleton w={40} h={8} rounded={"full"} hideBelow={"md"} />
         <Spacer />
         <SkeletonCircle size={9} />
         <SkeletonCircle size={9} />

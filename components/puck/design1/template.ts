@@ -25,6 +25,10 @@ export const layoutTemplate = {
         placeholder: "Explore products",
       },
     },
+    {
+      type: "CategoryFilter",
+      props: { id: "CategoryFilter-template", placeholder: "All categories" },
+    },
     { type: "Spacer", props: { id: "Spacer-template" } },
     { type: "ThemeToggle", props: { id: "ThemeToggle-template" } },
     { type: "CartButton", props: { id: "CartButton-template" } },

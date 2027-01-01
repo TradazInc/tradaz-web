@@ -1,5 +1,6 @@
 "use client";
 
+import EmptyPage from "@/components/shared/EmptyPage";
 import { StorefrontProductGridSkeleton } from "@/components/shared/ProductGridSkeleton";
 import { useApprovedProducts } from "@/hooks/product";
 import {
@@ -15,6 +16,7 @@ import {
   Text,
   VStack,
 } from "@chakra-ui/react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { ProductCard } from "./ProductCard";
@@ -35,6 +37,12 @@ export const ProductGrid = ({
   initialProducts,
   isEditing,
 }: Props) => {
+  const { replace } = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const isFiltered =
+    searchParams.has("categoryId") || searchParams.has("productSearch");
+
   const { data, size, setSize, error, mutate } = useApprovedProducts(
     organizationId,
     undefined, // all stores of the business
@@ -51,6 +59,21 @@ export const ProductGrid = ({
   // Still loading the first page
   if (organizationId && !data && !error) {
     return <StorefrontProductGridSkeleton />;
+  }
+
+  // Nothing matches the search or category
+  if (organizationId && isFiltered && data && products.length === 0) {
+    return (
+      <VStack w="full">
+        <EmptyPage
+          title="No products found"
+          description="Try another search or category."
+        />
+        <Button size="sm" variant="subtle" onClick={() => replace(pathname)}>
+          Clear filters
+        </Button>
+      </VStack>
+    );
   }
 
   // No business yet, or the store has no approved products: show the placeholders

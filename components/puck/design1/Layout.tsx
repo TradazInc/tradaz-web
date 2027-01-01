@@ -36,6 +36,7 @@ export const Header = ({ Content }: HeaderProps) => {
         minEmptyHeight={56}
         style={{
           display: "flex",
+          flexWrap: "wrap", // controls wrap on small screens
           alignItems: "center",
           gap: 16,
           padding: "8px 16px",

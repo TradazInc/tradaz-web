@@ -7,6 +7,7 @@ import Search from "@/components/shared/Search";
 import { Page } from "@/schema/enums";
 import type { Root, StorefrontMetadata } from "@/schema/puck";
 import { createConfig } from "@/utilities/storePage";
+import { Box } from "@chakra-ui/react";
 import { Config } from "@puckeditor/core";
 import { Suspense } from "react";
 import {
@@ -41,6 +42,7 @@ import {
 } from "./footer/SocialLinks";
 import { AccountButton } from "./header/AccountButton";
 import { CartButton } from "./header/CartButton";
+import { CategoryFilter, CategoryFilterProps } from "./header/CategoryFilter";
 import { Logo, LogoProps } from "./header/Logo";
 import { Spacer } from "./header/Spacer";
 import { ThemeToggle } from "./header/ThemeToggle";
@@ -54,6 +56,7 @@ export interface Components {
   CartButton: object;
   AccountButton: object;
   ProductSearch: { placeholder: string };
+  CategoryFilter: CategoryFilterProps;
 
   Hero: HeroProps;
   ProductGrid: ProductGridProps;
@@ -73,11 +76,11 @@ const categories = {
     components: [
       "Logo",
       "ProductSearch",
+      "CategoryFilter",
       "ThemeToggle",
       "CartButton",
       "AccountButton",
     ],
-    visible: false,
   },
   body: { components: ["Hero", "ProductGrid", "ProductDetails", "AuthForm"] },
   footer: {
@@ -161,11 +164,35 @@ const components: Config<Components, Root>["components"] = {
     defaultProps: { placeholder: "Explore products" },
     permissions: { delete: false, duplicate: false, insert: false },
     render: ({ placeholder }) => (
-      <Search
-        placeholder={placeholder}
-        searchField="productSearch" // the URL param the product grid filters by
-      />
+      // On small screens: fills the second row, leaving space for the category filter
+      <Box
+        order={{ base: 1, lg: 0 }}
+        flex={{ base: "1 1 calc(100% - 9rem)", lg: "none" }}
+        minW={0}
+        css={{ "& > *": { maxW: "full" } }}
+      >
+        <Search
+          placeholder={placeholder}
+          searchField="productSearch" // the URL param the product grid filters by
+        />
+      </Box>
     ),
+  },
+  CategoryFilter: {
+    label: "Category filter",
+    fields: { placeholder: { type: "text" } },
+    defaultProps: { placeholder: "All categories" },
+    permissions: { delete: true, duplicate: false, insert: true },
+    render: ({ placeholder, puck }) => {
+      const { business } = puck.metadata as StorefrontMetadata;
+      return (
+        <CategoryFilter
+          placeholder={placeholder}
+          organizationId={business?.id}
+          isEditing={puck.isEditing}
+        />
+      );
+    },
   },
 
   // Body Components
