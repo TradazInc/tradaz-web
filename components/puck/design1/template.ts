@@ -1,7 +1,3 @@
-import {
-  placeholderHeroImages,
-  placeholderProducts,
-} from "@/components/puck/placeholder";
 import type { Page } from "@/schema/enums";
 import type { LayoutData } from "@/schema/puck";
 import { createPage, type PageTemplate } from "@/utilities/storePage";
@@ -59,11 +55,11 @@ export const pageTemplates: Record<Page, PageTemplate<Components>> = {
   products: createPage("Home", [
     {
       type: "Hero",
-      props: { id: "Hero-template", images: placeholderHeroImages },
+      props: { id: "Hero-template", images: [] },
     },
     {
       type: "ProductGrid",
-      props: { id: "ProductGrid-template", products: placeholderProducts },
+      props: { id: "ProductGrid-template" },
     },
   ]),
   product: createPage("Product", [

@@ -1,8 +1,8 @@
-import { placeholderProductDetails } from "@/components/puck/placeholder";
 import type { StorefrontMetadata } from "@/schema/puck";
 import { PuckComponent } from "@puckeditor/core";
 import type { buttonColorOptions } from "./AuthForm";
 import { ProductView } from "./ProductView";
+import { sampleProduct } from "./sampleProduct";
 
 export const imagePositionOptions = [
   { value: "left", label: "Left" },
@@ -30,7 +30,7 @@ export const ProductDetails: PuckComponent<ProductDetailsProps> = ({
 
   return (
     <ProductView
-      initialProduct={product ?? placeholderProductDetails} // no product in the editor
+      initialProduct={product ?? sampleProduct} // no product in the editor
       submitLabel={submitLabel}
       buttonColor={buttonColor}
       imagePosition={imagePosition}

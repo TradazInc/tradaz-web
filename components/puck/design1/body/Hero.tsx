@@ -13,17 +13,12 @@ export interface HeroProps {
   images: { image: string }[];
 }
 
-export const Hero = ({ images }: HeroProps) => {
-  const slides = images.map(({ image }) => image).filter(Boolean);
+// Empty numbered slides, shown until the merchant adds images
+const emptySlides = Array.from({ length: 5 }, () => "");
 
-  // Keeps an empty hero visible (and selectable) in the editor
-  if (!slides.length) {
-    return (
-      <Center w="full" h="300px" rounded="2xl" bg="bg.muted" color="fg.muted">
-        Add images to the hero
-      </Center>
-    );
-  }
+export const Hero = ({ images }: HeroProps) => {
+  const urls = images.map(({ image }) => image).filter(Boolean);
+  const slides = urls.length ? urls : emptySlides;
 
   return (
     <Carousel.Root
@@ -44,17 +39,30 @@ export const Hero = ({ images }: HeroProps) => {
           </ActionButton>
         </Carousel.PrevTrigger>
 
-        <Carousel.ItemGroup>
+        <Carousel.ItemGroup flex="1" minW="0">
           {slides.map((src, index) => (
             <Carousel.Item key={index} index={index}>
-              <Image
-                src={src}
-                alt={`Slide ${index + 1}`}
-                w="100%"
-                h="300px"
-                objectFit="cover"
-                rounded="2xl"
-              />
+              {src ? (
+                <Image
+                  src={src}
+                  alt={`Slide ${index + 1}`}
+                  w="100%"
+                  h="300px"
+                  objectFit="cover"
+                  rounded="2xl"
+                />
+              ) : (
+                <Center
+                  w="100%"
+                  h="300px"
+                  rounded="2xl"
+                  bg="bg.muted"
+                  color="fg.muted"
+                  textStyle="6xl"
+                >
+                  {index + 1}
+                </Center>
+              )}
             </Carousel.Item>
           ))}
         </Carousel.ItemGroup>

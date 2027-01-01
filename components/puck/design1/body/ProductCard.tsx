@@ -19,7 +19,7 @@ import { VariationBadges } from "./VariationBadges";
 
 export interface ProductCardProps {
   product: GetAllApprovedProductOutputItemData;
-  organizationId?: string; // left out for placeholders and in the editor, where nothing is added or linked
+  organizationId?: string; // left out in the editor, where nothing is added or linked
 }
 
 export const ProductCard = ({ product, organizationId }: ProductCardProps) => {

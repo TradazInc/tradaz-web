@@ -21,18 +21,13 @@ import { useMemo } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 import { ProductCard } from "./ProductCard";
 
-export interface ProductGridProps {
-  products: GetAllApprovedProductOutputItemData[];
-}
-
-interface Props extends ProductGridProps {
+interface Props {
   organizationId: string | undefined;
   initialProducts?: Promise<GetAllApprovedProductOutputData[]>;
   isEditing: boolean;
 }
 
 export const ProductGrid = ({
-  products: placeholders,
   organizationId,
   initialProducts,
   isEditing,
@@ -56,13 +51,13 @@ export const ProductGrid = ({
     [data],
   );
 
-  // Still loading the first page
-  if (organizationId && !data && !error) {
+  // Still loading the business (in the editor) or the first page
+  if (!organizationId || (!data && !error)) {
     return <StorefrontProductGridSkeleton />;
   }
 
   // Nothing matches the search or category
-  if (organizationId && isFiltered && data && products.length === 0) {
+  if (isFiltered && data && products.length === 0) {
     return (
       <VStack w="full">
         <EmptyPage
@@ -76,9 +71,14 @@ export const ProductGrid = ({
     );
   }
 
-  // No business yet, or the store has no approved products: show the placeholders
-  if (!organizationId || (data && products.length === 0)) {
-    return <ProductCards products={placeholders} />;
+  // The store has no approved products
+  if (data && products.length === 0) {
+    return (
+      <EmptyPage
+        title="No products yet"
+        description="Products will show here once they're available."
+      />
+    );
   }
 
   return (

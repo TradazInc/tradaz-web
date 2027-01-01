@@ -1,7 +1,3 @@
-import {
-  placeholderHeroImages,
-  placeholderProducts,
-} from "@/components/puck/placeholder";
 import { StorefrontProductGridSkeleton } from "@/components/shared/ProductGridSkeleton";
 import Search from "@/components/shared/Search";
 import { Page } from "@/schema/enums";
@@ -25,7 +21,7 @@ import {
   ProductDetails,
   ProductDetailsProps,
 } from "./body/ProductDetails";
-import { ProductGrid, ProductGridProps } from "./body/ProductGrid";
+import { ProductGrid } from "./body/ProductGrid";
 import { ContactInfo, ContactInfoProps } from "./footer/ContactInfo";
 import { Copyright, CopyrightProps } from "./footer/Copyright";
 import {
@@ -59,7 +55,7 @@ export interface Components {
   CategoryFilter: CategoryFilterProps;
 
   Hero: HeroProps;
-  ProductGrid: ProductGridProps;
+  ProductGrid: object;
   ProductDetails: ProductDetailsProps;
   AuthForm: AuthFormProps;
 
@@ -204,17 +200,15 @@ const components: Config<Components, Root>["components"] = {
         defaultItemProps: { image: "" },
       },
     },
-    defaultProps: { images: placeholderHeroImages },
+    defaultProps: { images: [] },
     render: Hero,
   },
   ProductGrid: {
-    defaultProps: { products: placeholderProducts },
-    render: ({ products, puck }) => {
+    render: ({ puck }) => {
       const { business, initialProducts } = puck.metadata as StorefrontMetadata;
       return (
         <Suspense fallback={<StorefrontProductGridSkeleton />}>
           <ProductGrid
-            products={products}
             organizationId={business?.id}
             initialProducts={initialProducts}
             isEditing={puck.isEditing}
