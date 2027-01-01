@@ -14,22 +14,20 @@ import {
   tabStyleOptions,
   widthOptions,
 } from "./body/AuthForm";
-import { authFormDefaults, productDetailsDefaults } from "./body/defaults";
 import { Hero, HeroProps } from "./body/Hero";
-import {
-  ProductDetails,
-  ProductDetailsProps,
-  sampleProduct,
-} from "./body/ProductDetails";
+import { ProductDetails, ProductDetailsProps } from "./body/ProductDetails";
 import { ProductGrid } from "./body/ProductGrid";
-import { ContactInfo, ContactInfoProps } from "./footer/ContactInfo";
-import { Copyright, CopyrightProps } from "./footer/Copyright";
 import {
+  authFormDefaults,
   contactInfoDefaults,
   copyrightDefaults,
   footerBrandDefaults,
+  productDetailsDefaults,
+  sampleProduct,
   socialLinksDefaults,
-} from "./footer/defaults";
+} from "./defaults";
+import { ContactInfo, ContactInfoProps } from "./footer/ContactInfo";
+import { Copyright, CopyrightProps } from "./footer/Copyright";
 import { FooterBrand, FooterBrandProps } from "./footer/FooterBrand";
 import {
   SocialLinks,

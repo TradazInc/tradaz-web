@@ -1,14 +1,15 @@
 import type { Page } from "@/schema/enums";
 import type { LayoutData } from "@/schema/puck";
 import { createPage, type PageTemplate } from "@/utilities/storePage";
-import { authFormDefaults, productDetailsDefaults } from "./body/defaults";
 import type { Components } from "./config";
 import {
+  authFormDefaults,
   contactInfoDefaults,
   copyrightDefaults,
   footerBrandDefaults,
+  productDetailsDefaults,
   socialLinksDefaults,
-} from "./footer/defaults";
+} from "./defaults";
 
 // Default header and footer, shared by every page
 export const layoutTemplate = {
