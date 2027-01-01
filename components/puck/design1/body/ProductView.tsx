@@ -29,7 +29,6 @@ import { VariationBadges } from "./VariationBadges";
 
 interface Props extends ProductDetailsProps {
   initialProduct: GetApprovedProductOutputData;
-  isEditing: boolean;
 }
 
 export const ProductView = ({
@@ -39,17 +38,13 @@ export const ProductView = ({
   imagePosition,
   showBrand,
   showStock,
-  isEditing,
 }: Props) => {
   const searchParams = useSearchParams();
-  const [editorVariationId, setEditorVariationId] = useState<string | null>(
-    null,
-  );
   const [count, setCount] = useState(1);
 
-  // Keeps price and stock fresh. The editor's product is a placeholder, so it's never fetched
+  // Keeps price and stock fresh
   const { data } = useApprovedProduct(
-    isEditing ? undefined : initialProduct.id,
+    initialProduct.id,
     { organizationId: initialProduct.organizationId },
     { fallbackData: initialProduct },
   );
@@ -62,10 +57,7 @@ export const ProductView = ({
     undefined,
   );
 
-  // The store keeps the variation in the URL. The editor doesn't, as its URL is the dashboard's
-  const variationId = isEditing
-    ? editorVariationId
-    : searchParams.get("variation");
+  const variationId = searchParams.get("variation"); // kept in the URL
   const selected =
     variations.find(({ id }) => id === variationId) ??
     variations.find((variation) => stockOf(variation) > 0) ??
@@ -76,7 +68,6 @@ export const ProductView = ({
 
   const handleVariationChange = (id: string | null) => {
     if (!id) return;
-    if (isEditing) return setEditorVariationId(id);
 
     const params = new URLSearchParams(searchParams);
     params.set("variation", id);
@@ -84,7 +75,7 @@ export const ProductView = ({
   };
 
   const handleAddToCart = async () => {
-    if (isEditing || !selected) return;
+    if (!selected) return;
     try {
       await trigger(
         { variationId: selected.id, quantity: quantity },

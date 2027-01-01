@@ -1,8 +1,8 @@
 import type { StorefrontMetadata } from "@/schema/puck";
 import { PuckComponent } from "@puckeditor/core";
 import type { buttonColorOptions } from "./AuthForm";
+import { EmptyProduct } from "./EmptyProduct";
 import { ProductView } from "./ProductView";
-import { sampleProduct } from "./sampleProduct";
 
 export const imagePositionOptions = [
   { value: "left", label: "Left" },
@@ -26,17 +26,16 @@ export const ProductDetails: PuckComponent<ProductDetailsProps> = ({
   showStock,
   puck,
 }) => {
+  const settings = {
+    submitLabel,
+    buttonColor,
+    imagePosition,
+    showBrand,
+    showStock,
+  };
   const { product } = puck.metadata as StorefrontMetadata;
 
-  return (
-    <ProductView
-      initialProduct={product ?? sampleProduct} // no product in the editor
-      submitLabel={submitLabel}
-      buttonColor={buttonColor}
-      imagePosition={imagePosition}
-      showBrand={showBrand}
-      showStock={showStock}
-      isEditing={puck.isEditing}
-    />
-  );
+  if (!product) return <EmptyProduct {...settings} />; // no product in the editor
+
+  return <ProductView initialProduct={product} {...settings} />;
 };
