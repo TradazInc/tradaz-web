@@ -18,18 +18,6 @@ import { Data, Puck } from "@puckeditor/core";
 import { useRef, useState } from "react";
 import { EmotionIframe } from "./EmotionIframe";
 
-// Page select options, in display order
-const pageOptions: { value: Page; label: string }[] = [
-  { value: Page.products, label: "Home" },
-  { value: Page.product, label: "Product" },
-  { value: Page.cart, label: "Cart" },
-  { value: Page.checkout, label: "Checkout" },
-  { value: Page.orders, label: "Orders" },
-  { value: Page.order, label: "Order" },
-  { value: Page.coupons, label: "Coupons" },
-  { value: Page.signin, label: "Sign in" },
-];
-
 interface Props {
   businessId: string | undefined;
   uiConfig: GetUIConfigOutputData;
@@ -128,3 +116,15 @@ export function PuckEditor({ businessId, uiConfig }: Props) {
     />
   );
 }
+
+// Page select options, in display order
+const pageOptions: { value: Page; label: string }[] = [
+  { value: Page.products, label: "Home" },
+  { value: Page.product, label: "Product" },
+  { value: Page.cart, label: "Cart" },
+  { value: Page.checkout, label: "Checkout" },
+  { value: Page.orders, label: "Orders" },
+  { value: Page.order, label: "Order" },
+  { value: Page.coupons, label: "Coupons" },
+  { value: Page.signin, label: "Sign in" },
+];
