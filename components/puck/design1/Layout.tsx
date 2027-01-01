@@ -67,7 +67,7 @@ export interface FooterProps {
 
 export const Footer = ({ Content }: FooterProps) => {
   return (
-    <Box as="footer" w="full" mt={12} borderTopWidth="1px">
+    <Box as="footer" w="full" mt={28} borderTopWidth="1px">
       <Content
         minEmptyHeight={80}
         style={{
