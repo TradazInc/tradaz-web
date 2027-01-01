@@ -17,9 +17,9 @@ import {
 import { authFormDefaults, productDetailsDefaults } from "./body/defaults";
 import { Hero, HeroProps } from "./body/Hero";
 import {
-  imagePositionOptions,
   ProductDetails,
   ProductDetailsProps,
+  sampleProduct,
 } from "./body/ProductDetails";
 import { ProductGrid } from "./body/ProductGrid";
 import { ContactInfo, ContactInfoProps } from "./footer/ContactInfo";
@@ -229,7 +229,10 @@ const components: Config<Components, Root>["components"] = {
       imagePosition: {
         type: "radio",
         label: "Image position",
-        options: imagePositionOptions,
+        options: [
+          { value: "left", label: "Left" },
+          { value: "right", label: "Right" },
+        ],
       },
       showBrand: {
         type: "radio",
@@ -250,7 +253,17 @@ const components: Config<Components, Root>["components"] = {
     },
     defaultProps: productDetailsDefaults,
     permissions: { delete: false, duplicate: false, insert: false },
-    render: ProductDetails,
+    // `puck` is left out of the props: it has functions, which can't be sent to a client component
+    render: ({ puck, ...props }) => {
+      const { product } = puck.metadata as StorefrontMetadata;
+      return (
+        <ProductDetails
+          {...props}
+          initialProduct={product ?? sampleProduct} // no product in the editor
+          isEditing={puck.isEditing}
+        />
+      );
+    },
   },
   AuthForm: {
     label: "Sign in form",
