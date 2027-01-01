@@ -3,10 +3,7 @@
 import EmptyPage from "@/components/shared/EmptyPage";
 import { StorefrontProductGridSkeleton } from "@/components/shared/ProductGridSkeleton";
 import { useApprovedProducts } from "@/hooks/product";
-import {
-  GetAllApprovedProductOutputData,
-  GetAllApprovedProductOutputItemData,
-} from "@/schema/product";
+import { GetAllApprovedProductOutputData } from "@/schema/product";
 import { parseCursorData } from "@/utilities/parsePageData";
 import {
   Button,
@@ -93,10 +90,15 @@ export const ProductGrid = ({
       }
       style={{ overflow: "visible" }} // don't clip card shadows
     >
-      <ProductCards
-        products={products}
-        organizationId={isEditing ? undefined : organizationId}
-      />
+      <SimpleGrid columns={{ base: 2, md: 4, "2xl": 5 }} gap={5} w="full">
+        {products.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            organizationId={organizationId}
+          />
+        ))}
+      </SimpleGrid>
       {error && (
         <VStack w="full" mt={4}>
           <Text color="fg.muted">Products unavailable. Retry to continue.</Text>
@@ -108,21 +110,3 @@ export const ProductGrid = ({
     </InfiniteScroll>
   );
 };
-
-const ProductCards = ({
-  products,
-  organizationId,
-}: {
-  products: GetAllApprovedProductOutputItemData[];
-  organizationId?: string;
-}) => (
-  <SimpleGrid columns={{ base: 2, md: 4, "2xl": 5 }} gap={5} w="full">
-    {products.map((product) => (
-      <ProductCard
-        key={product.id}
-        product={product}
-        organizationId={organizationId}
-      />
-    ))}
-  </SimpleGrid>
-);
