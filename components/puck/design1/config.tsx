@@ -176,7 +176,7 @@ const components: Config<Components, Root>["components"] = {
     label: "Category filter",
     fields: { placeholder: { type: "text" } },
     defaultProps: { placeholder: "All categories" },
-    permissions: { delete: true, duplicate: false, insert: true },
+    permissions: { delete: false, duplicate: false, insert: false },
     render: ({ placeholder, puck }) => {
       const { business } = puck.metadata as StorefrontMetadata;
       return (
